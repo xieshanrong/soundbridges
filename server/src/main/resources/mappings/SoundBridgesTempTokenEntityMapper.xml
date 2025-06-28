@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated SoundBridgesTempTokenEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.SoundBridgesTempTokenEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.SoundBridgesTempTokenEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="user_id" jdbcType="VARCHAR" property="userId" />
+        <result column="user_name" jdbcType="VARCHAR" property="userName" />
+        <result column="token" jdbcType="VARCHAR" property="token" />
+        <result column="exp_time" jdbcType="TIMESTAMP" property="expTime" />
+        <result column="login_type" jdbcType="VARCHAR" property="loginType" />
+        <result column="login_ip" jdbcType="VARCHAR" property="loginIp" />
+        <result column="login_address" jdbcType="VARCHAR" property="loginAddress" />
+        <result column="login_browser" jdbcType="VARCHAR" property="loginBrowser" />
+        <result column="login_operating_system" jdbcType="VARCHAR" property="loginOperatingSystem" />
+        <result column="login_staus" jdbcType="VARCHAR" property="loginStaus" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundBridgesTempTokenEntity"  >
+        INSERT INTO `sound_bridges_temp_token` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`user_name`
+            ,`token`
+            ,`exp_time`
+            ,`login_type`
+            ,`login_ip`
+            ,`login_address`
+            ,`login_browser`
+            ,`login_operating_system`
+            ,`login_staus`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{userName,jdbcType=VARCHAR}
+            ,#{token,jdbcType=VARCHAR}
+            ,#{expTime,jdbcType=TIMESTAMP}
+            ,#{loginType,jdbcType=VARCHAR}
+            ,#{loginIp,jdbcType=VARCHAR}
+            ,#{loginAddress,jdbcType=VARCHAR}
+            ,#{loginBrowser,jdbcType=VARCHAR}
+            ,#{loginOperatingSystem,jdbcType=VARCHAR}
+            ,#{loginStaus,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `sound_bridges_temp_token` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`user_name`
+            ,`token`
+            ,`exp_time`
+            ,`login_type`
+            ,`login_ip`
+            ,`login_address`
+            ,`login_browser`
+            ,`login_operating_system`
+            ,`login_staus`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.userId,jdbcType=VARCHAR}
+            ,#{item.userName,jdbcType=VARCHAR}
+            ,#{item.token,jdbcType=VARCHAR}
+            ,#{item.expTime,jdbcType=TIMESTAMP}
+            ,#{item.loginType,jdbcType=VARCHAR}
+            ,#{item.loginIp,jdbcType=VARCHAR}
+            ,#{item.loginAddress,jdbcType=VARCHAR}
+            ,#{item.loginBrowser,jdbcType=VARCHAR}
+            ,#{item.loginOperatingSystem,jdbcType=VARCHAR}
+            ,#{item.loginStaus,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundBridgesTempTokenEntity" >
+        UPDATE `sound_bridges_temp_token`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('userName')">`user_name` = #{bean.userName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('token')">`token` = #{bean.token, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('expTime')">`exp_time` = #{bean.expTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('loginType')">`login_type` = #{bean.loginType, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('loginIp')">`login_ip` = #{bean.loginIp, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('loginAddress')">`login_address` = #{bean.loginAddress, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('loginBrowser')">`login_browser` = #{bean.loginBrowser, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('loginOperatingSystem')">`login_operating_system` = #{bean.loginOperatingSystem, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('loginStaus')">`login_staus` = #{bean.loginStaus, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundBridgesTempTokenEntity" >
+        UPDATE `sound_bridges_temp_token`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userId')">
+                `user_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userName')">
+                `user_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('token')">
+                `token` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.token, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('expTime')">
+                `exp_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.expTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('loginType')">
+                `login_type` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.loginType, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('loginIp')">
+                `login_ip` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.loginIp, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('loginAddress')">
+                `login_address` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.loginAddress, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('loginBrowser')">
+                `login_browser` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.loginBrowser, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('loginOperatingSystem')">
+                `login_operating_system` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.loginOperatingSystem, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('loginStaus')">
+                `login_staus` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.loginStaus, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `sound_bridges_temp_token` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `sound_bridges_temp_token` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `sound_bridges_temp_token`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userName'">
+                    AND `user_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'token'">
+                    AND `token` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'expTime'">
+                    AND `exp_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'loginType'">
+                    AND `login_type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'loginIp'">
+                    AND `login_ip` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'loginAddress'">
+                    AND `login_address` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'loginBrowser'">
+                    AND `login_browser` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'loginOperatingSystem'">
+                    AND `login_operating_system` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'loginStaus'">
+                    AND `login_staus` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `sound_bridges_temp_token` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userName'">
+                    AND `user_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'token'">
+                    AND `token` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'expTime'">
+                    AND `exp_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'loginType'">
+                    AND `login_type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'loginIp'">
+                    AND `login_ip` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'loginAddress'">
+                    AND `login_address` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'loginBrowser'">
+                    AND `login_browser` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'loginOperatingSystem'">
+                    AND `login_operating_system` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'loginStaus'">
+                    AND `login_staus` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `sound_bridges_temp_token`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundBridgesTempTokenEntity">
+        INSERT INTO `sound_bridges_temp_token` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`user_name`
+            ,`token`
+            ,`exp_time`
+            ,`login_type`
+            ,`login_ip`
+            ,`login_address`
+            ,`login_browser`
+            ,`login_operating_system`
+            ,`login_staus`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{userName,jdbcType=VARCHAR}
+            ,#{token,jdbcType=VARCHAR}
+            ,#{expTime,jdbcType=TIMESTAMP}
+            ,#{loginType,jdbcType=VARCHAR}
+            ,#{loginIp,jdbcType=VARCHAR}
+            ,#{loginAddress,jdbcType=VARCHAR}
+            ,#{loginBrowser,jdbcType=VARCHAR}
+            ,#{loginOperatingSystem,jdbcType=VARCHAR}
+            ,#{loginStaus,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `sound_bridges_temp_token`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('userName')">`user_name` = #{bean.userName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('token')">`token` = #{bean.token, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('expTime')">`exp_time` = #{bean.expTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('loginType')">`login_type` = #{bean.loginType, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('loginIp')">`login_ip` = #{bean.loginIp, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('loginAddress')">`login_address` = #{bean.loginAddress, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('loginBrowser')">`login_browser` = #{bean.loginBrowser, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('loginOperatingSystem')">`login_operating_system` = #{bean.loginOperatingSystem, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('loginStaus')">`login_staus` = #{bean.loginStaus, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `sound_bridges_temp_token`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `sound_bridges_temp_token`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `sound_bridges_temp_token`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

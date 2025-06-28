@@ -1,0 +1,15 @@
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="design-iconfont">
+  <g clip-path="url(#n00q521qi__clip0_810_12049)">
+    <rect width="64" height="64" rx="32" fill="#3AB5EA"/>
+    <rect x="22.3999" y="22.4004" width="19.2" height="19.2" rx="4.26667" fill="url(#n00q521qi__paint0_linear_810_12049)"/>
+  </g>
+  <defs>
+    <linearGradient id="n00q521qi__paint0_linear_810_12049" x1="31.9999" y1="21.6781" x2="31.9999" y2="42.3226" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".8"/>
+    </linearGradient>
+    <clipPath id="n00q521qi__clip0_810_12049">
+      <rect width="64" height="64" rx="32" fill="#fff"/>
+    </clipPath>
+  </defs>
+</svg>

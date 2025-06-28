@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetRoleInfoCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetRoleInfoCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_70791B893F53C2EFB9E501591763B020" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_70791B893F53C2EFB9E501591763B020">
+    <id column="T1_C1" property="lCAPRole.id"/>
+    <result column="T1_C2" property="lCAPRole.createdTime"/>
+    <result column="T1_C3" property="lCAPRole.updatedTime"/>
+    <result column="T1_C4" property="lCAPRole.createdBy"/>
+    <result column="T1_C5" property="lCAPRole.updatedBy"/>
+    <result column="T1_C6" property="lCAPRole.uuid"/>
+    <result column="T1_C7" property="lCAPRole.name"/>
+    <result column="T1_C8" property="lCAPRole.description"/>
+    <result column="T1_C9" property="lCAPRole.roleStatus"/>
+    <result column="T1_C10" property="lCAPRole.editable"/>
+</resultMap>
+
+<select id="getAnonymousStructure_70791B893F53C2EFB9E501591763B020" resultMap="AnonymousStructure_70791B893F53C2EFB9E501591763B020">
+SELECT `lcap_role_49dec6`.`id` `T1_C1`,`lcap_role_49dec6`.`created_time` `T1_C2`,`lcap_role_49dec6`.`updated_time` `T1_C3`,`lcap_role_49dec6`.`created_by` `T1_C4`,`lcap_role_49dec6`.`updated_by` `T1_C5`,`lcap_role_49dec6`.`uuid` `T1_C6`,`lcap_role_49dec6`.`name` `T1_C7`,`lcap_role_49dec6`.`description` `T1_C8`,`lcap_role_49dec6`.`role_status` `T1_C9`,`lcap_role_49dec6`.`editable` `T1_C10` FROM `lcap_role_49dec6` 
+<if test=" 1==1 ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 ">
+(`lcap_role_49dec6`.`role_status` != 0) 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+(
+<if test=" 1==1 ">
+(`lcap_role_49dec6`.`editable` != 0) 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+(`lcap_role_49dec6`.`name` = '普通用户') 
+</trim> 
+</if>) 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

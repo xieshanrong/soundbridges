@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LCAPGetMappingDeleteByRoleIdAndPermissionIdCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LCAPGetMappingDeleteByRoleIdAndPermissionIdCustomizeServiceMapper">
+
+<select id="getLong" resultType="java.lang.Long">
+SELECT `lcap_role_per_mapping_49dec6`.`id` `id` FROM `lcap_role_per_mapping_49dec6` 
+<if test=" 1==1 or permissionId!=null or roleId!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and roleId!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_role_per_mapping_49dec6`.`role_id` = #{roleId} 
+</trim> 
+</if> 
+<if test=" 1==1 and permissionId!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_role_per_mapping_49dec6`.`permission_id` = #{permissionId} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> GROUP BY `lcap_role_per_mapping_49dec6`.`id`
+</select>
+</mapper>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetTemplateurlByCurTempalteIdCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetTemplateurlByCurTempalteIdCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_30DC60AF19FD05A52A3719624899EAFE" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_30DC60AF19FD05A52A3719624899EAFE">
+    <id column="T1_C1" property="videoBusinessCardsConfig.id"/>
+    <result column="T1_C2" property="videoBusinessCardsConfig.createdTime"/>
+    <result column="T1_C3" property="videoBusinessCardsConfig.updatedTime"/>
+    <result column="T1_C4" property="videoBusinessCardsConfig.createdBy"/>
+    <result column="T1_C5" property="videoBusinessCardsConfig.updatedBy"/>
+    <result column="T1_C6" property="videoBusinessCardsConfig.templateId"/>
+    <result column="T1_C7" property="videoBusinessCardsConfig.templateContent"/>
+    <result column="T1_C8" property="videoBusinessCardsConfig.status"/>
+    <result column="T1_C9" property="videoBusinessCardsConfig.templateUrl"/>
+</resultMap>
+
+<select id="getAnonymousStructure_30DC60AF19FD05A52A3719624899EAFE" resultMap="AnonymousStructure_30DC60AF19FD05A52A3719624899EAFE">
+SELECT `video_business_cards_config`.`id` `T1_C1`,`video_business_cards_config`.`created_time` `T1_C2`,`video_business_cards_config`.`updated_time` `T1_C3`,`video_business_cards_config`.`created_by` `T1_C4`,`video_business_cards_config`.`updated_by` `T1_C5`,`video_business_cards_config`.`template_id` `T1_C6`,`video_business_cards_config`.`template_content` `T1_C7`,`video_business_cards_config`.`status` `T1_C8`,`video_business_cards_config`.`template_url` `T1_C9` FROM `video_business_cards_config` 
+<if test=" 1==1 and curTempalteId!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`video_business_cards_config`.`template_id` = #{curTempalteId} 
+</trim> 
+</if>
+</select>
+</mapper>

@@ -1,0 +1,29 @@
+package com.defaulttenant.soundbridges.domain.structure.apis.asr; 
+
+import com.fasterxml.jackson.annotation.JsonAutoDetect; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
+
+@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
+public class AsrDataStructure {
+
+    public String filename;
+
+    public String content;
+
+    public String getFilename() {
+        return filename;
+    } 
+
+    public void setFilename(String filename) {
+        this.filename = filename; 
+    } 
+
+    public String getContent() {
+        return content;
+    } 
+
+    public void setContent(String content) {
+        this.content = content; 
+    } 
+
+}

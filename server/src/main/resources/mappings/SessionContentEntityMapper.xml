@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated SessionContentEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.SessionContentEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.SessionContentEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="content" jdbcType="VARCHAR" property="content" />
+        <result column="type" jdbcType="VARCHAR" property="type" />
+        <result column="media_url" jdbcType="VARCHAR" property="mediaUrl" />
+        <result column="is_user" jdbcType="TINYINT" property="isUser" />
+        <result column="duration" jdbcType="VARCHAR" property="duration" />
+        <result column="edited_text" jdbcType="VARCHAR" property="editedText" />
+        <result column="size" jdbcType="VARCHAR" property="size" />
+        <result column="title" jdbcType="VARCHAR" property="title" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.SessionContentEntity"  >
+        INSERT INTO `session_content` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`content`
+            ,`type`
+            ,`media_url`
+            ,`is_user`
+            ,`duration`
+            ,`edited_text`
+            ,`size`
+            ,`title`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{content,jdbcType=VARCHAR}
+            ,#{type,jdbcType=VARCHAR}
+            ,#{mediaUrl,jdbcType=VARCHAR}
+            ,#{isUser,jdbcType=TINYINT}
+            ,#{duration,jdbcType=VARCHAR}
+            ,#{editedText,jdbcType=VARCHAR}
+            ,#{size,jdbcType=VARCHAR}
+            ,#{title,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `session_content` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`content`
+            ,`type`
+            ,`media_url`
+            ,`is_user`
+            ,`duration`
+            ,`edited_text`
+            ,`size`
+            ,`title`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.content,jdbcType=VARCHAR}
+            ,#{item.type,jdbcType=VARCHAR}
+            ,#{item.mediaUrl,jdbcType=VARCHAR}
+            ,#{item.isUser,jdbcType=TINYINT}
+            ,#{item.duration,jdbcType=VARCHAR}
+            ,#{item.editedText,jdbcType=VARCHAR}
+            ,#{item.size,jdbcType=VARCHAR}
+            ,#{item.title,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.SessionContentEntity" >
+        UPDATE `session_content`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('content')">`content` = #{bean.content, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('type')">`type` = #{bean.type, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('mediaUrl')">`media_url` = #{bean.mediaUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isUser')">`is_user` = #{bean.isUser, jdbcType= TINYINT},</if>
+            <if test="updateFields == null or updateFields.contains('duration')">`duration` = #{bean.duration, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('editedText')">`edited_text` = #{bean.editedText, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('size')">`size` = #{bean.size, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('title')">`title` = #{bean.title, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.SessionContentEntity" >
+        UPDATE `session_content`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('content')">
+                `content` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.content, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('type')">
+                `type` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.type, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('mediaUrl')">
+                `media_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.mediaUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isUser')">
+                `is_user` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isUser, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('duration')">
+                `duration` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.duration, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('editedText')">
+                `edited_text` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.editedText, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('size')">
+                `size` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.size, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('title')">
+                `title` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.title, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `session_content` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `session_content` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `session_content`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'content'">
+                    AND `content` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'type'">
+                    AND `type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'mediaUrl'">
+                    AND `media_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isUser'">
+                    AND `is_user` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'duration'">
+                    AND `duration` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'editedText'">
+                    AND `edited_text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'size'">
+                    AND `size` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'title'">
+                    AND `title` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `session_content` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'content'">
+                    AND `content` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'type'">
+                    AND `type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'mediaUrl'">
+                    AND `media_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isUser'">
+                    AND `is_user` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'duration'">
+                    AND `duration` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'editedText'">
+                    AND `edited_text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'size'">
+                    AND `size` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'title'">
+                    AND `title` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `session_content`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.SessionContentEntity">
+        INSERT INTO `session_content` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`content`
+            ,`type`
+            ,`media_url`
+            ,`is_user`
+            ,`duration`
+            ,`edited_text`
+            ,`size`
+            ,`title`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{content,jdbcType=VARCHAR}
+            ,#{type,jdbcType=VARCHAR}
+            ,#{mediaUrl,jdbcType=VARCHAR}
+            ,#{isUser,jdbcType=TINYINT}
+            ,#{duration,jdbcType=VARCHAR}
+            ,#{editedText,jdbcType=VARCHAR}
+            ,#{size,jdbcType=VARCHAR}
+            ,#{title,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `session_content`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('content')">`content` = #{bean.content, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('type')">`type` = #{bean.type, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('mediaUrl')">`media_url` = #{bean.mediaUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isUser')">`is_user` = #{bean.isUser, jdbcType= TINYINT},</if>
+        <if test="updateFields == null or updateFields.contains('duration')">`duration` = #{bean.duration, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('editedText')">`edited_text` = #{bean.editedText, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('size')">`size` = #{bean.size, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('title')">`title` = #{bean.title, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `session_content`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `session_content`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `session_content`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

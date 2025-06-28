@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LCAPCreateIdeRoleDataPermissionCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LCAPCreateIdeRoleDataPermissionCustomizeServiceMapper">
+
+<select id="getLong" resultType="java.lang.Long">
+SELECT `lcap_role_49dec6`.`id` `id` FROM `lcap_role_49dec6` 
+<if test=" 1==1 ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 ">
+(`lcap_role_49dec6`.`role_status` = 0) 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+(`lcap_role_49dec6`.`editable` = 0) 
+</trim> 
+</if> 
+</trim> 
+</if> GROUP BY `lcap_role_49dec6`.`id`
+</select>
+</mapper>

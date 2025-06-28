@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetCreateTempTokenByAESCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetCreateTempTokenByAESCustomizeServiceMapper">
+
+<resultMap id="defaultDSSoundBridgesTempToken" type="com.defaulttenant.soundbridges.domain.entities.SoundBridgesTempTokenEntity">
+    <result column="id" property="id"/>
+    <result column="created_time" property="createdTime"/>
+    <result column="updated_time" property="updatedTime"/>
+    <result column="created_by" property="createdBy"/>
+    <result column="updated_by" property="updatedBy"/>
+    <result column="user_id" property="userId"/>
+    <result column="user_name" property="userName"/>
+    <result column="token" property="token"/>
+    <result column="exp_time" property="expTime"/>
+    <result column="login_type" property="loginType"/>
+    <result column="login_ip" property="loginIp"/>
+    <result column="login_address" property="loginAddress"/>
+    <result column="login_browser" property="loginBrowser"/>
+    <result column="login_operating_system" property="loginOperatingSystem"/>
+    <result column="login_staus" property="loginStaus"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSSoundBridgesTempToken">
+SELECT * FROM `sound_bridges_temp_token` 
+<if test=" ( tempToken!=null and tempToken.userId!=null ) or ( tempToken!=null and tempToken.token!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( tempToken!=null and tempToken.userId!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`user_id` = #{tempToken.userId}
+</trim>
+</if> 
+<if test=" ( tempToken!=null and tempToken.token!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`token` = #{tempToken.token}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`id` DESC
+</trim>
+</trim> LIMIT 1
+</select>
+</mapper>

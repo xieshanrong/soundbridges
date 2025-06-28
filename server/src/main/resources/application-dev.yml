@@ -1,0 +1,230 @@
+management:
+  server:
+    port: 9090
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: ${spring.application.id}
+  endpoints:
+    web:
+      base-path: /management
+      exposure:
+        include:
+        - health
+        - prometheus
+logging:
+  file:
+    path: ${user.home}
+  path: ${logging.file.path}
+spring:
+  mvc:
+    static-path-pattern: /**
+  resources:
+    static-locations[0]: classpath:/static/
+    static-locations[1]: classpath:/static/assets/
+    static-locations[2]: classpath:/static/packages/
+  main:
+    lazy-initialization: false
+  application:
+    name: soundbridges
+    id: 49dec575-07eb-485e-b6d7-daedce96cc1b
+  liquibase:
+    enabled: false
+  initDatabase:
+    enabled: false
+  quartz:
+    enabled: true
+  devtools:
+    restart:
+      enabled: false
+    livereload:
+      enabled: false
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/aa?useUnicode=true&characterEncoding=utf8&useSSL=false&useLegacyDatetimeCode=false&serverTimezone=Asia/Shanghai&nullCatalogMeansCurrent=true&zeroDateTimeBehavior=CONVERT_TO_NULL
+    username: root
+    password: 123456
+    connection-timeout: 3000
+    hikari:
+      poolName: Hikari
+      auto-commit: false
+      data-source-properties:
+        cachePrepStmts: true
+        prepStmtCacheSize: 250
+        prepStmtCacheSqlLimit: 2048
+        useServerPrepStmts: true
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  messages:
+    basename: i18n/messages
+mybatis:
+  mapper-locations: classpath*:mappings/**/*Mapper.xml
+  type-handlers-package: com.defaulttenant.soundbridges.repository.handler
+  configuration:
+    database-id: mysql
+    default-enum-type-handler: com.defaulttenant.soundbridges.repository.handler.AutoEnumTypeHandler
+    log-impl: org.apache.ibatis.logging.log4j2.Log4j2Impl
+    call-setters-on-nulls: true
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css, application/javascript, application/json
+    min-response-size: 1024
+lcp:
+  snowflakeNodeId: null
+  authCenter:
+    enable: true
+    address: http://nuims.low-code:8081/nuims
+    host: nuims.low-code
+    security:
+      lockMilliseconds: 900000
+      maxFailureTimes: 5
+    taskEnable: true
+    noAuthPaths: /api/lcplogics/chatCompletions:POST,/api/lcplogics/reviewRating:POST,/api/lcplogics/touristLogin:POST,/api/lcap_auth/getUser:POST,/api/IDUtil/UUIDSimple:POST,/api/lcplogics/addUserInfo:POST,/api/lcplogics/createOrUpdateGDMSetting:POST,/api/lcplogics/createOrUpdateVBCardSetting:POST,/api/lcplogics/getAiConversations:POST,/api/lcplogics/createActionRecord:POST,/api/lcplogics/getAiPromptsConfigInfo:POST,/api/lcplogics/loadSelfDirectedPracticeConfigTableView_1:POST,/api/self-directed-practice-config:DELETE,/api/self-directed-practice-config:PUT,/api/self-directed-practice-config:POST,/api/lcplogics/loadVideoBusinessCardsConfigPageTableView_1:POST,/api/video-business-cards-config:DELETE,/api/video-business-cards-config:PUT,/api/video-business-cards-config:POST,/api/lcplogics/loadGuaranteedDeliveryMsgPageTableView_1:POST,/api/guaranteed-delivery-msg-config:DELETE,/api/guaranteed-delivery-msg-config:PUT,/api/guaranteed-delivery-msg-config:POST,/api/lcplogics/loadOrderOrUnsubscribePageTableView_1:POST,/api/new-call-subscriptions:DELETE,/api/new-call-subscriptions:PUT,/api/lcplogics/aesEnc:POST,/api/new-call-subscriptions:POST,/api/lcplogics/newCallSubscription:POST,/api/lcplogics/newCallUnsign:POST,/api/lcplogics/loadAddContentSelect_1ReadingMaterialCategory:POST,/api/lcplogics/loadAddContentTableView_1:POST,/api/material-detail:DELETE,/api/material-detail:PUT,/api/material-detail:POST,/api/lcplogics/loadAddTableView_1:POST,/api/reading-material-category:DELETE,/api/reading-material-category:PUT,/api/reading-material-category:POST,/api/lcplogics/LCAPLoginNormal:POST,/api/auth_library_tools/getCookie:POST,/api/lcap_auth/removeToken:POST,/api/auth_library_tools/clearCookie:POST,/api/lcplogics/getLoginComponentUserInfo:POST,/api/yycgzjwd/yuYinConnectV6:POST,/api/lcplogics/getLoginComponentUserInfoH5:POST,/upload:POST,/upload/download_files:POST,/api/logics/downloadFile:POST,/api/logics/downloadFile:GET
+  gatewayUrl: ''
+  uiResourceAddress: /client.js
+  gatewayType: light
+  upload:
+    sinkType: s3
+    sinkPath: /app
+    s3Address: http://minio-api.cmic.site
+    s3AccessKey: ''
+    s3SecretKey: ''
+    s3Bucket: lowcode-static
+    access: public
+    ttl: -1.0
+    cdnAddress: ''
+  logResponse: false
+  logRequest: true
+  report:
+    host: ''
+    tokenKey: ''
+    domainId: null
+    projectId: null
+    reportIdMap: {}
+    componentIdMap: {}
+  nuims: http://nuims.low-code:8081
+  private: null
+  frontends:
+    pc:
+      name: pc
+      path: /
+      title: PC端
+      type: pc
+    m:
+      name: m
+      path: /m
+      title: H5端
+      type: h5
+  wechat:
+    pageTitle:
+      m: ''
+    secret:
+      m: def47e7fd1e954d3b3ac64fa27d1f286
+    appId:
+      m: wx2edea74aad8678b5
+  quartzTables:
+    SIMPROP_TRIGGERS: N49DEC57_SIMPROP_TRIGGERS
+    BLOB_TRIGGERS: N49DEC57_BLOB_TRIGGERS
+    TRIGGERS: N49DEC57_TRIGGERS
+    SIMPLE_TRIGGERS: N49DEC57_SIMPLE_TRIGGERS
+    LOCKS: N49DEC57_LOCKS
+    CRON_TRIGGERS: N49DEC57_CRON_TRIGGERS
+    FIRED_TRIGGERS: N49DEC57_FIRED_TRIGGERS
+    CALENDARS: N49DEC57_CALENDARS
+    JOB_DETAILS: N49DEC57_JOB_DETAILS
+    SCHEDULER_STATE: N49DEC57_SCHEDULER_STATE
+    PAUSED_TRIGGER_GRPS: N49DEC57_PAUSED_TRIGGER_GRPS
+upload:
+  base-path: app
+file:
+  types: text/plain;text/html;text/css;application/javascript
+extensions:
+  lcap_annotation_data_permission:
+    custom:
+      dataPermissionCacheExpireSeconds: '0'
+      dataPermissionCacheMaximumSize: '60'
+      skipLCAPEntity: 'true'
+      enableLog: 'true'
+  guardianTreasureLogin:
+    custom:
+      ssoAppId: be99669
+      ssoAppKey: L6tv7vQBrgZQCZ4
+      ssoUrl: https://secgw-nj-api.cmic.site:8443/public/SG_TokenValidate
+      key: '1234567890123456'
+      checkUrl: https://m.yun.139.com/cmic-auth-ability/login/validateToken
+      enkey: '1823423190561419'
+      eniv: 123456789012345f
+logicAuthFlag: true
+auth:
+  token:
+    secret: 62ccd87866c0682
+    expire: 86400
+  plugin:
+    list:
+      Normal:
+        category: main
+  types: Normal
+  Normal: '{"category":"main"}'
+connector:
+  default_fileStorage_connection:
+    accessKey: ''
+    secretKey: ''
+    bucket: lowcode-static
+    privateBucket: 'false'
+    endpoint: http://minio-api.cmic.site
+    pathStyleAccessEnabled: 'true'
+    cdnAddress: null
+    sinkPath: /app
+gw:
+  app:
+    addr:
+      asr: http://10.19.213.9:5618
+      AtomicCapabilities: http://10.19.219.11
+      fivegnewcalls-OpenSSL: false
+      asr-OpenSSL: true
+      lowcode: http://lcap.low-code:22988
+      AtomicCapabilities-OpenSSL: true
+      HI_TrasPA-OpenSSL: true
+      chatCompletions-OpenSSL: true
+      nuims: http://nuims.low-code:8081
+      fivegnewcalls: http://lc-svc-fivegnewcalls-dev-defaulttenant-1.ns-hz-ten-defaulttenant:8080
+      HI_TrasPA: http://10.19.213.10:8168
+      chatCompletions: http://10.19.213.10:8169
+custom:
+  loginComponent: loginComponent
+  secureGateway: secureGateway
+  secureGatewayUrl: https://dev09-defaulttenant.cmic.site/login_secgw
+  appCookieKey: authorization
+  gatewayCookieKey: middle_session
+  LoginComponentUrlH5: https://m.yun.139.com/cmic-auth-qd/index.html#/login?bname=soundBridges
+  expTime: '2592000'
+  platformKey: ${auth.token.secret}
+  encryption: QJvlWJS84zuO4tzIvlDBI7zL5XMdq2y2Xc92LVcqhZ4=
+  vi: 123456789012345f
+  bnameH5: soundBridges
+  touristID: '3152834207696384'
+  WxLoginType: WX
+  newCallAppKey: A1F409A590E04405B95F64A0A1E36B30
+  newCallApId: '725534'
+  newCallAppId: '300016757313'
+  callControlCallbackUrl: http://[2409:808a:6005:c001:9861:d14f:f448:c3d8]:8899/v1/thirdas/call/notifyResult/
+  abilityPlatformUrl: http://10.19.219.11
+  callStartsRspUrl: http://[2409:808a:6005:c001:9861:d14f:f448:c3d8]:8899/v1/thirdas/call/notifyCallEvent/
+  playVideoCallbackUrl: http://[2409:808a:6005:c001:9861:d14f:f448:c3d8]:8899/v1/thirdas/playvideo/notifyResult/
+  sysBaseUrl: http://dev09-defaulttenant.cmic.site
+  msgApId: '678123'
+  msgAppId: '300016367890'
+  msgAppKey: 4F9BDE56ED3B602C114B34345965E98B
+  api:
+    context-path: /
+  system:
+    time-zone: user
+fileStorage:
+  lcap_default_connection: '{"refConnection":"","defaultConnection":true,"title":"系统文件存储"}'

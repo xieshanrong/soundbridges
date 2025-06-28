@@ -1,0 +1,13 @@
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 335 437" class="design-iconfont">
+  <rect x="1" y="1" width="333" height="435" rx="20" fill="url(#p5vbyx0w5__paint0_linear_1154_66043)" stroke="url(#p5vbyx0w5__paint1_linear_1154_66043)" stroke-width="2"/>
+  <defs>
+    <linearGradient id="p5vbyx0w5__paint0_linear_1154_66043" x1="167.5" y1="0" x2="167.5" y2="437" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BAE9FE"/>
+      <stop offset="1" stop-color="#EFFAFF"/>
+    </linearGradient>
+    <linearGradient id="p5vbyx0w5__paint1_linear_1154_66043" x1="167.5" y1="0" x2="167.5" y2="437" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>

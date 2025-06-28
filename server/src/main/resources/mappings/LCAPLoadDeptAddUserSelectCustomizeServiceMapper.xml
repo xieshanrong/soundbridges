@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LCAPLoadDeptAddUserSelectCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LCAPLoadDeptAddUserSelectCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_47C167E7217746A55100F50A57F637C0" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_47C167E7217746A55100F50A57F637C0">
+    <result column="T2_C1" property="lCAPUser.id"/>
+    <result column="T2_C2" property="lCAPUser.createdTime"/>
+    <result column="T2_C3" property="lCAPUser.updatedTime"/>
+    <result column="T2_C4" property="lCAPUser.userId"/>
+    <result column="T2_C5" property="lCAPUser.userName"/>
+    <result column="T2_C6" property="lCAPUser.password"/>
+    <result column="T2_C7" property="lCAPUser.phone"/>
+    <result column="T2_C8" property="lCAPUser.email"/>
+    <result column="T2_C9" property="lCAPUser.displayName"/>
+    <result column="T2_C10" property="lCAPUser.status"/>
+    <result column="T2_C11" property="lCAPUser.source"/>
+    <result column="T2_C12" property="lCAPUser.directLeaderId"/>
+    <result column="T2_C13" property="lCAPUser.densePhone"/>
+    <result column="T2_C14" property="lCAPUser.openid"/>
+</resultMap>
+
+<select id="getAnonymousStructure_47C167E7217746A55100F50A57F637C0" resultMap="AnonymousStructure_47C167E7217746A55100F50A57F637C0">
+SELECT `lcap_user_49dec6`.`id` `T2_C1`,`lcap_user_49dec6`.`created_time` `T2_C2`,`lcap_user_49dec6`.`updated_time` `T2_C3`,`lcap_user_49dec6`.`user_id` `T2_C4`,`lcap_user_49dec6`.`user_name` `T2_C5`,`lcap_user_49dec6`.`password` `T2_C6`,`lcap_user_49dec6`.`phone` `T2_C7`,`lcap_user_49dec6`.`email` `T2_C8`,`lcap_user_49dec6`.`display_name` `T2_C9`,`lcap_user_49dec6`.`status` `T2_C10`,`lcap_user_49dec6`.`source` `T2_C11`,`lcap_user_49dec6`.`direct_leader_id` `T2_C12`,`lcap_user_49dec6`.`dense_phone` `T2_C13`,`lcap_user_49dec6`.`openid` `T2_C14` FROM `lcap_user_dept_mapping_49dec6` RIGHT JOIN `lcap_user_49dec6` ON `lcap_user_dept_mapping_49dec6`.`user_id` = `lcap_user_49dec6`.`user_id` 
+<if test=" 1==1 or deptId!=null or search!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or deptId!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and deptId!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+( NOT ( `lcap_user_dept_mapping_49dec6`.`dept_id` = #{deptId} ) ) 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="or">
+(( ( `lcap_user_dept_mapping_49dec6`.`dept_id` ) IS NULL )) 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and search!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`user_name` LIKE concat('%', concat(#{search, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`lcap_user_49dec6`.`id` 
+<if test=" 1==1 ">
+ASC 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

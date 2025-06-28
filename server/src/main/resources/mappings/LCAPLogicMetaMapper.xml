@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LCAPLogicMeta Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.LCAPLogicMetaMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.LCAPLogicMeta">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="logic_name" jdbcType="VARCHAR" property="logicName" />
+        <result column="return_shape" jdbcType="VARCHAR" property="returnShape" />
+        <result column="properties" jdbcType="VARCHAR" property="properties"  typeHandler="com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_3" />
+        <result column="logic_description" jdbcType="VARCHAR" property="logicDescription" />
+        <result column="is_simple" jdbcType="TINYINT" property="isSimple" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.LCAPLogicMeta"  >
+        INSERT INTO `lcap_logic_meta_49dec6` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`logic_name`
+            ,`return_shape`
+            ,`properties`
+            ,`logic_description`
+            ,`is_simple`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{logicName,jdbcType=VARCHAR}
+            ,#{returnShape,jdbcType=VARCHAR}
+            ,#{properties,jdbcType=VARCHAR,typeHandler=com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_3}
+            ,#{logicDescription,jdbcType=VARCHAR}
+            ,#{isSimple,jdbcType=TINYINT}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `lcap_logic_meta_49dec6` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`logic_name`
+            ,`return_shape`
+            ,`properties`
+            ,`logic_description`
+            ,`is_simple`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.logicName,jdbcType=VARCHAR}
+            ,#{item.returnShape,jdbcType=VARCHAR}
+            ,#{item.properties,jdbcType=VARCHAR,typeHandler=com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_3}
+            ,#{item.logicDescription,jdbcType=VARCHAR}
+            ,#{item.isSimple,jdbcType=TINYINT}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.LCAPLogicMeta" >
+        UPDATE `lcap_logic_meta_49dec6`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('logicName')">`logic_name` = #{bean.logicName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('returnShape')">`return_shape` = #{bean.returnShape, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('properties')">`properties` = #{bean.properties, jdbcType= VARCHAR, typeHandler= com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_3},</if>
+            <if test="updateFields == null or updateFields.contains('logicDescription')">`logic_description` = #{bean.logicDescription, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isSimple')">`is_simple` = #{bean.isSimple, jdbcType= TINYINT},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.LCAPLogicMeta" >
+        UPDATE `lcap_logic_meta_49dec6`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('logicName')">
+                `logic_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.logicName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('returnShape')">
+                `return_shape` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.returnShape, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('properties')">
+                `properties` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.properties, jdbcType=VARCHAR, typeHandler=com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_3}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('logicDescription')">
+                `logic_description` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.logicDescription, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isSimple')">
+                `is_simple` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isSimple, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `lcap_logic_meta_49dec6` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `lcap_logic_meta_49dec6` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `lcap_logic_meta_49dec6`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'logicName'">
+                    AND `logic_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'returnShape'">
+                    AND `return_shape` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'properties'">
+                    AND `properties` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'logicDescription'">
+                    AND `logic_description` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isSimple'">
+                    AND `is_simple` = #{value, jdbcType=TINYINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `lcap_logic_meta_49dec6` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'logicName'">
+                    AND `logic_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'returnShape'">
+                    AND `return_shape` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'properties'">
+                    AND `properties` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'logicDescription'">
+                    AND `logic_description` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isSimple'">
+                    AND `is_simple` = #{value, jdbcType=TINYINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `lcap_logic_meta_49dec6`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.LCAPLogicMeta">
+        INSERT INTO `lcap_logic_meta_49dec6` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`logic_name`
+            ,`return_shape`
+            ,`properties`
+            ,`logic_description`
+            ,`is_simple`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{logicName,jdbcType=VARCHAR}
+            ,#{returnShape,jdbcType=VARCHAR}
+            ,#{properties,jdbcType=VARCHAR,typeHandler=com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_3}
+            ,#{logicDescription,jdbcType=VARCHAR}
+            ,#{isSimple,jdbcType=TINYINT}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `lcap_logic_meta_49dec6`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('logicName')">`logic_name` = #{bean.logicName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('returnShape')">`return_shape` = #{bean.returnShape, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('properties')">`properties` = #{bean.properties, jdbcType= VARCHAR, typeHandler= com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_3},</if>
+        <if test="updateFields == null or updateFields.contains('logicDescription')">`logic_description` = #{bean.logicDescription, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isSimple')">`is_simple` = #{bean.isSimple, jdbcType= TINYINT},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `lcap_logic_meta_49dec6`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `lcap_logic_meta_49dec6`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `lcap_logic_meta_49dec6`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

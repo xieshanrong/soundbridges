@@ -1,0 +1,19 @@
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="design-iconfont">
+  <path fill="url(#6zepfw1kl__paint0_linear_439_5476)" d="M11.8564 1A11 11 0 1 0 11.8564 23A11 11 0 1 0 11.8564 1Z"/>
+  <rect x="5.07031" y="8.6582" width="2" height="4" rx="1" fill="url(#6zepfw1kl__paint1_linear_439_5476)"/>
+  <path d="M13.2217 9.00781L10.5776 10.2977C10.45 10.36 10.3691 10.4894 10.3691 10.6314V10.6314C10.3691 10.7733 10.45 10.9028 10.5776 10.965L13.2217 12.2549" stroke="url(#6zepfw1kl__paint2_linear_439_5476)" stroke-width="1.5" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="6zepfw1kl__paint0_linear_439_5476" x1="5.7773" y1="1.47826" x2="17.7338" y2="21.087" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#25BBFB"/>
+      <stop offset="1" stop-color="#2DDCFF"/>
+    </linearGradient>
+    <linearGradient id="6zepfw1kl__paint1_linear_439_5476" x1="5.07031" y1="8.6582" x2="7.07031" y2="12.1499" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#FFF6F6" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="6zepfw1kl__paint2_linear_439_5476" x1="10.3691" y1="8.61394" x2="14.94" y2="13.1545" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".9"/>
+    </linearGradient>
+  </defs>
+</svg>

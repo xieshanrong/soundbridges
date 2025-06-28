@@ -1,0 +1,19 @@
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" class="design-iconfont">
+  <g clip-path="url(#2xpgbekyj__clip0_810_12044)">
+    <path d="M11 1.58887C13.2632 1.58887 15.0984 3.42341 15.0986 5.68652V11.4238C15.0986 13.6871 13.2633 15.5225 11 15.5225C8.73678 15.5224 6.90234 13.6871 6.90234 11.4238V5.68652C6.90257 3.42347 8.73692 1.58896 11 1.58887Z" fill="url(#2xpgbekyj__paint0_linear_810_12044)"/>
+    <path d="M18.3766 11.0996V12.921C18.3766 14.6117 17.5994 16.2331 16.2161 17.4286C14.8327 18.6241 12.9564 19.2958 11.0001 19.2958C9.04369 19.2958 7.16744 18.6241 5.78407 17.4286C4.4007 16.2331 3.62354 14.6117 3.62354 12.921V11.0996" stroke="url(#2xpgbekyj__paint1_linear_810_12044)" stroke-width="2.78669" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <defs>
+    <linearGradient id="2xpgbekyj__paint0_linear_810_12044" x1="7.15009" y1="3.30032" x2="14.8509" y2="16.5008" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#66C7F1"/>
+      <stop offset="1" stop-color="#15A6E4"/>
+    </linearGradient>
+    <linearGradient id="2xpgbekyj__paint1_linear_810_12044" x1=".0001282" y1="11.0996" x2="14.3001" y2="19.8996" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#88DBFF"/>
+      <stop offset="1" stop-color="#6CD2FF"/>
+    </linearGradient>
+    <clipPath id="2xpgbekyj__clip0_810_12044">
+      <path fill="#fff" d="M0 0H22V22H0z"/>
+    </clipPath>
+  </defs>
+</svg>
