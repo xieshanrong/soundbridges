@@ -211,6 +211,7 @@ custom:
   bnameH5: soundBridges
   touristID: '3152834207696384'
   WxLoginType: WX
+  # 新通话配置
   newCallAppKey: A1F409A590E04405B95F64A0A1E36B30
   newCallApId: '725534'
   newCallAppId: '300016757313'
@@ -219,6 +220,7 @@ custom:
   callStartsRspUrl: http://[2409:808a:6005:c001:9861:d14f:f448:c3d8]:8899/v1/thirdas/call/notifyCallEvent/
   playVideoCallbackUrl: http://[2409:808a:6005:c001:9861:d14f:f448:c3d8]:8899/v1/thirdas/playvideo/notifyResult/
   sysBaseUrl: http://dev09-defaulttenant.cmic.site
+  # 必达消息配置
   msgApId: '678123'
   msgAppId: '300016367890'
   msgAppKey: 4F9BDE56ED3B602C114B34345965E98B
