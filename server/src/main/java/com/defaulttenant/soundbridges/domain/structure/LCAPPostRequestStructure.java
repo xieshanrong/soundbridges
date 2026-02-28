@@ -1,10 +1,10 @@
 package com.defaulttenant.soundbridges.domain.structure; 
 
+import com.defaulttenant.soundbridges.domain.http.HttpResponse; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
 import java.util.HashMap; 
 import java.util.Map; 
-import com.defaulttenant.soundbridges.domain.http.HttpResponse; 
 
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
 public class LCAPPostRequestStructure {

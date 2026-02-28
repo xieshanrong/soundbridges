@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated SysDictGroupEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.SysDictGroupEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.SysDictGroupEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="user_id" jdbcType="VARCHAR" property="userId" />
+        <result column="dict_group_code" jdbcType="VARCHAR" property="dictGroupCode" />
+        <result column="dict_group_name" jdbcType="VARCHAR" property="dictGroupName" />
+        <result column="dict_group_remark" jdbcType="VARCHAR" property="dictGroupRemark" />
+        <result column="dict_group_type" jdbcType="VARCHAR" property="dictGroupType" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.SysDictGroupEntity"  >
+        INSERT INTO `sys_dict_group` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`dict_group_code`
+            ,`dict_group_name`
+            ,`dict_group_remark`
+            ,`dict_group_type`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{dictGroupCode,jdbcType=VARCHAR}
+            ,#{dictGroupName,jdbcType=VARCHAR}
+            ,#{dictGroupRemark,jdbcType=VARCHAR}
+            ,#{dictGroupType,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `sys_dict_group` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`dict_group_code`
+            ,`dict_group_name`
+            ,`dict_group_remark`
+            ,`dict_group_type`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.userId,jdbcType=VARCHAR}
+            ,#{item.dictGroupCode,jdbcType=VARCHAR}
+            ,#{item.dictGroupName,jdbcType=VARCHAR}
+            ,#{item.dictGroupRemark,jdbcType=VARCHAR}
+            ,#{item.dictGroupType,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.SysDictGroupEntity" >
+        UPDATE `sys_dict_group`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('dictGroupCode')">`dict_group_code` = #{bean.dictGroupCode, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('dictGroupName')">`dict_group_name` = #{bean.dictGroupName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('dictGroupRemark')">`dict_group_remark` = #{bean.dictGroupRemark, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('dictGroupType')">`dict_group_type` = #{bean.dictGroupType, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.SysDictGroupEntity" >
+        UPDATE `sys_dict_group`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userId')">
+                `user_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('dictGroupCode')">
+                `dict_group_code` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.dictGroupCode, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('dictGroupName')">
+                `dict_group_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.dictGroupName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('dictGroupRemark')">
+                `dict_group_remark` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.dictGroupRemark, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('dictGroupType')">
+                `dict_group_type` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.dictGroupType, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `sys_dict_group` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `sys_dict_group` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `sys_dict_group`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'dictGroupCode'">
+                    AND `dict_group_code` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'dictGroupName'">
+                    AND `dict_group_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'dictGroupRemark'">
+                    AND `dict_group_remark` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'dictGroupType'">
+                    AND `dict_group_type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `sys_dict_group` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'dictGroupCode'">
+                    AND `dict_group_code` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'dictGroupName'">
+                    AND `dict_group_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'dictGroupRemark'">
+                    AND `dict_group_remark` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'dictGroupType'">
+                    AND `dict_group_type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `sys_dict_group`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.SysDictGroupEntity">
+        INSERT INTO `sys_dict_group` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`dict_group_code`
+            ,`dict_group_name`
+            ,`dict_group_remark`
+            ,`dict_group_type`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{dictGroupCode,jdbcType=VARCHAR}
+            ,#{dictGroupName,jdbcType=VARCHAR}
+            ,#{dictGroupRemark,jdbcType=VARCHAR}
+            ,#{dictGroupType,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `sys_dict_group`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('dictGroupCode')">`dict_group_code` = #{bean.dictGroupCode, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('dictGroupName')">`dict_group_name` = #{bean.dictGroupName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('dictGroupRemark')">`dict_group_remark` = #{bean.dictGroupRemark, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('dictGroupType')">`dict_group_type` = #{bean.dictGroupType, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `sys_dict_group`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `sys_dict_group`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `sys_dict_group`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

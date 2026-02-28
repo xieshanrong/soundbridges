@@ -9,6 +9,8 @@ import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.fasterxml.jackson.databind.module.SimpleModule;
+import com.fasterxml.jackson.databind.KeyDeserializer;
 import com.defaulttenant.soundbridges.util.JacksonUtils;
 
 import org.springframework.context.annotation.Bean;
@@ -45,6 +47,14 @@ public class JacksonConfiguration {
         }
     }
 
+
+    public static class LcpLocalTimeKeySerializer extends JsonSerializer<LocalTime> {
+        @Override
+        public void serialize(LocalTime localTime, JsonGenerator jsonGenerator, SerializerProvider serializerProvider) throws IOException {
+            jsonGenerator.writeFieldName(localTime.format(DateTimeFormatter.ofPattern("HH:mm:ss")));
+        }
+    }
+
     public static class LcpLocalTimeDeserializer extends JsonDeserializer<LocalTime> {
         @Override
         public LocalTime deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException, JsonProcessingException {
@@ -52,6 +62,15 @@ public class JacksonConfiguration {
             return LocalTime.parse(value, DateTimeFormatter.ISO_LOCAL_TIME);
         }
     }
+
+    public static class LcpLocalTimeKeyDeserializer extends KeyDeserializer {
+        @Override
+        public Object deserializeKey(String key, DeserializationContext ctxt) throws IOException {
+            return LocalTime.parse(key, DateTimeFormatter.ISO_LOCAL_TIME);
+        }
+
+    }
+
     public static class LcpZonedDateTimeSerializer extends JsonSerializer<ZonedDateTime> {
 
         @Override
@@ -62,11 +81,28 @@ public class JacksonConfiguration {
         }
     }
 
+    public static class LcpZonedDateTimeKeySerializer extends JsonSerializer<ZonedDateTime> {
+        private ZoneId zoneId;
+        public LcpZonedDateTimeKeySerializer() {
+            zoneId = ZoneId.of(DateTimeFormatConfiguration.DEFAULT_TIMEZONE);
+        }
+        public LcpZonedDateTimeKeySerializer(ZoneId zoneId) {
+            this.zoneId = zoneId;
+        }
+        @Override
+        public void serialize(ZonedDateTime arg0, JsonGenerator arg1, SerializerProvider arg2) throws IOException {
+            arg1.writeFieldName(arg0
+                    .withZoneSameInstant(zoneId)
+                    .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")));
+
+        }
+    }
+
     public static class LcpZonedDateTimeDeserializer extends JsonDeserializer<ZonedDateTime> {
 
         @Override
         public ZonedDateTime deserialize(JsonParser jsonParser, DeserializationContext deserializationContext)
-            throws IOException, JsonProcessingException {
+                throws IOException, JsonProcessingException {
             String value = jsonParser.getText();
             //兼容时间戳类型的txt
             try {
@@ -82,6 +118,30 @@ public class JacksonConfiguration {
         }
     }
 
+    public static class LcpZonedDateTimeKeyDeserializer extends KeyDeserializer {
+        private ZoneId zoneId;
+        public LcpZonedDateTimeKeyDeserializer() {
+            zoneId = ZoneId.of(DateTimeFormatConfiguration.DEFAULT_TIMEZONE);
+        }
+        public LcpZonedDateTimeKeyDeserializer(ZoneId zoneId) {
+            this.zoneId = zoneId;
+        }
+        @Override
+        public Object deserializeKey(String key, DeserializationContext ctxt) throws IOException {
+            //兼容时间戳类型的txt
+            try {
+                //1560924503.445000000
+                Timestamp timestamp = Timestamp.from(Instant.ofEpochMilli((long) (Double.parseDouble(key) * 1000)));
+                return ZonedDateTime.ofInstant(timestamp.toInstant(), zoneId);
+            } catch (NumberFormatException e) {
+                //2019-06-19T06:08:23.445Z
+                return ZonedDateTime
+                        .parse(key, DateTimeFormatter.ISO_DATE_TIME)
+                        .withZoneSameInstant(zoneId);
+            }
+        }
+    }
+
     public static class LcpLocalDateSerializer extends JsonSerializer<LocalDate> {
 
         @Override
@@ -90,13 +150,29 @@ public class JacksonConfiguration {
         }
     }
 
+    public static class LcpLocalDateKeySerializer extends JsonSerializer<LocalDate> {
+
+        @Override
+        public void serialize(LocalDate localDate, JsonGenerator jsonGenerator, SerializerProvider serializerProvider) throws IOException {
+            jsonGenerator.writeFieldName(localDate.format(DateTimeFormatter.ISO_DATE));
+        }
+    }
+
     public static class LcpLocalDateDeserializer extends JsonDeserializer<LocalDate> {
 
         @Override
         public LocalDate deserialize(JsonParser jsonParser, DeserializationContext deserializationContext)
-            throws IOException, JsonProcessingException {
+                throws IOException, JsonProcessingException {
             String value = jsonParser.getText();
             return LocalDate.parse(value, DateTimeFormatter.ISO_DATE);
+        }
+    }
+
+    public static class LcpLocalDateKeyDeserializer extends KeyDeserializer {
+
+        @Override
+        public Object deserializeKey(String key, DeserializationContext ctxt) throws IOException {
+            return LocalDate.parse(key, DateTimeFormatter.ISO_DATE);
         }
     }
 
@@ -113,7 +189,14 @@ public class JacksonConfiguration {
                 .deserializerByType(LocalTime.class, new LcpLocalTimeDeserializer())
                 .deserializerByType(ZonedDateTime.class,new LcpZonedDateTimeDeserializer())
                 .deserializerByType(LocalDate.class,new LcpLocalDateDeserializer());
-
+        SimpleModule simpleModule = new SimpleModule();
+        simpleModule.addKeySerializer(LocalTime.class, new LcpLocalTimeKeySerializer());
+        simpleModule.addKeySerializer(ZonedDateTime.class, new LcpZonedDateTimeKeySerializer());
+        simpleModule.addKeySerializer(LocalDate.class, new LcpLocalDateKeySerializer());
+        simpleModule.addKeyDeserializer(LocalTime.class, new LcpLocalTimeKeyDeserializer());
+        simpleModule.addKeyDeserializer(ZonedDateTime.class, new LcpZonedDateTimeKeyDeserializer());
+        simpleModule.addKeyDeserializer(LocalDate.class, new LcpLocalDateKeyDeserializer());
+        builder.modules(simpleModule);
         JacksonUtils.setMapper(builder.build());
         return builder;
     }

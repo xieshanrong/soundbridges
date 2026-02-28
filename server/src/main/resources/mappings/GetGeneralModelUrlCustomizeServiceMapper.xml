@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetGeneralModelUrlCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetGeneralModelUrlCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_B5EA8822EE5FF40B4E56D4AFDC3566B7" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_B5EA8822EE5FF40B4E56D4AFDC3566B7">
+    <result column="T2_C1" property="fileUploadRecord.createdTime"/>
+    <result column="T2_C2" property="fileUploadRecord.updatedTime"/>
+    <result column="T2_C3" property="fileUploadRecord.fileUrl"/>
+    <result column="T2_C4" property="fileUploadRecord.fileContent"/>
+    <result column="T2_C5" property="fileUploadRecord.contentId"/>
+</resultMap>
+
+<select id="getAnonymousStructure_B5EA8822EE5FF40B4E56D4AFDC3566B7" resultMap="AnonymousStructure_B5EA8822EE5FF40B4E56D4AFDC3566B7">
+SELECT `file_upload_record`.`created_time` `T2_C1`,`file_upload_record`.`updated_time` `T2_C2`,`file_upload_record`.`file_url` `T2_C3`,`file_upload_record`.`file_content` `T2_C4`,`file_upload_record`.`content_id` `T2_C5` FROM `sound_training_data` INNER JOIN `file_upload_record` ON `sound_training_data`.`upload_id` = `file_upload_record`.`id` 
+<if test=" 1==1 ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+( NOT ( ( ( `file_upload_record`.`file_url` ) IS NULL ) ) ) 
+</trim> 
+</if>
+</select>
+</mapper>

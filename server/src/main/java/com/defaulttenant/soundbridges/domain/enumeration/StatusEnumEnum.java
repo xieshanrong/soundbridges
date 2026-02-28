@@ -1,17 +1,18 @@
 package com.defaulttenant.soundbridges.domain.enumeration; 
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
 import com.fasterxml.jackson.annotation.JsonValue; 
-import com.fasterxml.jackson.databind.JsonDeserializer; 
-import com.fasterxml.jackson.databind.DeserializationContext; 
 import com.fasterxml.jackson.core.JsonParser; 
+import com.fasterxml.jackson.databind.DeserializationContext; 
+import com.fasterxml.jackson.databind.JsonDeserializer; 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum; 
 
 @JsonDeserialize(using = StatusEnumEnum.StatusEnumEnumDeserializer.class)
 public enum StatusEnumEnum implements BaseEnum<StatusEnumEnum, String>{
 
     FIELD_0("0", "未开通"),
 
-    FIELD_1("1", "已开通"),; 
+    FIELD_1("1", "已开通"); 
 
     public final String code;
 

@@ -1,11 +1,11 @@
 package com.defaulttenant.soundbridges.repository; 
 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_55622F03DF643B39E1BD78BE941CBBC9; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_5448A1BEFEF4345473EBD825020840F9; 
 import org.apache.ibatis.annotations.Param; 
 
 public interface GetOpneningGDMSettingInfoByPhoneCustomizeServiceMapper {
 
-List<AnonymousStructure_5448A1BEFEF4345473EBD825020840F9> getAnonymousStructure_5448A1BEFEF4345473EBD825020840F9(@Param("phone") String phone); 
+List<AnonymousStructure_55622F03DF643B39E1BD78BE941CBBC9> getAnonymousStructure_55622F03DF643B39E1BD78BE941CBBC9(@Param("phone") String phone); 
 
 }

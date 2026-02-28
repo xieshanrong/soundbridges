@@ -1,20 +1,20 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPRole; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A826EDE8B286A6BFA214E57D236F4588; 
+import com.defaulttenant.soundbridges.exception.HttpCodeException; 
+import com.defaulttenant.soundbridges.repository.LCAPLoadRoleManagementTableViewCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import java.lang.reflect.Field; 
 import java.util.HashMap; 
 import java.util.LinkedHashMap; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.exception.HttpCodeException; 
 import java.util.Map; 
 import org.slf4j.Logger; 
-import java.lang.reflect.Field; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPRole; 
-import com.defaulttenant.soundbridges.config.Constants; 
-import com.defaulttenant.soundbridges.repository.LCAPLoadRoleManagementTableViewCustomizeServiceMapper; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_CAC5152BAE2C91DD609E3DFEE343ACC6; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 import org.springframework.util.ReflectionUtils; 
 
 @Service
@@ -25,7 +25,7 @@ public class LCAPLoadRoleManagementTableViewCustomizeService {
     @Autowired
     private LCAPLoadRoleManagementTableViewCustomizeServiceMapper lCAPLoadRoleManagementTableViewCustomizeServiceMapper;
 
-    public AnonymousStructure_CAC5152BAE2C91DD609E3DFEE343ACC6 lCAPLoadRoleManagementTableView(Long page, Long size, String sort, String order, LCAPRole filter) {
+    public AnonymousStructure_A826EDE8B286A6BFA214E57D236F4588 lCAPLoadRoleManagementTableView(Long page, Long size, String sort, String order, LCAPRole filter) {
         if (sort == null) {
             sort = ""; 
         } 
@@ -34,13 +34,12 @@ public class LCAPLoadRoleManagementTableViewCustomizeService {
             order = ""; 
         } 
 
-        AnonymousStructure_CAC5152BAE2C91DD609E3DFEE343ACC6 result = new AnonymousStructure_CAC5152BAE2C91DD609E3DFEE343ACC6();
-        result = CommonFunctionUtil.createListPage(lCAPLoadRoleManagementTableViewCustomizeServiceMapper.getAnonymousStructure_70791B893F53C2EFB9E501591763B020(filter, page, size, getTableField("AnonymousStructure_70791B893F53C2EFB9E501591763B020", sort), order), lCAPLoadRoleManagementTableViewCustomizeServiceMapper.countAnonymousStructure_70791B893F53C2EFB9E501591763B020(filter, page, size, getTableField("AnonymousStructure_70791B893F53C2EFB9E501591763B020", sort), order).intValue(), AnonymousStructure_CAC5152BAE2C91DD609E3DFEE343ACC6.class); 
+        AnonymousStructure_A826EDE8B286A6BFA214E57D236F4588 result = new AnonymousStructure_A826EDE8B286A6BFA214E57D236F4588();
+        result = Buildins.function().createListPage(lCAPLoadRoleManagementTableViewCustomizeServiceMapper.getAnonymousStructure_46AD55010541A3F74DAF15343A168E9E(filter, page, size, getTableField("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E", sort), order), lCAPLoadRoleManagementTableViewCustomizeServiceMapper.countAnonymousStructure_46AD55010541A3F74DAF15343A168E9E(filter, page, size, getTableField("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E", sort), order).intValue(), AnonymousStructure_A826EDE8B286A6BFA214E57D236F4588.class); 
         return result;
     } 
 
-    public Map<String, Object> LCAPLoadRoleManagementTableViewValidateDefaultValue(Object ext) throws Exception {
-        Map<String, Object> elements = new HashMap<>();
+    public void LCAPLoadRoleManagementTableViewValidateDefaultValue(Object ext) throws Exception {
         try {
             Field sort = ReflectionUtils.findField(ext.getClass(), "sort");
             if (sort != null) {
@@ -49,7 +48,6 @@ public class LCAPLoadRoleManagementTableViewCustomizeService {
                     ReflectionUtils.setField(sort, ext, "");
                 } 
 
-                elements.put("sort", sort.get(ext));
             } 
 
             Field order = ReflectionUtils.findField(ext.getClass(), "order");
@@ -59,40 +57,38 @@ public class LCAPLoadRoleManagementTableViewCustomizeService {
                     ReflectionUtils.setField(order, ext, "");
                 } 
 
-                elements.put("order", order.get(ext));
             } 
 
         } catch (Exception e) {
             LCAP_LOGGER.error("validate rule set default value error", e);
             throw e; 
         } 
-        return elements;
     } 
 
     private Map<String, Map<String, String>> orderByParamToColumnMap = new HashMap();
 
     public LCAPLoadRoleManagementTableViewCustomizeService() {
-        orderByParamToColumnMap.put("AnonymousStructure_70791B893F53C2EFB9E501591763B020", new HashMap());
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("lCAPRole.id", "`lcap_role_49dec6`.`id`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("lCAPRole.createdTime", "`lcap_role_49dec6`.`created_time`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("lCAPRole.updatedTime", "`lcap_role_49dec6`.`updated_time`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("lCAPRole.createdBy", "`lcap_role_49dec6`.`created_by`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("lCAPRole.updatedBy", "`lcap_role_49dec6`.`updated_by`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("lCAPRole.uuid", "`lcap_role_49dec6`.`uuid`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("lCAPRole.name", "`lcap_role_49dec6`.`name`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("lCAPRole.description", "`lcap_role_49dec6`.`description`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("lCAPRole.roleStatus", "`lcap_role_49dec6`.`role_status`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("lCAPRole.editable", "`lcap_role_49dec6`.`editable`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("id", "`lcap_role_49dec6`.`id`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("createdTime", "`lcap_role_49dec6`.`created_time`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("updatedTime", "`lcap_role_49dec6`.`updated_time`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("createdBy", "`lcap_role_49dec6`.`created_by`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("updatedBy", "`lcap_role_49dec6`.`updated_by`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("uuid", "`lcap_role_49dec6`.`uuid`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("name", "`lcap_role_49dec6`.`name`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("description", "`lcap_role_49dec6`.`description`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("roleStatus", "`lcap_role_49dec6`.`role_status`");
-        orderByParamToColumnMap.get("AnonymousStructure_70791B893F53C2EFB9E501591763B020").put("editable", "`lcap_role_49dec6`.`editable`");
+        orderByParamToColumnMap.put("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E", new HashMap());
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("lCAPRole.id", "`lcap_role_49dec6`.`id`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("lCAPRole.createdTime", "`lcap_role_49dec6`.`created_time`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("lCAPRole.updatedTime", "`lcap_role_49dec6`.`updated_time`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("lCAPRole.createdBy", "`lcap_role_49dec6`.`created_by`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("lCAPRole.updatedBy", "`lcap_role_49dec6`.`updated_by`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("lCAPRole.uuid", "`lcap_role_49dec6`.`uuid`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("lCAPRole.name", "`lcap_role_49dec6`.`name`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("lCAPRole.description", "`lcap_role_49dec6`.`description`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("lCAPRole.roleStatus", "`lcap_role_49dec6`.`role_status`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("lCAPRole.editable", "`lcap_role_49dec6`.`editable`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("id", "`lcap_role_49dec6`.`id`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("createdTime", "`lcap_role_49dec6`.`created_time`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("updatedTime", "`lcap_role_49dec6`.`updated_time`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("createdBy", "`lcap_role_49dec6`.`created_by`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("updatedBy", "`lcap_role_49dec6`.`updated_by`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("uuid", "`lcap_role_49dec6`.`uuid`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("name", "`lcap_role_49dec6`.`name`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("description", "`lcap_role_49dec6`.`description`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("roleStatus", "`lcap_role_49dec6`.`role_status`");
+        orderByParamToColumnMap.get("AnonymousStructure_46AD55010541A3F74DAF15343A168E9E").put("editable", "`lcap_role_49dec6`.`editable`");
     } 
 
     private String getTableField(String structureName, String propertyName) {
@@ -109,7 +105,7 @@ public class LCAPLoadRoleManagementTableViewCustomizeService {
 
     private <T> T getObjectTableField(String structureName, T obj, List<String> fieldNames) {
         try {
-            T cloneObj = CommonFunctionUtil.clone(obj); 
+            T cloneObj = Buildins.function().clone(obj); 
             for (String fieldRef : fieldNames) {
                 String[] fieldNameSplit = fieldRef.split("\\."); 
                 Field field = obj.getClass().getDeclaredField(fieldNameSplit[0]); 

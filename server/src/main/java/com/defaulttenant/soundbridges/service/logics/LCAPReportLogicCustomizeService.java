@@ -1,15 +1,15 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.util.JacksonUtils; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import com.netease.lowcode.annotation.datapermission.logic.structure.LogicStructure; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.util.JacksonUtils; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.netease.lowcode.annotation.datapermission.logic.structure.LogicStructure; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPReportLogicCustomizeService {
@@ -28,13 +28,13 @@ public class LCAPReportLogicCustomizeService {
     public Boolean lCAPReportLogic(List<LogicStructure> logicContextList) {
         List<String> saveLogicNameList = new ArrayList<>();
         Boolean result = false;
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("上报逻辑数据：")).append(CommonFunctionUtil.toString(JacksonUtils.toJson(logicContextList))).toString()));
-        if (CommonFunctionUtil.hasValue(logicContextList)) {
-            saveLogicNameList = CommonFunctionUtil.listTransform(logicContextList, (item) -> item.logicName); 
+        LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("上报逻辑数据：")).append(Buildins.function().toString(JacksonUtils.toJson(logicContextList))).toString()));
+        if (Buildins.function().hasValue(logicContextList)) {
+            saveLogicNameList = Buildins.function().listTransform(logicContextList, (item) -> item.logicName); 
             lCAPJudgeDelEntityOrLogicMetaCustomizeService.lCAPJudgeDelEntityOrLogicMeta(saveLogicNameList, false);
             lCAPJudgeSaveEntityOrLogicMetaCustomizeService.lCAPJudgeSaveEntityOrLogicMeta(null, saveLogicNameList, logicContextList, false);
         } else {
-            LCAP_LOGGER.info(CommonFunctionUtil.toString("无数据权限开启，清空逻辑元数据和数据权限"));
+            LCAP_LOGGER.info(Buildins.function().toString("无数据权限开启，清空逻辑元数据和数据权限"));
             lCAPDeleteDataPermissionCustomizeService.lCAPDeleteDataPermission(false);
         } 
 

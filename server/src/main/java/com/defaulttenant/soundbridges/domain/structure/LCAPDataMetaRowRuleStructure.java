@@ -1,11 +1,11 @@
 package com.defaulttenant.soundbridges.domain.structure; 
 
+import com.defaulttenant.soundbridges.annotation.Label; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.defaulttenant.soundbridges.annotation.Label; 
+import com.netease.lowcode.annotation.datapermission.common.structure.PropertyOption; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.netease.lowcode.annotation.datapermission.common.structure.PropertyOption; 
 
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
 public class LCAPDataMetaRowRuleStructure {

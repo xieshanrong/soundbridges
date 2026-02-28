@@ -1,9 +1,9 @@
 package com.defaulttenant.soundbridges.service.dto.filters.atomic;
 
 import com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter;
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil;
+import com.defaulttenant.soundbridges.config.Constants;
 import org.apache.commons.lang3.StringUtils;
-import com.defaulttenant.soundbridges.domain.enumeration.BaseEnum;
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -89,12 +89,12 @@ public class ListLiteralQueryFilter extends AbstractQueryFilter {
 
                 if (Boolean.TRUE.toString().equals(item) || Boolean.FALSE.toString().equals(item)) {
                     listValues.add(Boolean.valueOf(item));
-                } else if (CommonFunctionUtil.DATETIME_FORMAT_PATTERN.matcher(value).find()) {
+                } else if (Constants.DATETIME_FORMAT_PATTERN.matcher(value).find()) {
                     listValues.add(ZonedDateTime.parse(value, DateTimeFormatter.ofPattern(ZONED_DATETIME_FORMAT)
                             .withZone(ZoneId.of(DEFAULT_TIMEZONE))));
-                } else if (CommonFunctionUtil.DATE_FORMAT_PATTERN.matcher(value).find()) {
+                } else if (Constants.DATE_FORMAT_PATTERN.matcher(value).find()) {
                     listValues.add(LocalDateTime.parse(value, DateTimeFormatter.ofPattern(LOCAL_DATE_FORMAT)));
-                } else if (CommonFunctionUtil.TIME_FORMAT_PATTERN.matcher(value).find()) {
+                } else if (Constants.TIME_FORMAT_PATTERN.matcher(value).find()) {
                     listValues.add(LocalDateTime.parse(value, DateTimeFormatter.ofPattern(LOCAL_TIME_FORMAT)));
                 } else {
                     if (null != item && item.startsWith(SINGLE_QUOT) && item.endsWith(SINGLE_QUOT)) {

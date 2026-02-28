@@ -1,0 +1,15 @@
+<svg width="170" height="90" viewBox="0 0 170 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="170" height="90" rx="14" fill="#FFFAEC"/>
+<mask id="mask0_49315_11496" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="170" height="90">
+<rect width="170" height="90" rx="14" fill="#FFFAEC"/>
+</mask>
+<g mask="url(#mask0_49315_11496)">
+<circle cx="122" r="50" fill="url(#paint0_linear_49315_11496)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_49315_11496" x1="72" y1="0" x2="172" y2="0" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FEF1D2"/>
+<stop offset="1" stop-color="#FFFAEC"/>
+</linearGradient>
+</defs>
+</svg>

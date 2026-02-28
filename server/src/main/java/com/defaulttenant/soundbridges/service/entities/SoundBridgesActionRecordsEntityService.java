@@ -12,17 +12,18 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.ArrayList;
-import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.http.ResponseEntity;
 import org.springframework.core.io.FileUrlResource;
+import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import com.defaulttenant.soundbridges.context.UserContext;
 import com.defaulttenant.soundbridges.domain.entities.SoundBridgesActionRecordsEntity;
@@ -38,9 +39,9 @@ import com.defaulttenant.soundbridges.service.dto.filters.logic.binary.matching.
 import com.defaulttenant.soundbridges.service.dto.filters.logic.unary.*;
 import com.defaulttenant.soundbridges.service.entities.AbstractService;
 import com.defaulttenant.soundbridges.service.entities.inner.RelationInnerService;
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil;
 import com.defaulttenant.soundbridges.util.ExcelUtil;
 import com.defaulttenant.soundbridges.util.SnowflakeIdWorker;
+import com.netease.codewave.nasl.java.tools.Buildins;
 import java.time.ZonedDateTime;
 /**
 * auto generate SoundBridgesActionRecordsEntityService ServiceImpl
@@ -49,9 +50,9 @@ import java.time.ZonedDateTime;
 */
 @Service
 public class SoundBridgesActionRecordsEntityService extends AbstractService {
-    @Resource
+    @Autowired
     private SoundBridgesActionRecordsEntityMapper mapper;
-    @Resource
+    @Autowired
     private RelationInnerService relationInnerService;
 
     private Map<String, String> entityFieldNameTitleMap = new LinkedHashMap<String, String>();
@@ -74,21 +75,15 @@ public class SoundBridgesActionRecordsEntityService extends AbstractService {
         entityFieldNameTitleMap.put("updatedBy", "更新者");
         entityFieldTitleNameMap.put("更新者", "updatedBy");
         entityFiledColumnNameMap.put("updatedBy", "updated_by");
-        entityFieldNameTitleMap.put("ip", "ip地址");
-        entityFieldTitleNameMap.put("ip地址", "ip");
-        entityFiledColumnNameMap.put("ip", "ip");
-        entityFieldNameTitleMap.put("address", "地址");
-        entityFieldTitleNameMap.put("地址", "address");
-        entityFiledColumnNameMap.put("address", "address");
         entityFieldNameTitleMap.put("userId", "用户id");
         entityFieldTitleNameMap.put("用户id", "userId");
         entityFiledColumnNameMap.put("userId", "user_id");
         entityFieldNameTitleMap.put("type", "操作类型");
         entityFieldTitleNameMap.put("操作类型", "type");
         entityFiledColumnNameMap.put("type", "type");
-        entityFieldNameTitleMap.put("displayName", "用户名称");
-        entityFieldTitleNameMap.put("用户名称", "displayName");
-        entityFiledColumnNameMap.put("displayName", "display_name");
+        entityFieldNameTitleMap.put("logContent", "日志详情内容");
+        entityFieldTitleNameMap.put("日志详情内容", "logContent");
+        entityFiledColumnNameMap.put("logContent", "log_content");
     }
 
     /**
@@ -98,7 +93,7 @@ public class SoundBridgesActionRecordsEntityService extends AbstractService {
         if (null == queryFilter) {
             queryFilter = new UnaryExpressionFilter();
         }
-        CommonFunctionUtil.preHandleQueryExpression(queryFilter, entityFiledColumnNameMap);
+        preHandleQueryExpression(queryFilter);
         return mapper.selectList(queryFilter);
     }
 
@@ -109,14 +104,14 @@ public class SoundBridgesActionRecordsEntityService extends AbstractService {
         if (null == queryFilter) {
             queryFilter = new UnaryExpressionFilter();
         }
-        CommonFunctionUtil.preHandleQueryExpression(queryFilter, entityFiledColumnNameMap);
+        preHandleQueryExpression(queryFilter);
         return mapper.count(queryFilter);
     }
 
     /**
     * auto gen export method
     **/
-    public ResponseEntity<org.springframework.core.io.Resource> export(AbstractQueryFilter queryFilter, String fields, HttpServletRequest request) {
+    public ResponseEntity<Resource> export(AbstractQueryFilter queryFilter, String fields, HttpServletRequest request) {
         try {
             Map<String, String> exportFieldMap = entityFieldNameTitleMap;
             if (fields != null && !"".equals(fields.trim())) {
@@ -128,7 +123,7 @@ public class SoundBridgesActionRecordsEntityService extends AbstractService {
 
             List<SoundBridgesActionRecordsEntity> data = list(queryFilter);
             String storeFilePath = ExcelUtil.write(data, SoundBridgesActionRecordsEntity.class, exportFieldMap);
-            org.springframework.core.io.Resource resource = null;
+            Resource resource = null;
             String contentType = null;
             resource = new FileUrlResource(storeFilePath);
             contentType = request.getServletContext().getMimeType(resource.getFile().getAbsolutePath());
@@ -328,7 +323,7 @@ public class SoundBridgesActionRecordsEntityService extends AbstractService {
         AbstractQueryFilter inQueryFilter = new InQueryFilter()
             .left(new ColumnQueryFilter("SoundBridgesActionRecords", "sound_bridges_action_records", "id", "id"))
             .right(new ListLiteralQueryFilter(ids));
-        CommonFunctionUtil.preHandleQueryExpression(inQueryFilter, entityFiledColumnNameMap);
+        preHandleQueryExpression(inQueryFilter);
         List<SoundBridgesActionRecordsEntity>  entities = mapper.selectList(inQueryFilter);
         for (SoundBridgesActionRecordsEntity entity : entities) {
             relationInnerService.onDelete(entity);
@@ -413,7 +408,7 @@ public class SoundBridgesActionRecordsEntityService extends AbstractService {
         } else {
             UserContext.UserInfo currentUserInfo = UserContext.getCurrentUserInfo();
             String currentUserName = null == currentUserInfo ? null : currentUserInfo.getUserName();
-            CommonFunctionUtil.preHandleQueryExpression(filter, entityFiledColumnNameMap);
+            preHandleQueryExpression(filter);
             entity.setUpdatedTime(ZonedDateTime.now(ZoneId.of("UTC")));
             entity.setCreatedBy(StringUtils.isBlank(entity.getCreatedBy()) ? currentUserName : entity.getCreatedBy());
             entity.setUpdatedBy(StringUtils.isBlank(entity.getUpdatedBy()) ? currentUserName : entity.getUpdatedBy());
@@ -431,10 +426,28 @@ public class SoundBridgesActionRecordsEntityService extends AbstractService {
             throw new HttpCodeException(400, ErrorCodeEnum.PARAM_REQUIRED.code, AbstractQueryFilter.class);
         }
 
-        CommonFunctionUtil.preHandleQueryExpression(filter, entityFiledColumnNameMap);
+        preHandleQueryExpression(filter);
         return mapper.deleteBy(filter);
     }
 
     protected void entityValidate(SoundBridgesActionRecordsEntity entity, List<String> updateFields) {
+        if ((null == updateFields || updateFields.contains("logContent")) && null != entity.getLogContent() && entity.getLogContent().length() > 16777215L) {
+            throw ErrorManager.ofDatabaseConstraintViolationError("属性logContent长度不能超过16777215，当前值'" + entity.getLogContent() + "'");
+        }
+    }
+
+    private void preHandleQueryExpression(AbstractQueryFilter filter) {
+        if (filter == null) {
+            return;
+        }
+        if (filter instanceof ColumnQueryFilter) {
+            String propertyName = ((ColumnQueryFilter) filter).getProperty().getName();
+            String columnName = entityFiledColumnNameMap.get(propertyName);
+            columnName = null == columnName ? propertyName : columnName;
+            ((ColumnQueryFilter) filter).setColumnName(columnName);
+            return;
+        }
+        preHandleQueryExpression(filter.getLeft());
+        preHandleQueryExpression(filter.getRight());
     }
 }

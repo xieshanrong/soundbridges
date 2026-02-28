@@ -1,10 +1,11 @@
 package com.defaulttenant.soundbridges.domain.enumeration; 
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
 import com.fasterxml.jackson.annotation.JsonValue; 
-import com.fasterxml.jackson.databind.JsonDeserializer; 
-import com.fasterxml.jackson.databind.DeserializationContext; 
 import com.fasterxml.jackson.core.JsonParser; 
+import com.fasterxml.jackson.databind.DeserializationContext; 
+import com.fasterxml.jackson.databind.JsonDeserializer; 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum; 
 
 @JsonDeserialize(using = PhraseTypeEnum.PhraseTypeEnumDeserializer.class)
 public enum PhraseTypeEnum implements BaseEnum<PhraseTypeEnum, String>{
@@ -19,7 +20,19 @@ public enum PhraseTypeEnum implements BaseEnum<PhraseTypeEnum, String>{
 
     FIELD_4("4", "旅游"),
 
-    FIELD_5("5", "历史"),; 
+    FIELD_5("5", "历史"),
+
+    FIELD_6("6", "植物"),
+
+    FIELD_7("7", "音乐"),
+
+    FIELD_8("8", "动物"),
+
+    FIELD_9("9", "人物"),
+
+    FIELD_10("10", "果蔬"),
+
+    FIELD_11("11", "体育"); 
 
     public final String code;
 

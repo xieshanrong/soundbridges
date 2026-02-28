@@ -1,15 +1,15 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPRole; 
+import com.defaulttenant.soundbridges.repository.GetRoleInfoCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.repository.GetRoleInfoCustomizeServiceMapper; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPRole; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class GetRoleInfoCustomizeService {
@@ -22,9 +22,9 @@ public class GetRoleInfoCustomizeService {
     public Long getRoleInfo() {
         List<LCAPRole> roleList = new ArrayList<>();
         Long result = 0L;
-        roleList = CommonFunctionUtil.listTransform(getRoleInfoCustomizeServiceMapper.getAnonymousStructure_70791B893F53C2EFB9E501591763B020(), (item) -> item.lCAPRole); 
-        if ((CommonFunctionUtil.length(roleList).compareTo(0L) > 0)) {
-            result = CommonFunctionUtil.listHead(roleList).id; 
+        roleList = Buildins.function().listTransform(getRoleInfoCustomizeServiceMapper.getAnonymousStructure_46AD55010541A3F74DAF15343A168E9E(), (item) -> item.lCAPRole); 
+        if ((Buildins.function().length(roleList).compareTo(0L) > 0)) {
+            result = Buildins.function().listHead(roleList).id; 
         } else {
         } 
 

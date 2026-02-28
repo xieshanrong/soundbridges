@@ -20,6 +20,7 @@
         <result column="is_guiding" jdbcType="TINYINT" property="isGuiding" />
         <result column="guide" jdbcType="VARCHAR" property="guide" />
         <result column="answer" jdbcType="VARCHAR" property="answer" />
+        <result column="img" jdbcType="VARCHAR" property="img" />
     </resultMap>
 
     <!--
@@ -44,6 +45,7 @@
             ,`is_guiding`
             ,`guide`
             ,`answer`
+            ,`img`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -61,6 +63,7 @@
             ,#{isGuiding,jdbcType=TINYINT}
             ,#{guide,jdbcType=VARCHAR}
             ,#{answer,jdbcType=VARCHAR}
+            ,#{img,jdbcType=VARCHAR}
         )
     </insert>
 
@@ -81,6 +84,7 @@
             ,`is_guiding`
             ,`guide`
             ,`answer`
+            ,`img`
         )
         VALUES
         <foreach collection="list" item="item" index="index" separator=",">
@@ -100,6 +104,7 @@
             ,#{item.isGuiding,jdbcType=TINYINT}
             ,#{item.guide,jdbcType=VARCHAR}
             ,#{item.answer,jdbcType=VARCHAR}
+            ,#{item.img,jdbcType=VARCHAR}
          )
         </foreach>
     </insert>
@@ -121,6 +126,7 @@
             <if test="updateFields == null or updateFields.contains('isGuiding')">`is_guiding` = #{bean.isGuiding, jdbcType= TINYINT},</if>
             <if test="updateFields == null or updateFields.contains('guide')">`guide` = #{bean.guide, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('answer')">`answer` = #{bean.answer, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('img')">`img` = #{bean.img, jdbcType= VARCHAR},</if>
         </set>
         where `id` = #{bean.id}
     </update>
@@ -226,6 +232,13 @@
                 </foreach>
                 END,
             </if>
+            <if test="updateFields == null or updateFields.contains('img')">
+                `img` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.img, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
         </set>
         where `id` in
         <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
@@ -295,6 +308,9 @@
                 <when test="property == 'answer'">
                     AND `answer` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'img'">
+                    AND `img` = #{value, jdbcType=VARCHAR}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -351,6 +367,9 @@
                 <when test="property == 'answer'">
                     AND `answer` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'img'">
+                    AND `img` = #{value, jdbcType=VARCHAR}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -383,6 +402,7 @@
             ,`is_guiding`
             ,`guide`
             ,`answer`
+            ,`img`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -400,6 +420,7 @@
             ,#{isGuiding,jdbcType=TINYINT}
             ,#{guide,jdbcType=VARCHAR}
             ,#{answer,jdbcType=VARCHAR}
+            ,#{img,jdbcType=VARCHAR}
         )
     </insert>
 
@@ -421,6 +442,7 @@
         <if test="updateFields == null or updateFields.contains('isGuiding')">`is_guiding` = #{bean.isGuiding, jdbcType= TINYINT},</if>
         <if test="updateFields == null or updateFields.contains('guide')">`guide` = #{bean.guide, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('answer')">`answer` = #{bean.answer, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('img')">`img` = #{bean.img, jdbcType= VARCHAR},</if>
         </set>
         where ${filter.sql("mysql")} 
 

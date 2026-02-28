@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated SoundTaskConfigEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.SoundTaskConfigEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.SoundTaskConfigEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="activity_id" jdbcType="BIGINT" property="activityId" />
+        <result column="task_title" jdbcType="VARCHAR" property="taskTitle" />
+        <result column="subtitle" jdbcType="VARCHAR" property="subtitle" />
+        <result column="task_code" jdbcType="VARCHAR" property="taskCode" />
+        <result column="task_status" jdbcType="VARCHAR" property="taskStatus" />
+        <result column="sort_order" jdbcType="BIGINT" property="sortOrder" />
+        <result column="prompt_rich_text" jdbcType="VARCHAR" property="promptRichText" />
+        <result column="is_personal" jdbcType="VARCHAR" property="isPersonal" />
+        <result column="pic" jdbcType="VARCHAR" property="pic" />
+        <result column="total_amount" jdbcType="VARCHAR" property="totalAmount" />
+        <result column="total_quantity" jdbcType="BIGINT" property="totalQuantity" />
+        <result column="received_quantity" jdbcType="BIGINT" property="receivedQuantity" />
+        <result column="previous_task_id" jdbcType="BIGINT" property="previousTaskId" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundTaskConfigEntity"  >
+        INSERT INTO `sound_task_config` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`activity_id`
+            ,`task_title`
+            ,`subtitle`
+            ,`task_code`
+            ,`task_status`
+            ,`sort_order`
+            ,`prompt_rich_text`
+            ,`is_personal`
+            ,`pic`
+            ,`total_amount`
+            ,`total_quantity`
+            ,`received_quantity`
+            ,`previous_task_id`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{activityId,jdbcType=BIGINT}
+            ,#{taskTitle,jdbcType=VARCHAR}
+            ,#{subtitle,jdbcType=VARCHAR}
+            ,#{taskCode,jdbcType=VARCHAR}
+            ,#{taskStatus,jdbcType=VARCHAR}
+            ,#{sortOrder,jdbcType=BIGINT}
+            ,#{promptRichText,jdbcType=VARCHAR}
+            ,#{isPersonal,jdbcType=VARCHAR}
+            ,#{pic,jdbcType=VARCHAR}
+            ,#{totalAmount,jdbcType=VARCHAR}
+            ,#{totalQuantity,jdbcType=BIGINT}
+            ,#{receivedQuantity,jdbcType=BIGINT}
+            ,#{previousTaskId,jdbcType=BIGINT}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `sound_task_config` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`activity_id`
+            ,`task_title`
+            ,`subtitle`
+            ,`task_code`
+            ,`task_status`
+            ,`sort_order`
+            ,`prompt_rich_text`
+            ,`is_personal`
+            ,`pic`
+            ,`total_amount`
+            ,`total_quantity`
+            ,`received_quantity`
+            ,`previous_task_id`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.activityId,jdbcType=BIGINT}
+            ,#{item.taskTitle,jdbcType=VARCHAR}
+            ,#{item.subtitle,jdbcType=VARCHAR}
+            ,#{item.taskCode,jdbcType=VARCHAR}
+            ,#{item.taskStatus,jdbcType=VARCHAR}
+            ,#{item.sortOrder,jdbcType=BIGINT}
+            ,#{item.promptRichText,jdbcType=VARCHAR}
+            ,#{item.isPersonal,jdbcType=VARCHAR}
+            ,#{item.pic,jdbcType=VARCHAR}
+            ,#{item.totalAmount,jdbcType=VARCHAR}
+            ,#{item.totalQuantity,jdbcType=BIGINT}
+            ,#{item.receivedQuantity,jdbcType=BIGINT}
+            ,#{item.previousTaskId,jdbcType=BIGINT}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundTaskConfigEntity" >
+        UPDATE `sound_task_config`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('activityId')">`activity_id` = #{bean.activityId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('taskTitle')">`task_title` = #{bean.taskTitle, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('subtitle')">`subtitle` = #{bean.subtitle, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('taskCode')">`task_code` = #{bean.taskCode, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('taskStatus')">`task_status` = #{bean.taskStatus, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('sortOrder')">`sort_order` = #{bean.sortOrder, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('promptRichText')">`prompt_rich_text` = #{bean.promptRichText, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isPersonal')">`is_personal` = #{bean.isPersonal, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('pic')">`pic` = #{bean.pic, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('totalAmount')">`total_amount` = #{bean.totalAmount, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('totalQuantity')">`total_quantity` = #{bean.totalQuantity, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('receivedQuantity')">`received_quantity` = #{bean.receivedQuantity, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('previousTaskId')">`previous_task_id` = #{bean.previousTaskId, jdbcType= BIGINT},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundTaskConfigEntity" >
+        UPDATE `sound_task_config`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('activityId')">
+                `activity_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.activityId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('taskTitle')">
+                `task_title` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.taskTitle, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('subtitle')">
+                `subtitle` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.subtitle, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('taskCode')">
+                `task_code` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.taskCode, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('taskStatus')">
+                `task_status` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.taskStatus, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('sortOrder')">
+                `sort_order` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.sortOrder, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('promptRichText')">
+                `prompt_rich_text` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.promptRichText, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isPersonal')">
+                `is_personal` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isPersonal, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('pic')">
+                `pic` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.pic, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('totalAmount')">
+                `total_amount` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.totalAmount, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('totalQuantity')">
+                `total_quantity` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.totalQuantity, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('receivedQuantity')">
+                `received_quantity` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.receivedQuantity, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('previousTaskId')">
+                `previous_task_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.previousTaskId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `sound_task_config` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `sound_task_config` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `sound_task_config`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'activityId'">
+                    AND `activity_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'taskTitle'">
+                    AND `task_title` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'subtitle'">
+                    AND `subtitle` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'taskCode'">
+                    AND `task_code` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'taskStatus'">
+                    AND `task_status` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sortOrder'">
+                    AND `sort_order` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'promptRichText'">
+                    AND `prompt_rich_text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isPersonal'">
+                    AND `is_personal` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'pic'">
+                    AND `pic` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'totalAmount'">
+                    AND `total_amount` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'totalQuantity'">
+                    AND `total_quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'receivedQuantity'">
+                    AND `received_quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'previousTaskId'">
+                    AND `previous_task_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `sound_task_config` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'activityId'">
+                    AND `activity_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'taskTitle'">
+                    AND `task_title` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'subtitle'">
+                    AND `subtitle` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'taskCode'">
+                    AND `task_code` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'taskStatus'">
+                    AND `task_status` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sortOrder'">
+                    AND `sort_order` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'promptRichText'">
+                    AND `prompt_rich_text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isPersonal'">
+                    AND `is_personal` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'pic'">
+                    AND `pic` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'totalAmount'">
+                    AND `total_amount` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'totalQuantity'">
+                    AND `total_quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'receivedQuantity'">
+                    AND `received_quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'previousTaskId'">
+                    AND `previous_task_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `sound_task_config`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundTaskConfigEntity">
+        INSERT INTO `sound_task_config` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`activity_id`
+            ,`task_title`
+            ,`subtitle`
+            ,`task_code`
+            ,`task_status`
+            ,`sort_order`
+            ,`prompt_rich_text`
+            ,`is_personal`
+            ,`pic`
+            ,`total_amount`
+            ,`total_quantity`
+            ,`received_quantity`
+            ,`previous_task_id`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{activityId,jdbcType=BIGINT}
+            ,#{taskTitle,jdbcType=VARCHAR}
+            ,#{subtitle,jdbcType=VARCHAR}
+            ,#{taskCode,jdbcType=VARCHAR}
+            ,#{taskStatus,jdbcType=VARCHAR}
+            ,#{sortOrder,jdbcType=BIGINT}
+            ,#{promptRichText,jdbcType=VARCHAR}
+            ,#{isPersonal,jdbcType=VARCHAR}
+            ,#{pic,jdbcType=VARCHAR}
+            ,#{totalAmount,jdbcType=VARCHAR}
+            ,#{totalQuantity,jdbcType=BIGINT}
+            ,#{receivedQuantity,jdbcType=BIGINT}
+            ,#{previousTaskId,jdbcType=BIGINT}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `sound_task_config`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('activityId')">`activity_id` = #{bean.activityId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('taskTitle')">`task_title` = #{bean.taskTitle, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('subtitle')">`subtitle` = #{bean.subtitle, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('taskCode')">`task_code` = #{bean.taskCode, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('taskStatus')">`task_status` = #{bean.taskStatus, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('sortOrder')">`sort_order` = #{bean.sortOrder, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('promptRichText')">`prompt_rich_text` = #{bean.promptRichText, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isPersonal')">`is_personal` = #{bean.isPersonal, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('pic')">`pic` = #{bean.pic, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('totalAmount')">`total_amount` = #{bean.totalAmount, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('totalQuantity')">`total_quantity` = #{bean.totalQuantity, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('receivedQuantity')">`received_quantity` = #{bean.receivedQuantity, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('previousTaskId')">`previous_task_id` = #{bean.previousTaskId, jdbcType= BIGINT},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `sound_task_config`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `sound_task_config`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `sound_task_config`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

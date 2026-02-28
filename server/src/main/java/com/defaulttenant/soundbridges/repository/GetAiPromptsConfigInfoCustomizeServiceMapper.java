@@ -1,10 +1,10 @@
 package com.defaulttenant.soundbridges.repository; 
 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_C31A9D702AC22418E0FA29F34CA80D6B; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_F266A02EACAFC35A228C50BBC26D4086; 
 
 public interface GetAiPromptsConfigInfoCustomizeServiceMapper {
 
-List<AnonymousStructure_F266A02EACAFC35A228C50BBC26D4086> getAnonymousStructure_F266A02EACAFC35A228C50BBC26D4086(); 
+List<AnonymousStructure_C31A9D702AC22418E0FA29F34CA80D6B> getAnonymousStructure_C31A9D702AC22418E0FA29F34CA80D6B(); 
 
 }

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetUserInfoCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetUserInfoCustomizeServiceMapper">
+
+<resultMap id="defaultDSLCAPUser" type="com.defaulttenant.soundbridges.domain.entities.LCAPUser">
+    <result column="id" property="id"/>
+    <result column="created_time" property="createdTime"/>
+    <result column="updated_time" property="updatedTime"/>
+    <result column="user_id" property="userId"/>
+    <result column="user_name" property="userName"/>
+    <result column="password" property="password"/>
+    <result column="phone" property="phone"/>
+    <result column="email" property="email"/>
+    <result column="display_name" property="displayName"/>
+    <result column="status" property="status"/>
+    <result column="source" property="source"/>
+    <result column="direct_leader_id" property="directLeaderId"/>
+    <result column="dense_phone" property="densePhone"/>
+    <result column="openid" property="openid"/>
+    <result column="pro_picture_url" property="proPictureUrl"/>
+    <result column="inside_user" property="insideUser"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSLCAPUser">
+select * FROM `lcap_user_49dec6` 
+<if test=" phone!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`phone` = #{phone}
+</trim>
+</if> LIMIT 1
+</select>
+</mapper>

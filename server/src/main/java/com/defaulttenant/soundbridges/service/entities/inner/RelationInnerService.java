@@ -21,7 +21,7 @@ import com.defaulttenant.soundbridges.repository.entities.LCAPRolePerMappingMapp
 import com.defaulttenant.soundbridges.repository.entities.LCAPRowRuleItemMapper;
 import com.defaulttenant.soundbridges.repository.entities.LCAPUserDeptMappingMapper;
 import com.defaulttenant.soundbridges.repository.entities.LCAPUserRoleMappingMapper;
-import com.defaulttenant.soundbridges.repository.entities.MaterialDetailEntityMapper;
+import com.defaulttenant.soundbridges.repository.entities.WhiteListManagementEntityMapper;
 import com.defaulttenant.soundbridges.util.SpringUtils;
 
 /**
@@ -46,6 +46,9 @@ public class RelationInnerService {
         new RelationPayload("userId", LCAPUserRoleMappingMapper.class, "userId", "cascade"),
         new RelationPayload("userId", LCAPUserDeptMappingMapper.class, "userId", "cascade")
         )));
+        relationMap.put("FunctionIdConfigEntity", new ArrayList<>(Arrays.asList(
+        new RelationPayload("id", WhiteListManagementEntityMapper.class, "functionConfigId", "protect")
+        )));
         relationMap.put("LCAPPermission", new ArrayList<>(Arrays.asList(
         new RelationPayload("id", LCAPPerResMappingMapper.class, "permissionId", "cascade"),
         new RelationPayload("id", LCAPRolePerMappingMapper.class, "permissionId", "cascade")
@@ -54,9 +57,6 @@ public class RelationInnerService {
         new RelationPayload("id", LCAPUserRoleMappingMapper.class, "roleId", "cascade"),
         new RelationPayload("id", LCAPRolePerMappingMapper.class, "roleId", "cascade"),
         new RelationPayload("id", LCAPDataPermissionMapper.class, "roleId", "cascade")
-        )));
-        relationMap.put("ReadingMaterialCategoryEntity", new ArrayList<>(Arrays.asList(
-        new RelationPayload("id", MaterialDetailEntityMapper.class, "category_id", "protect")
         )));
         relationMap.put("LCAPDepartment", new ArrayList<>(Arrays.asList(
         new RelationPayload("deptId", LCAPUserDeptMappingMapper.class, "deptId", "cascade")

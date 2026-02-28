@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LoadUserEnrollmentPageTableViewCo2CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LoadUserEnrollmentPageTableViewCo2CustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_6CACD5355A1D182591C8B4B78879C230" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_6CACD5355A1D182591C8B4B78879C230">
+    <id column="T1_C1" property="userEnrollment.id"/>
+    <result column="T1_C2" property="userEnrollment.createdTime"/>
+    <result column="T1_C3" property="userEnrollment.updatedTime"/>
+    <result column="T1_C4" property="userEnrollment.createdBy"/>
+    <result column="T1_C5" property="userEnrollment.updatedBy"/>
+    <result column="T1_C6" property="userEnrollment.userId"/>
+    <result column="T1_C7" property="userEnrollment.activityId"/>
+    <result column="T1_C8" property="userEnrollment.userName"/>
+    <result column="T1_C9" property="userEnrollment.userPhone"/>
+    <result column="T1_C10" property="userEnrollment.userIdNumber"/>
+    <result column="T1_C11" property="userEnrollment.imgUrl"/>
+    <result column="T1_C12" property="userEnrollment.registrationStatus"/>
+    <result column="T1_C13" property="userEnrollment.submissionTime"/>
+    <result column="T1_C14" property="userEnrollment.reason"/>
+    <result column="T1_C15" property="userEnrollment.isRead"/>
+    <result column="T1_C16" property="userEnrollment.expTime"/>
+    <result column="T1_C17" property="userEnrollment.verify"/>
+    <result column="T1_C18" property="userEnrollment.densePhone"/>
+    <result column="T1_C19" property="userEnrollment.denseUserIdNumber"/>
+    <result column="T1_C20" property="userEnrollment.denseUserName"/>
+    <result column="T1_C21" property="userEnrollment.isDelete"/>
+    <result column="T1_C22" property="userEnrollment.isWhitelist"/>
+</resultMap>
+
+<select id="getAnonymousStructure_6CACD5355A1D182591C8B4B78879C230" resultMap="AnonymousStructure_6CACD5355A1D182591C8B4B78879C230">
+SELECT `user_enrollment`.`id` `T1_C1`,`user_enrollment`.`created_time` `T1_C2`,`user_enrollment`.`updated_time` `T1_C3`,`user_enrollment`.`created_by` `T1_C4`,`user_enrollment`.`updated_by` `T1_C5`,`user_enrollment`.`user_id` `T1_C6`,`user_enrollment`.`activity_id` `T1_C7`,`user_enrollment`.`user_name` `T1_C8`,`user_enrollment`.`user_phone` `T1_C9`,`user_enrollment`.`user_id_number` `T1_C10`,`user_enrollment`.`img_url` `T1_C11`,`user_enrollment`.`registration_status` `T1_C12`,`user_enrollment`.`submission_time` `T1_C13`,`user_enrollment`.`reason` `T1_C14`,`user_enrollment`.`is_read` `T1_C15`,`user_enrollment`.`exp_time` `T1_C16`,`user_enrollment`.`verify` `T1_C17`,`user_enrollment`.`dense_phone` `T1_C18`,`user_enrollment`.`dense_user_id_number` `T1_C19`,`user_enrollment`.`dense_user_name` `T1_C20`,`user_enrollment`.`is_delete` `T1_C21`,`user_enrollment`.`is_whitelist` `T1_C22` FROM `user_enrollment` 
+<if test=" 1==1 or endTime!=null or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.imgUrl!=null ) or ( filter!=null and filter.reason!=null ) or ( filter!=null and filter.registrationStatus!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userIdNumber!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userPhone!=null ) or ( filter!=null and filter.verify!=null ) or startTime!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or endTime!=null or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.imgUrl!=null ) or ( filter!=null and filter.reason!=null ) or ( filter!=null and filter.registrationStatus!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userIdNumber!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userPhone!=null ) or startTime!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or endTime!=null or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.imgUrl!=null ) or ( filter!=null and filter.registrationStatus!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userIdNumber!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userPhone!=null ) or startTime!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.imgUrl!=null ) or ( filter!=null and filter.registrationStatus!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userIdNumber!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userPhone!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.imgUrl!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userIdNumber!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userPhone!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userIdNumber!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userPhone!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userPhone!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`user_id` LIKE concat('%', concat(#{filter.userId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.activityId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`activity_id` = #{filter.activityId} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`user_name` LIKE concat('%', concat(#{filter.userName, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.userPhone!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`user_phone` LIKE concat('%', concat(#{filter.userPhone, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.userIdNumber!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`user_id_number` LIKE concat('%', concat(#{filter.userIdNumber, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.imgUrl!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`img_url` LIKE concat('%', concat(#{filter.imgUrl, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.registrationStatus!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`registration_status` = #{filter.registrationStatus} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 or endTime!=null or startTime!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and startTime!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`submission_time` &gt;= #{startTime} 
+</trim> 
+</if> 
+<if test=" 1==1 and endTime!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`submission_time` &lt;= #{endTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.reason!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`reason` LIKE concat('%', concat(#{filter.reason, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.verify!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`verify` = #{filter.verify} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" sort!=null ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" sort!=null ">
+
+<trim  suffix=",">
+${sort} 
+<if test=" order!=null ">
+${@com.defaulttenant.soundbridges.util.SqlInjectCheckUtil@checkAscOrDesc(order)} 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and lcap_71860C77_page!=null and lcap_F7BD60B7_size!=null ">
+ LIMIT ${( lcap_F7BD60B7_size * ( lcap_71860C77_page - 1 ) )}, ${lcap_F7BD60B7_size} 
+</if>
+</select>
+
+<select id="countAnonymousStructure_6CACD5355A1D182591C8B4B78879C230" resultType="java.lang.Long">
+SELECT COUNT(*) FROM `user_enrollment` 
+<if test=" 1==1 or endTime!=null or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.imgUrl!=null ) or ( filter!=null and filter.reason!=null ) or ( filter!=null and filter.registrationStatus!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userIdNumber!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userPhone!=null ) or ( filter!=null and filter.verify!=null ) or startTime!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or endTime!=null or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.imgUrl!=null ) or ( filter!=null and filter.reason!=null ) or ( filter!=null and filter.registrationStatus!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userIdNumber!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userPhone!=null ) or startTime!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or endTime!=null or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.imgUrl!=null ) or ( filter!=null and filter.registrationStatus!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userIdNumber!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userPhone!=null ) or startTime!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.imgUrl!=null ) or ( filter!=null and filter.registrationStatus!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userIdNumber!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userPhone!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.imgUrl!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userIdNumber!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userPhone!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userIdNumber!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userPhone!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userPhone!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.userId!=null ) or ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`user_id` LIKE concat('%', concat(#{filter.userId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.activityId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`activity_id` = #{filter.activityId} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`user_name` LIKE concat('%', concat(#{filter.userName, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.userPhone!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`user_phone` LIKE concat('%', concat(#{filter.userPhone, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.userIdNumber!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`user_id_number` LIKE concat('%', concat(#{filter.userIdNumber, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.imgUrl!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`img_url` LIKE concat('%', concat(#{filter.imgUrl, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.registrationStatus!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`registration_status` = #{filter.registrationStatus} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 or endTime!=null or startTime!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and startTime!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`submission_time` &gt;= #{startTime} 
+</trim> 
+</if> 
+<if test=" 1==1 and endTime!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`submission_time` &lt;= #{endTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.reason!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`reason` LIKE concat('%', concat(#{filter.reason, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.verify!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment`.`verify` = #{filter.verify} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LoadFunctionIdConfigPageTableViewCo2CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LoadFunctionIdConfigPageTableViewCo2CustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_1392EE34756A65CE34E6937EC6676E39" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_1392EE34756A65CE34E6937EC6676E39">
+    <id column="T1_C1" property="functionIdConfig.id"/>
+    <result column="T1_C2" property="functionIdConfig.createdTime"/>
+    <result column="T1_C3" property="functionIdConfig.updatedTime"/>
+    <result column="T1_C4" property="functionIdConfig.createdBy"/>
+    <result column="T1_C5" property="functionIdConfig.updatedBy"/>
+    <result column="T1_C6" property="functionIdConfig.functionId"/>
+    <result column="T1_C7" property="functionIdConfig.functionName"/>
+    <result column="T1_C8" property="functionIdConfig.functionStatus"/>
+</resultMap>
+
+<select id="getAnonymousStructure_1392EE34756A65CE34E6937EC6676E39" resultMap="AnonymousStructure_1392EE34756A65CE34E6937EC6676E39">
+SELECT `function_id_config`.`id` `T1_C1`,`function_id_config`.`created_time` `T1_C2`,`function_id_config`.`updated_time` `T1_C3`,`function_id_config`.`created_by` `T1_C4`,`function_id_config`.`updated_by` `T1_C5`,`function_id_config`.`function_id` `T1_C6`,`function_id_config`.`function_name` `T1_C7`,`function_id_config`.`function_status` `T1_C8` FROM `function_id_config` 
+<if test=" 1==1 or createdEndTime!=null or createdStartTime!=null or ( filter!=null and filter.functionId!=null ) or ( filter!=null and filter.functionName!=null ) or ( filter!=null and filter.functionStatus!=null ) or updatedEndTime!=null or updatedStartTime!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or createdEndTime!=null or createdStartTime!=null or ( filter!=null and filter.functionId!=null ) or ( filter!=null and filter.functionName!=null ) or ( filter!=null and filter.functionStatus!=null ) or updatedStartTime!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or createdEndTime!=null or createdStartTime!=null or ( filter!=null and filter.functionId!=null ) or ( filter!=null and filter.functionName!=null ) or ( filter!=null and filter.functionStatus!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or createdStartTime!=null or ( filter!=null and filter.functionId!=null ) or ( filter!=null and filter.functionName!=null ) or ( filter!=null and filter.functionStatus!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.functionId!=null ) or ( filter!=null and filter.functionName!=null ) or ( filter!=null and filter.functionStatus!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.functionId!=null ) or ( filter!=null and filter.functionName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.functionId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`function_id_config`.`function_id` = #{filter.functionId} 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.functionName!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`function_id_config`.`function_name` = #{filter.functionName} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.functionStatus!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`function_id_config`.`function_status` = #{filter.functionStatus} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and createdStartTime!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`function_id_config`.`created_time` &gt;= #{createdStartTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and createdEndTime!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`function_id_config`.`created_time` &lt;= #{createdEndTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and updatedStartTime!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`function_id_config`.`updated_time` &gt;= #{updatedStartTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and updatedEndTime!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`function_id_config`.`updated_time` &lt;= #{updatedEndTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" sort!=null ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" sort!=null ">
+
+<trim  suffix=",">
+${sort} 
+<if test=" order!=null ">
+${@com.defaulttenant.soundbridges.util.SqlInjectCheckUtil@checkAscOrDesc(order)} 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and lcap_71860C77_page!=null and lcap_F7BD60B7_size!=null ">
+ LIMIT ${( lcap_F7BD60B7_size * ( lcap_71860C77_page - 1 ) )}, ${lcap_F7BD60B7_size} 
+</if>
+</select>
+
+<select id="countAnonymousStructure_1392EE34756A65CE34E6937EC6676E39" resultType="java.lang.Long">
+SELECT COUNT(*) FROM `function_id_config` 
+<if test=" 1==1 or createdEndTime!=null or createdStartTime!=null or ( filter!=null and filter.functionId!=null ) or ( filter!=null and filter.functionName!=null ) or ( filter!=null and filter.functionStatus!=null ) or updatedEndTime!=null or updatedStartTime!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or createdEndTime!=null or createdStartTime!=null or ( filter!=null and filter.functionId!=null ) or ( filter!=null and filter.functionName!=null ) or ( filter!=null and filter.functionStatus!=null ) or updatedStartTime!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or createdEndTime!=null or createdStartTime!=null or ( filter!=null and filter.functionId!=null ) or ( filter!=null and filter.functionName!=null ) or ( filter!=null and filter.functionStatus!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or createdStartTime!=null or ( filter!=null and filter.functionId!=null ) or ( filter!=null and filter.functionName!=null ) or ( filter!=null and filter.functionStatus!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.functionId!=null ) or ( filter!=null and filter.functionName!=null ) or ( filter!=null and filter.functionStatus!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.functionId!=null ) or ( filter!=null and filter.functionName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.functionId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`function_id_config`.`function_id` = #{filter.functionId} 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.functionName!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`function_id_config`.`function_name` = #{filter.functionName} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.functionStatus!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`function_id_config`.`function_status` = #{filter.functionStatus} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and createdStartTime!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`function_id_config`.`created_time` &gt;= #{createdStartTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and createdEndTime!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`function_id_config`.`created_time` &lt;= #{createdEndTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and updatedStartTime!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`function_id_config`.`updated_time` &gt;= #{updatedStartTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and updatedEndTime!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`function_id_config`.`updated_time` &lt;= #{updatedEndTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

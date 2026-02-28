@@ -1,15 +1,15 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_C626CACBC58BA06887EEAAA70FAD3591; 
+import com.defaulttenant.soundbridges.repository.GetExpireTimeByUseridCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_77099D2E65E5815F41E8F5A3D2D84138; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.repository.GetExpireTimeByUseridCustomizeServiceMapper; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class GetExpireTimeByUseridCustomizeService {
@@ -20,10 +20,10 @@ public class GetExpireTimeByUseridCustomizeService {
     private GetExpireTimeByUseridCustomizeServiceMapper getExpireTimeByUseridCustomizeServiceMapper;
 
     public Boolean getExpireTimeByUserid(String userId) {
-        List<AnonymousStructure_77099D2E65E5815F41E8F5A3D2D84138> res = new ArrayList<>();
+        List<AnonymousStructure_C626CACBC58BA06887EEAAA70FAD3591> res = new ArrayList<>();
         Boolean result = false;
-        res = getExpireTimeByUseridCustomizeServiceMapper.getAnonymousStructure_77099D2E65E5815F41E8F5A3D2D84138(userId); 
-        if (CommonFunctionUtil.hasValue(res)) {
+        res = getExpireTimeByUseridCustomizeServiceMapper.getAnonymousStructure_C626CACBC58BA06887EEAAA70FAD3591(userId); 
+        if (Buildins.function().hasValue(res)) {
             result = true; 
         } else {
             result = false; 

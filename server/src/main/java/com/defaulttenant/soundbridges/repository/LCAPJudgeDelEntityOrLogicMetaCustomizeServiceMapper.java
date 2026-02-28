@@ -1,19 +1,19 @@
 package com.defaulttenant.soundbridges.repository; 
 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_0695500381F1AB551742491037C6E904; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_9F3662E3EF06488B7A9C4A8878E9C4EE; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_AE56CB94A33179D0A9EED126A5544B45; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_B347BE96D1C3E30B743C7EF6D26982A5; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_7E0E3711C8F04CD2E91C507B336679CC; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_F596B746DC08704D55A3AF5333D966BF; 
 import org.apache.ibatis.annotations.Param; 
 
 public interface LCAPJudgeDelEntityOrLogicMetaCustomizeServiceMapper {
 
-List<AnonymousStructure_7E0E3711C8F04CD2E91C507B336679CC> getAnonymousStructure_7E0E3711C8F04CD2E91C507B336679CC(@Param("saveEntityOrLogicNameList") List<String> saveEntityOrLogicNameList); 
+List<AnonymousStructure_0695500381F1AB551742491037C6E904> getAnonymousStructure_0695500381F1AB551742491037C6E904(@Param("saveEntityOrLogicNameList") List<String> saveEntityOrLogicNameList); 
 
-List<AnonymousStructure_B347BE96D1C3E30B743C7EF6D26982A5> getAnonymousStructure_B347BE96D1C3E30B743C7EF6D26982A5(@Param("entityOrLogicNameList") List<String> entityOrLogicNameList); 
+List<AnonymousStructure_9F3662E3EF06488B7A9C4A8878E9C4EE> getAnonymousStructure_9F3662E3EF06488B7A9C4A8878E9C4EE(@Param("entityOrLogicNameList") List<String> entityOrLogicNameList); 
 
-List<AnonymousStructure_F596B746DC08704D55A3AF5333D966BF> getAnonymousStructure_F596B746DC08704D55A3AF5333D966BF(@Param("saveEntityOrLogicNameList") List<String> saveEntityOrLogicNameList); 
+List<AnonymousStructure_AE56CB94A33179D0A9EED126A5544B45> getAnonymousStructure_AE56CB94A33179D0A9EED126A5544B45(@Param("saveEntityOrLogicNameList") List<String> saveEntityOrLogicNameList); 
 
-List<AnonymousStructure_B347BE96D1C3E30B743C7EF6D26982A5> getAnonymousStructure_B347BE96D1C3E30B743C7EF6D26982A51(@Param("entityOrLogicNameList") List<String> entityOrLogicNameList); 
+List<AnonymousStructure_9F3662E3EF06488B7A9C4A8878E9C4EE> getAnonymousStructure_9F3662E3EF06488B7A9C4A8878E9C4EE1(@Param("entityOrLogicNameList") List<String> entityOrLogicNameList); 
 
 }

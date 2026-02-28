@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetMaterialExportCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetMaterialExportCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_40B933B91721EF3FF2A40365B06DB74E" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_40B933B91721EF3FF2A40365B06DB74E">
+    <result column="T1_C1" property="readingMaterialCategory.materialName"/>
+    <result column="T1_C2" property="readingMaterialCategory.createdTime"/>
+    <result column="T2_C1" property="materialDetail.content"/>
+    <result column="T2_C2" property="materialDetail.pinyin"/>
+    <result column="T2_C3" property="materialDetail.createdTime"/>
+</resultMap>
+
+<select id="getAnonymousStructure_40B933B91721EF3FF2A40365B06DB74E" resultMap="AnonymousStructure_40B933B91721EF3FF2A40365B06DB74E">
+SELECT `reading_material_category`.`material_name` `T1_C1`,`material_detail`.`content` `T2_C1`,`material_detail`.`pinyin` `T2_C2`,`reading_material_category`.`created_time` `T1_C2`,`material_detail`.`created_time` `T2_C3` FROM `reading_material_category` INNER JOIN `material_detail` ON `reading_material_category`.`id` = `material_detail`.`category_id` 
+<if test=" 1==1 and categoty!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`reading_material_category`.`category` = #{categoty} 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`reading_material_category`.`created_time` 
+<if test=" 1==1 ">
+ASC 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`material_detail`.`created_time` 
+<if test=" 1==1 ">
+ASC 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

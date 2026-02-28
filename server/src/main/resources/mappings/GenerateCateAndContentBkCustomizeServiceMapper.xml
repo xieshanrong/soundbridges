@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GenerateCateAndContentBkCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GenerateCateAndContentBkCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_6F63874E5254098CE6BE239F4764C933" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_6F63874E5254098CE6BE239F4764C933">
+    <id column="T1_C1" property="readingMaterialCategory.id"/>
+    <result column="T1_C2" property="readingMaterialCategory.createdTime"/>
+    <result column="T1_C3" property="readingMaterialCategory.updatedTime"/>
+    <result column="T1_C4" property="readingMaterialCategory.createdBy"/>
+    <result column="T1_C5" property="readingMaterialCategory.updatedBy"/>
+    <result column="T1_C6" property="readingMaterialCategory.materialName"/>
+    <result column="T1_C7" property="readingMaterialCategory.category"/>
+    <result column="T1_C8" property="readingMaterialCategory.cover1"/>
+    <result column="T1_C9" property="readingMaterialCategory.cover2"/>
+    <result column="T1_C10" property="readingMaterialCategory.cover3"/>
+    <result column="T1_C11" property="readingMaterialCategory.createUserId"/>
+    <result column="T1_C12" property="readingMaterialCategory.materialConfigId"/>
+</resultMap>
+
+<select id="getAnonymousStructure_6F63874E5254098CE6BE239F4764C933" resultMap="AnonymousStructure_6F63874E5254098CE6BE239F4764C933">
+SELECT `reading_material_category`.`id` `T1_C1`,`reading_material_category`.`created_time` `T1_C2`,`reading_material_category`.`updated_time` `T1_C3`,`reading_material_category`.`created_by` `T1_C4`,`reading_material_category`.`updated_by` `T1_C5`,`reading_material_category`.`material_name` `T1_C6`,`reading_material_category`.`category` `T1_C7`,`reading_material_category`.`cover1` `T1_C8`,`reading_material_category`.`cover2` `T1_C9`,`reading_material_category`.`cover3` `T1_C10`,`reading_material_category`.`create_user_id` `T1_C11`,`reading_material_category`.`material_config_id` `T1_C12` FROM `reading_material_category` 
+<if test=" 1==1 or userid!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and userid!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`reading_material_category`.`create_user_id` = #{userid} 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+( NOT ( ( ( `reading_material_category`.`material_config_id` ) IS NULL ) ) ) 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+
+<resultMap id="AnonymousStructure_4A79BD5DCBAC67FECE049F898BC1F9EE" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_4A79BD5DCBAC67FECE049F898BC1F9EE">
+    <result column="T2_C1" property="soundMaterialConfig.id"/>
+    <result column="T2_C2" property="soundMaterialConfig.createdTime"/>
+    <result column="T2_C3" property="soundMaterialConfig.updatedTime"/>
+    <result column="T2_C4" property="soundMaterialConfig.createdBy"/>
+    <result column="T2_C5" property="soundMaterialConfig.updatedBy"/>
+    <result column="T2_C6" property="soundMaterialConfig.activityId"/>
+    <result column="T2_C7" property="soundMaterialConfig.taskId"/>
+    <result column="T2_C8" property="soundMaterialConfig.status"/>
+    <result column="T2_C9" property="soundMaterialConfig.rewardAmount"/>
+    <result column="T2_C10" property="soundMaterialConfig.aeaProdName"/>
+    <result column="T2_C11" property="soundMaterialConfig.quantity"/>
+    <result column="T2_C12" property="soundMaterialConfig.userId"/>
+    <result column="T2_C13" property="soundMaterialConfig.materialName"/>
+    <result column="T2_C14" property="soundMaterialConfig.materialPic"/>
+    <result column="T2_C15" property="soundMaterialConfig.remainingQuantity"/>
+    <result column="T2_C16" property="soundMaterialConfig.activityResourceAllocationId"/>
+    <result column="T2_C17" property="soundMaterialConfig.issuedQuantity"/>
+    <result column="T2_C18" property="soundMaterialConfig.sortOrder"/>
+    <result column="T2_C19" property="soundMaterialConfig.displayAmount"/>
+    <result column="T2_C20" property="soundMaterialConfig.claimTimes"/>
+    <result column="T2_C21" property="soundMaterialConfig.subName"/>
+    <result column="T2_C22" property="soundMaterialConfig.version"/>
+</resultMap>
+
+<select id="getAnonymousStructure_4A79BD5DCBAC67FECE049F898BC1F9EE" resultMap="AnonymousStructure_4A79BD5DCBAC67FECE049F898BC1F9EE">
+SELECT `sound_material_config`.`id` `T2_C1`,`sound_material_config`.`created_time` `T2_C2`,`sound_material_config`.`updated_time` `T2_C3`,`sound_material_config`.`created_by` `T2_C4`,`sound_material_config`.`updated_by` `T2_C5`,`sound_material_config`.`activity_id` `T2_C6`,`sound_material_config`.`task_id` `T2_C7`,`sound_material_config`.`status` `T2_C8`,`sound_material_config`.`reward_amount` `T2_C9`,`sound_material_config`.`aea_prod_name` `T2_C10`,`sound_material_config`.`quantity` `T2_C11`,`sound_material_config`.`user_id` `T2_C12`,`sound_material_config`.`material_name` `T2_C13`,`sound_material_config`.`material_pic` `T2_C14`,`sound_material_config`.`remaining_quantity` `T2_C15`,`sound_material_config`.`activity_resource_allocation_id` `T2_C16`,`sound_material_config`.`issued_quantity` `T2_C17`,`sound_material_config`.`sort_order` `T2_C18`,`sound_material_config`.`display_amount` `T2_C19`,`sound_material_config`.`claim_times` `T2_C20`,`sound_material_config`.`sub_name` `T2_C21`,`sound_material_config`.`version` `T2_C22` FROM `sound_task_config` LEFT JOIN `sound_material_config` ON `sound_task_config`.`id` = `sound_material_config`.`task_id` 
+<if test=" 1==1 ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`task_status` = '1' 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`is_personal` = '1' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_material_config`.`status` = '1' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+
+<resultMap id="defaultDSAnonymousStructure_9A05E482DA3CFE6168EAD90FB9514E0F" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_9A05E482DA3CFE6168EAD90FB9514E0F">
+    <result column="content" property="content"/>
+    <result column="material_name" property="materialName"/>
+    <result column="pinyin" property="pinyin"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSAnonymousStructure_9A05E482DA3CFE6168EAD90FB9514E0F">
+SELECT DISTINCT `md`.`content`,`md`.`material_name`,`md`.`pinyin` FROM `reading_material_category` `rmc` LEFT JOIN `material_detail` `md` ON `rmc`.`id` = `md`.`category_id` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`rmc`.`category` NOT IN ( '7' , '8' ) and `md`.`content` is not null
+</trim> 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	RAND()
+</trim>
+</trim> LIMIT 150
+</select>
+</mapper>

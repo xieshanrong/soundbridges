@@ -1,14 +1,14 @@
 package com.defaulttenant.soundbridges.domain.entities; 
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect; 
-import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import com.defaulttenant.soundbridges.annotation.Label; 
 import com.defaulttenant.soundbridges.config.DateTimeFormatConfiguration; 
+import com.defaulttenant.soundbridges.domain.enumeration.LoginStatusEnumEnum; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
+import com.fasterxml.jackson.annotation.JsonFormat; 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import java.time.ZonedDateTime; 
 import javax.validation.constraints.NotNull; 
-import com.fasterxml.jackson.annotation.JsonFormat; 
-import com.defaulttenant.soundbridges.domain.enumeration.LoginStatusEnumEnum; 
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
@@ -40,12 +40,6 @@ public class SoundBridgesLoginlogEntity {
 
     @Label("登录用户名称")
     public String displayName;
-
-    @Label("登录用户ip")
-    public String loginIp;
-
-    @Label("登录用户地址")
-    public String loginAddress;
 
     @Label("登录用户时间")
     @JsonFormat(pattern = DateTimeFormatConfiguration.ZONED_DATETIME_FORMAT,timezone = DateTimeFormatConfiguration.DEFAULT_TIMEZONE)
@@ -119,22 +113,6 @@ public class SoundBridgesLoginlogEntity {
 
     public void setDisplayName(String displayName) {
         this.displayName = displayName; 
-    } 
-
-    public String getLoginIp() {
-        return loginIp;
-    } 
-
-    public void setLoginIp(String loginIp) {
-        this.loginIp = loginIp; 
-    } 
-
-    public String getLoginAddress() {
-        return loginAddress;
-    } 
-
-    public void setLoginAddress(String loginAddress) {
-        this.loginAddress = loginAddress; 
     } 
 
     public ZonedDateTime getLoginTime() {

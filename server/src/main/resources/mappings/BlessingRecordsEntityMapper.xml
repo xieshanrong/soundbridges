@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated BlessingRecordsEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.BlessingRecordsEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.BlessingRecordsEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="user_id" jdbcType="VARCHAR" property="userId" />
+        <result column="template_id" jdbcType="BIGINT" property="templateId" />
+        <result column="audio_id" jdbcType="VARCHAR" property="audioId" />
+        <result column="audio_blessing_url" jdbcType="VARCHAR" property="audioBlessingUrl" />
+        <result column="h5_url" jdbcType="VARCHAR" property="h5Url" />
+        <result column="has_shared" jdbcType="VARCHAR" property="hasShared" />
+        <result column="open_count" jdbcType="BIGINT" property="openCount" />
+        <result column="has_rewarded" jdbcType="TINYINT" property="hasRewarded" />
+        <result column="expired_time" jdbcType="TIMESTAMP" property="expiredTime" />
+        <result column="nick_name" jdbcType="VARCHAR" property="nickName" />
+        <result column="has_expired" jdbcType="TINYINT" property="hasExpired" />
+        <result column="dense_phone" jdbcType="VARCHAR" property="densePhone" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.BlessingRecordsEntity"  >
+        INSERT INTO `blessing_records` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`template_id`
+            ,`audio_id`
+            ,`audio_blessing_url`
+            ,`h5_url`
+            ,`has_shared`
+            ,`open_count`
+            ,`has_rewarded`
+            ,`expired_time`
+            ,`nick_name`
+            ,`has_expired`
+            ,`dense_phone`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{templateId,jdbcType=BIGINT}
+            ,#{audioId,jdbcType=VARCHAR}
+            ,#{audioBlessingUrl,jdbcType=VARCHAR}
+            ,#{h5Url,jdbcType=VARCHAR}
+            ,#{hasShared,jdbcType=VARCHAR}
+            ,#{openCount,jdbcType=BIGINT}
+            ,#{hasRewarded,jdbcType=TINYINT}
+            ,#{expiredTime,jdbcType=TIMESTAMP}
+            ,#{nickName,jdbcType=VARCHAR}
+            ,#{hasExpired,jdbcType=TINYINT}
+            ,#{densePhone,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `blessing_records` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`template_id`
+            ,`audio_id`
+            ,`audio_blessing_url`
+            ,`h5_url`
+            ,`has_shared`
+            ,`open_count`
+            ,`has_rewarded`
+            ,`expired_time`
+            ,`nick_name`
+            ,`has_expired`
+            ,`dense_phone`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.userId,jdbcType=VARCHAR}
+            ,#{item.templateId,jdbcType=BIGINT}
+            ,#{item.audioId,jdbcType=VARCHAR}
+            ,#{item.audioBlessingUrl,jdbcType=VARCHAR}
+            ,#{item.h5Url,jdbcType=VARCHAR}
+            ,#{item.hasShared,jdbcType=VARCHAR}
+            ,#{item.openCount,jdbcType=BIGINT}
+            ,#{item.hasRewarded,jdbcType=TINYINT}
+            ,#{item.expiredTime,jdbcType=TIMESTAMP}
+            ,#{item.nickName,jdbcType=VARCHAR}
+            ,#{item.hasExpired,jdbcType=TINYINT}
+            ,#{item.densePhone,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.BlessingRecordsEntity" >
+        UPDATE `blessing_records`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('templateId')">`template_id` = #{bean.templateId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('audioId')">`audio_id` = #{bean.audioId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('audioBlessingUrl')">`audio_blessing_url` = #{bean.audioBlessingUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('h5Url')">`h5_url` = #{bean.h5Url, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('hasShared')">`has_shared` = #{bean.hasShared, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('openCount')">`open_count` = #{bean.openCount, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('hasRewarded')">`has_rewarded` = #{bean.hasRewarded, jdbcType= TINYINT},</if>
+            <if test="updateFields == null or updateFields.contains('expiredTime')">`expired_time` = #{bean.expiredTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('nickName')">`nick_name` = #{bean.nickName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('hasExpired')">`has_expired` = #{bean.hasExpired, jdbcType= TINYINT},</if>
+            <if test="updateFields == null or updateFields.contains('densePhone')">`dense_phone` = #{bean.densePhone, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.BlessingRecordsEntity" >
+        UPDATE `blessing_records`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userId')">
+                `user_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('templateId')">
+                `template_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.templateId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('audioId')">
+                `audio_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.audioId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('audioBlessingUrl')">
+                `audio_blessing_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.audioBlessingUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('h5Url')">
+                `h5_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.h5Url, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('hasShared')">
+                `has_shared` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.hasShared, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('openCount')">
+                `open_count` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.openCount, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('hasRewarded')">
+                `has_rewarded` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.hasRewarded, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('expiredTime')">
+                `expired_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.expiredTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('nickName')">
+                `nick_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.nickName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('hasExpired')">
+                `has_expired` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.hasExpired, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('densePhone')">
+                `dense_phone` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.densePhone, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `blessing_records` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `blessing_records` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `blessing_records`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'templateId'">
+                    AND `template_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'audioId'">
+                    AND `audio_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'audioBlessingUrl'">
+                    AND `audio_blessing_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'h5Url'">
+                    AND `h5_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'hasShared'">
+                    AND `has_shared` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'openCount'">
+                    AND `open_count` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'hasRewarded'">
+                    AND `has_rewarded` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'expiredTime'">
+                    AND `expired_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'nickName'">
+                    AND `nick_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'hasExpired'">
+                    AND `has_expired` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'densePhone'">
+                    AND `dense_phone` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `blessing_records` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'templateId'">
+                    AND `template_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'audioId'">
+                    AND `audio_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'audioBlessingUrl'">
+                    AND `audio_blessing_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'h5Url'">
+                    AND `h5_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'hasShared'">
+                    AND `has_shared` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'openCount'">
+                    AND `open_count` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'hasRewarded'">
+                    AND `has_rewarded` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'expiredTime'">
+                    AND `expired_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'nickName'">
+                    AND `nick_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'hasExpired'">
+                    AND `has_expired` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'densePhone'">
+                    AND `dense_phone` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `blessing_records`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.BlessingRecordsEntity">
+        INSERT INTO `blessing_records` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`template_id`
+            ,`audio_id`
+            ,`audio_blessing_url`
+            ,`h5_url`
+            ,`has_shared`
+            ,`open_count`
+            ,`has_rewarded`
+            ,`expired_time`
+            ,`nick_name`
+            ,`has_expired`
+            ,`dense_phone`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{templateId,jdbcType=BIGINT}
+            ,#{audioId,jdbcType=VARCHAR}
+            ,#{audioBlessingUrl,jdbcType=VARCHAR}
+            ,#{h5Url,jdbcType=VARCHAR}
+            ,#{hasShared,jdbcType=VARCHAR}
+            ,#{openCount,jdbcType=BIGINT}
+            ,#{hasRewarded,jdbcType=TINYINT}
+            ,#{expiredTime,jdbcType=TIMESTAMP}
+            ,#{nickName,jdbcType=VARCHAR}
+            ,#{hasExpired,jdbcType=TINYINT}
+            ,#{densePhone,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `blessing_records`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('templateId')">`template_id` = #{bean.templateId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('audioId')">`audio_id` = #{bean.audioId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('audioBlessingUrl')">`audio_blessing_url` = #{bean.audioBlessingUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('h5Url')">`h5_url` = #{bean.h5Url, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('hasShared')">`has_shared` = #{bean.hasShared, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('openCount')">`open_count` = #{bean.openCount, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('hasRewarded')">`has_rewarded` = #{bean.hasRewarded, jdbcType= TINYINT},</if>
+        <if test="updateFields == null or updateFields.contains('expiredTime')">`expired_time` = #{bean.expiredTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('nickName')">`nick_name` = #{bean.nickName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('hasExpired')">`has_expired` = #{bean.hasExpired, jdbcType= TINYINT},</if>
+        <if test="updateFields == null or updateFields.contains('densePhone')">`dense_phone` = #{bean.densePhone, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `blessing_records`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `blessing_records`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `blessing_records`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

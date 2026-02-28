@@ -18,6 +18,11 @@
         <result column="score" jdbcType="BIGINT" property="score" />
         <result column="status" jdbcType="VARCHAR" property="status" />
         <result column="phrase_type" jdbcType="VARCHAR" property="phraseType" />
+        <result column="sentence_type" jdbcType="VARCHAR" property="sentenceType" />
+        <result column="article_type" jdbcType="VARCHAR" property="articleType" />
+        <result column="title" jdbcType="VARCHAR" property="title" />
+        <result column="content" jdbcType="VARCHAR" property="content" />
+        <result column="poem_content_list" jdbcType="VARCHAR" property="poemContentList"  typeHandler="com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_1" />
     </resultMap>
 
     <!--
@@ -40,6 +45,11 @@
             ,`score`
             ,`status`
             ,`phrase_type`
+            ,`sentence_type`
+            ,`article_type`
+            ,`title`
+            ,`content`
+            ,`poem_content_list`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -55,6 +65,11 @@
             ,#{score,jdbcType=BIGINT}
             ,#{status,jdbcType=VARCHAR}
             ,#{phraseType,jdbcType=VARCHAR}
+            ,#{sentenceType,jdbcType=VARCHAR}
+            ,#{articleType,jdbcType=VARCHAR}
+            ,#{title,jdbcType=VARCHAR}
+            ,#{content,jdbcType=VARCHAR}
+            ,#{poemContentList,jdbcType=VARCHAR,typeHandler=com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_1}
         )
     </insert>
 
@@ -73,6 +88,11 @@
             ,`score`
             ,`status`
             ,`phrase_type`
+            ,`sentence_type`
+            ,`article_type`
+            ,`title`
+            ,`content`
+            ,`poem_content_list`
         )
         VALUES
         <foreach collection="list" item="item" index="index" separator=",">
@@ -90,6 +110,11 @@
             ,#{item.score,jdbcType=BIGINT}
             ,#{item.status,jdbcType=VARCHAR}
             ,#{item.phraseType,jdbcType=VARCHAR}
+            ,#{item.sentenceType,jdbcType=VARCHAR}
+            ,#{item.articleType,jdbcType=VARCHAR}
+            ,#{item.title,jdbcType=VARCHAR}
+            ,#{item.content,jdbcType=VARCHAR}
+            ,#{item.poemContentList,jdbcType=VARCHAR,typeHandler=com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_1}
          )
         </foreach>
     </insert>
@@ -109,6 +134,11 @@
             <if test="updateFields == null or updateFields.contains('score')">`score` = #{bean.score, jdbcType= BIGINT},</if>
             <if test="updateFields == null or updateFields.contains('status')">`status` = #{bean.status, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('phraseType')">`phrase_type` = #{bean.phraseType, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('sentenceType')">`sentence_type` = #{bean.sentenceType, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('articleType')">`article_type` = #{bean.articleType, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('title')">`title` = #{bean.title, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('content')">`content` = #{bean.content, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('poemContentList')">`poem_content_list` = #{bean.poemContentList, jdbcType= VARCHAR, typeHandler= com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_1},</if>
         </set>
         where `id` = #{bean.id}
     </update>
@@ -200,6 +230,41 @@
                 </foreach>
                 END,
             </if>
+            <if test="updateFields == null or updateFields.contains('sentenceType')">
+                `sentence_type` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.sentenceType, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('articleType')">
+                `article_type` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.articleType, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('title')">
+                `title` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.title, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('content')">
+                `content` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.content, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('poemContentList')">
+                `poem_content_list` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.poemContentList, jdbcType=VARCHAR, typeHandler=com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_1}
+                </foreach>
+                END,
+            </if>
         </set>
         where `id` in
         <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
@@ -263,6 +328,21 @@
                 <when test="property == 'phraseType'">
                     AND `phrase_type` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'sentenceType'">
+                    AND `sentence_type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'articleType'">
+                    AND `article_type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'title'">
+                    AND `title` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'content'">
+                    AND `content` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'poemContentList'">
+                    AND `poem_content_list` = #{value, jdbcType=VARCHAR}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -313,6 +393,21 @@
                 <when test="property == 'phraseType'">
                     AND `phrase_type` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'sentenceType'">
+                    AND `sentence_type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'articleType'">
+                    AND `article_type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'title'">
+                    AND `title` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'content'">
+                    AND `content` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'poemContentList'">
+                    AND `poem_content_list` = #{value, jdbcType=VARCHAR}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -343,6 +438,11 @@
             ,`score`
             ,`status`
             ,`phrase_type`
+            ,`sentence_type`
+            ,`article_type`
+            ,`title`
+            ,`content`
+            ,`poem_content_list`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -358,6 +458,11 @@
             ,#{score,jdbcType=BIGINT}
             ,#{status,jdbcType=VARCHAR}
             ,#{phraseType,jdbcType=VARCHAR}
+            ,#{sentenceType,jdbcType=VARCHAR}
+            ,#{articleType,jdbcType=VARCHAR}
+            ,#{title,jdbcType=VARCHAR}
+            ,#{content,jdbcType=VARCHAR}
+            ,#{poemContentList,jdbcType=VARCHAR,typeHandler=com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_1}
         )
     </insert>
 
@@ -377,6 +482,11 @@
         <if test="updateFields == null or updateFields.contains('score')">`score` = #{bean.score, jdbcType= BIGINT},</if>
         <if test="updateFields == null or updateFields.contains('status')">`status` = #{bean.status, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('phraseType')">`phrase_type` = #{bean.phraseType, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('sentenceType')">`sentence_type` = #{bean.sentenceType, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('articleType')">`article_type` = #{bean.articleType, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('title')">`title` = #{bean.title, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('content')">`content` = #{bean.content, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('poemContentList')">`poem_content_list` = #{bean.poemContentList, jdbcType= VARCHAR, typeHandler= com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_1},</if>
         </set>
         where ${filter.sql("mysql")} 
 

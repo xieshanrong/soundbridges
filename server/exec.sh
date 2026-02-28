@@ -1,2 +1,2 @@
 #!/bin/sh
-exec java $JAVA_OPTS  -Dspring.profiles.active=$LOWCODE_SERVICE_ENV  -jar /app.jar
+exec java $JAVA_OPTS  $JAVA_SYSTEM_OPTS -jar /app.jar

@@ -1,21 +1,21 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import java.util.HashMap; 
-import com.netease.lowcode.auth.util.http.HttpRequestHandler; 
-import com.netease.lowcode.auth.util.encrypt.EncryptHandler; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import java.util.Map; 
-import com.netease.lowcode.auth.domain.LCAPUser; 
-import com.netease.lowcode.auth.util.http.NaslCookie; 
-import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_DB888B8BD7DBFF31665BCA5E50FB8625; 
-import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.service.system.configuration.NaslConfigurationComponent; 
 import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_E6F8194367DD26A5E795A7144D117BE2; 
 import com.defaulttenant.soundbridges.repository.GetUserOverriddenLcap_authCustomizeServiceMapper; 
+import com.defaulttenant.soundbridges.service.system.configuration.NaslConfigurationComponent; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import com.netease.lowcode.auth.domain.LCAPUser; 
+import com.netease.lowcode.auth.util.encrypt.EncryptHandler; 
 import com.netease.lowcode.auth.util.encrypt.NaslJwtToken; 
+import com.netease.lowcode.auth.util.http.HttpRequestHandler; 
+import com.netease.lowcode.auth.util.http.NaslCookie; 
+import java.util.HashMap; 
+import java.util.Map; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class GetUserOverriddenLcap_authCustomizeService {
@@ -32,27 +32,34 @@ public class GetUserOverriddenLcap_authCustomizeService {
         NaslCookie naslCookie = new NaslCookie();
         NaslJwtToken token = new NaslJwtToken();
         Map<String, String> extensionInfosMap = new HashMap<>();
-        AnonymousStructure_DB888B8BD7DBFF31665BCA5E50FB8625 userRoleMapping = new AnonymousStructure_DB888B8BD7DBFF31665BCA5E50FB8625();
+        AnonymousStructure_E6F8194367DD26A5E795A7144D117BE2 userRoleMapping = new AnonymousStructure_E6F8194367DD26A5E795A7144D117BE2();
         String userId = "";
         LCAPUser result = new LCAPUser();
         naslCookie = HttpRequestHandler.getCookie(naslConfigurationComponent.getCustomConfig("appCookieKey")); 
-        if ((CommonFunctionUtil.equals(naslCookie, null))) {
+        if ((Buildins.function().equals(naslCookie, null))) {
             return result;
         } else {
         } 
 
         token = EncryptHandler.parseJwtToken(naslCookie.value, naslConfigurationComponent.getCustomConfig("platformKey")); 
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("token是什么：")).append(CommonFunctionUtil.toString(token)).toString()));
-        userId = CommonFunctionUtil.mapGet(token.paramMap, "UserId"); 
-        userRoleMapping = CommonFunctionUtil.listHead(CommonFunctionUtil.listTransform(getUserOverriddenLcap_authCustomizeServiceMapper.getAnonymousStructure_DB888B8BD7DBFF31665BCA5E50FB8625(userId), (item) -> item)); 
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("用户信息是什么：")).append(CommonFunctionUtil.toString(userRoleMapping)).toString()));
-        CommonFunctionUtil.mapPut(extensionInfosMap, "RoleName", CommonFunctionUtil.toString(userRoleMapping.lCAPRole.name));
-        CommonFunctionUtil.mapPut(extensionInfosMap, "RoleId", CommonFunctionUtil.toString(userRoleMapping.lCAPUserRoleMapping.roleId));
-        CommonFunctionUtil.mapPut(extensionInfosMap, "Phone", CommonFunctionUtil.toString(userRoleMapping.lCAPUser.phone));
-        CommonFunctionUtil.mapPut(extensionInfosMap, "DisplayName", CommonFunctionUtil.toString(userRoleMapping.lCAPUser.displayName));
-        result.userName = CommonFunctionUtil.mapGet(token.paramMap, "UserName"); 
-        result.extensionInfos = extensionInfosMap; 
-        result.userId = userId; 
+        LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("token是什么：")).append(Buildins.function().toString(token)).toString()));
+        userId = Buildins.function().mapGet(token.paramMap, "UserId"); 
+        userRoleMapping = Buildins.function().listHead(Buildins.function().listTransform(getUserOverriddenLcap_authCustomizeServiceMapper.getAnonymousStructure_E6F8194367DD26A5E795A7144D117BE2(userId), (item) -> item)); 
+        LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("用户信息是什么：")).append(Buildins.function().toString(userRoleMapping)).toString()));
+        if (Buildins.function().hasValue(userRoleMapping.lCAPUser, userRoleMapping.lCAPUserRoleMapping, userRoleMapping.lCAPRole)) {
+            LCAP_LOGGER.info(Buildins.function().toString("进入这里了吗1？"));
+            Buildins.function().mapPut(extensionInfosMap, "RoleName", Buildins.function().toString(userRoleMapping.lCAPRole.name));
+            Buildins.function().mapPut(extensionInfosMap, "RoleId", Buildins.function().toString(userRoleMapping.lCAPUserRoleMapping.roleId));
+            Buildins.function().mapPut(extensionInfosMap, "Phone", Buildins.function().toString(userRoleMapping.lCAPUser.phone));
+            Buildins.function().mapPut(extensionInfosMap, "DisplayName", Buildins.function().toString(userRoleMapping.lCAPUser.displayName));
+            Buildins.function().mapPut(extensionInfosMap, "DensePhone", Buildins.function().toString(userRoleMapping.lCAPUser.densePhone));
+            result.userName = Buildins.function().mapGet(token.paramMap, "UserName"); 
+            result.extensionInfos = extensionInfosMap; 
+            result.userId = userId; 
+
+        } else {
+            LCAP_LOGGER.info(Buildins.function().toString("没有进入这里？"));
+        } 
 
         return result;
     } 

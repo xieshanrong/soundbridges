@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated PhoneExistWhiteListCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.PhoneExistWhiteListCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_A1E92C449C57993FACCA57703D1D6FDC" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A1E92C449C57993FACCA57703D1D6FDC">
+    <id column="T1_C1" property="whiteListManagement.id"/>
+    <result column="T1_C2" property="whiteListManagement.phone"/>
+</resultMap>
+
+<select id="getAnonymousStructure_A1E92C449C57993FACCA57703D1D6FDC" resultMap="AnonymousStructure_A1E92C449C57993FACCA57703D1D6FDC">
+SELECT `white_list_management`.`id` `T1_C1`,`white_list_management`.`phone` `T1_C2` FROM `white_list_management` 
+<if test=" 1==1 or id!=null or phone!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and id!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`white_list_management`.`id` != #{id} 
+</trim> 
+</if> 
+<if test=" 1==1 and phone!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`white_list_management`.`phone` = #{phone} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+
+<resultMap id="AnonymousStructure_A1E92C449C57993FACCA57703D1D6FDC1" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A1E92C449C57993FACCA57703D1D6FDC">
+    <id column="T1_C1" property="whiteListManagement.id"/>
+    <result column="T1_C2" property="whiteListManagement.phone"/>
+</resultMap>
+
+<select id="getAnonymousStructure_A1E92C449C57993FACCA57703D1D6FDC1" resultMap="AnonymousStructure_A1E92C449C57993FACCA57703D1D6FDC1">
+SELECT `white_list_management`.`id` `T1_C1`,`white_list_management`.`phone` `T1_C2` FROM `white_list_management` 
+<if test=" 1==1 and phone!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`white_list_management`.`phone` = #{phone} 
+</trim> 
+</if>
+</select>
+</mapper>

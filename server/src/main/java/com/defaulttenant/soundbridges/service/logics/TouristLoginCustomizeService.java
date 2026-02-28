@@ -1,20 +1,23 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import com.defaulttenant.soundbridges.service.entities.LCAPUserService; 
-import java.util.HashMap; 
-import com.netease.lowcode.permission.LCAPPermissionService; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import java.util.Map; 
-import com.defaulttenant.soundbridges.domain.structure.WxLoginParamStructure; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPUser; 
-import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.service.system.configuration.NaslConfigurationComponent; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPRole; 
 import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPRole; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPUser; 
+import com.defaulttenant.soundbridges.domain.enumeration.ActionRecordTypeEnumEnum; 
+import com.defaulttenant.soundbridges.domain.structure.ActionRecordParamStructure; 
+import com.defaulttenant.soundbridges.domain.structure.WxLoginParamStructure; 
 import com.defaulttenant.soundbridges.repository.TouristLoginCustomizeServiceMapper; 
+import com.defaulttenant.soundbridges.service.entities.LCAPUserService; 
+import com.defaulttenant.soundbridges.service.system.configuration.NaslConfigurationComponent; 
+import com.defaulttenant.soundbridges.util.JacksonUtils; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import com.netease.lowcode.permission.LCAPPermissionService; 
+import java.util.HashMap; 
+import java.util.Map; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class TouristLoginCustomizeService {
@@ -33,36 +36,42 @@ public class TouristLoginCustomizeService {
     @Autowired
     private CreateTokenOverriddenLcap_authCustomizeService createTokenOverriddenLcap_authCustomizeService;
 
+    @Autowired
+    private GetUserInfoH5CustomizeService getUserInfoH5CustomizeService;
+
+    @Autowired
+    private GetRoleH5CustomizeService getRoleH5CustomizeService;
+
+    @Autowired
+    private CreateActionRecordCustomizeService createActionRecordCustomizeService;
+
     public WxLoginParamStructure touristLogin() {
         LCAPUser tourist = new LCAPUser();
         Map<String, String> extensionInfosMap = new HashMap<>();
         com.netease.lowcode.auth.domain.LCAPUser lcapUser = new com.netease.lowcode.auth.domain.LCAPUser();
         Boolean resultoken = false;
         LCAPRole userRole = new LCAPRole();
+        ActionRecordParamStructure logparam = new ActionRecordParamStructure();
         WxLoginParamStructure result = new WxLoginParamStructure();
-        tourist = lCAPUserService.get(CommonFunctionUtil.convert(naslConfigurationComponent.getCustomConfig("touristID"), Long.class)); 
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("tourist是什么：")).append(CommonFunctionUtil.toString(tourist)).toString()));
-        userRole = CommonFunctionUtil.listHead(CommonFunctionUtil.listTransform(touristLoginCustomizeServiceMapper.getAnonymousStructure_DB888B8BD7DBFF31665BCA5E50FB8625(tourist), (item) -> item.lCAPRole)); 
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("userRole是什么：")).append(CommonFunctionUtil.toString(userRole)).toString()));
-        if (CommonFunctionUtil.hasValue(userRole.id)) {
-            result.userRole = userRole; 
-        } else {
-        } 
-
+        tourist = lCAPUserService.get(Buildins.function().convert(naslConfigurationComponent.getCustomConfig("touristID"), Long.class)); 
+        userRole = Buildins.function().listHead(Buildins.function().listTransform(touristLoginCustomizeServiceMapper.getAnonymousStructure_A05606C20DDFEAC8C617622F254DFA27(tourist), (item) -> item.lCAPRole)); 
         LCAPPermissionService.getUserResources(tourist.userId);
-        CommonFunctionUtil.mapPut(extensionInfosMap, "loginType", "h5");
+        Buildins.function().mapPut(extensionInfosMap, "loginType", "h5");
         lcapUser.extensionInfos = extensionInfosMap; 
         lcapUser.userId = tourist.userId; 
         lcapUser.userName = tourist.userName; 
 
         resultoken = createTokenOverriddenLcap_authCustomizeService.createTokenOverriddenLcap_auth(lcapUser); 
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("游客创建token：")).append(CommonFunctionUtil.toString(resultoken)).toString()));
         result.isSucceed = true; 
         result.loginType = naslConfigurationComponent.getCustomConfig("WxLoginType"); 
-        result.userInfo = tourist; 
-        result.userRole = userRole; 
+        result.userInfo = getUserInfoH5CustomizeService.getUserInfoH5(tourist); 
+        result.userRole = getRoleH5CustomizeService.getRoleH5(userRole); 
 
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("调用touristLogin回参：")).append(CommonFunctionUtil.toString(result)).toString()));
+        logparam.logContent = new StringBuilder().append(Buildins.function().toString("游客创建token：")).append(Buildins.function().toString(resultoken)).append(Buildins.function().toString(",调用touristLogin回参：")).append(Buildins.function().toString(JacksonUtils.toJson(result))).toString(); 
+        logparam.type = ActionRecordTypeEnumEnum.FIELD_7; 
+        logparam.userId = tourist.userId; 
+
+        createActionRecordCustomizeService.createActionRecord(logparam);
         return result;
     } 
 

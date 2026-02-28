@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetCateList1CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetCateList1CustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_64CD902E9A6CAD31D35082EEFF199B53" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_64CD902E9A6CAD31D35082EEFF199B53">
+    <id column="T1_C1" property="readingMaterialCategory.id"/>
+    <result column="T1_C2" property="readingMaterialCategory.materialName"/>
+    <result column="T1_C3" property="readingMaterialCategory.category"/>
+    <result column="T1_C4" property="readingMaterialCategory.cover1"/>
+</resultMap>
+
+<select id="getAnonymousStructure_64CD902E9A6CAD31D35082EEFF199B53" resultMap="AnonymousStructure_64CD902E9A6CAD31D35082EEFF199B53">
+SELECT `reading_material_category`.`id` `T1_C1`,`reading_material_category`.`material_name` `T1_C2`,`reading_material_category`.`category` `T1_C3`,`reading_material_category`.`cover1` `T1_C4` FROM `reading_material_category` 
+<if test=" 1==1 ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`reading_material_category`.`category` != '4' 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+( ( `reading_material_category`.`create_user_id` ) IS NULL ) 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

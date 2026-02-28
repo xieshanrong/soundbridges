@@ -2,6 +2,10 @@ package com.defaulttenant.soundbridges.service;
 
 import com.defaulttenant.soundbridges.web.dto.UserListReqDTO;
 import com.defaulttenant.soundbridges.web.dto.UserListResDTO;
+import com.netease.codewave.domain.iam.api.domain.Page;
+import com.netease.codewave.domain.iam.api.domain.User;
+import com.netease.codewave.domain.iam.api.domain.UserQuery;
+
 import java.util.List;
 
 /**
@@ -12,4 +16,9 @@ import java.util.List;
 */
 public interface UserInfoService {
     List<UserListResDTO> getUserListFromAppOrNuims(UserListReqDTO reqDTO);
+
+
+    default Page<User> getUserPage(UserQuery userQuery){
+        return Page.empty();
+    };
 }

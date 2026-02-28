@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated CountActivityStatisticsDayCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.CountActivityStatisticsDayCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_DB11DB070E59CA3CF50863F28883D060" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_DB11DB070E59CA3CF50863F28883D060">
+    <id column="T1_C1" property="activityStatistics.id"/>
+    <result column="T1_C2" property="activityStatistics.createdTime"/>
+    <result column="T1_C3" property="activityStatistics.updatedTime"/>
+    <result column="T1_C4" property="activityStatistics.createdBy"/>
+    <result column="T1_C5" property="activityStatistics.updatedBy"/>
+    <result column="T1_C6" property="activityStatistics.statisticDate"/>
+    <result column="T1_C7" property="activityStatistics.statisticsBeginTime"/>
+    <result column="T1_C8" property="activityStatistics.statisticsEndTime"/>
+    <result column="T1_C9" property="activityStatistics.activityParticipantNum"/>
+    <result column="T1_C10" property="activityStatistics.completedNum20"/>
+    <result column="T1_C11" property="activityStatistics.rewardsIssuedCount8"/>
+    <result column="T1_C12" property="activityStatistics.completedNum70"/>
+    <result column="T1_C13" property="activityStatistics.rewardsIssuedCount20"/>
+    <result column="T1_C14" property="activityStatistics.completedNum170"/>
+    <result column="T1_C15" property="activityStatistics.rewardsIssuedCount40"/>
+    <result column="T1_C16" property="activityStatistics.modelTrainingStartNum"/>
+    <result column="T1_C17" property="activityStatistics.modelTrainingCompletedNum"/>
+    <result column="T1_C18" property="activityStatistics.taskOnlockNum2"/>
+    <result column="T1_C19" property="activityStatistics.taskCompletedNum2"/>
+    <result column="T1_C20" property="activityStatistics.taskRewardIssuedCount2"/>
+    <result column="T1_C21" property="activityStatistics.blessingGenerationUserNum"/>
+    <result column="T1_C22" property="activityStatistics.blessingGenerationCount"/>
+    <result column="T1_C23" property="activityStatistics.blessingShareUserNum"/>
+    <result column="T1_C24" property="activityStatistics.blessingShareCount"/>
+    <result column="T1_C25" property="activityStatistics.blessingCheckCount"/>
+    <result column="T1_C26" property="activityStatistics.inviterUserNum"/>
+    <result column="T1_C27" property="activityStatistics.invitationSentCount"/>
+    <result column="T1_C28" property="activityStatistics.inviterRegisteredNum"/>
+    <result column="T1_C29" property="activityStatistics.inviterUnfinishedNum"/>
+    <result column="T1_C30" property="activityStatistics.inviterFinishedNum"/>
+    <result column="T1_C31" property="activityStatistics.inviterRewardCount10"/>
+    <result column="T1_C32" property="activityStatistics.activityStatisticsType"/>
+    <result column="T1_C33" property="activityStatistics.blessingTempGenerateCount1"/>
+    <result column="T1_C34" property="activityStatistics.blessingTempShareCount1"/>
+    <result column="T1_C35" property="activityStatistics.blessingTempGenerateCount2"/>
+    <result column="T1_C36" property="activityStatistics.blessingTempShareCount2"/>
+    <result column="T1_C37" property="activityStatistics.blessingTempGenerateCount3"/>
+    <result column="T1_C38" property="activityStatistics.blessingTempShareCount3"/>
+    <result column="T1_C39" property="activityStatistics.blessingTempGenerateCoun4"/>
+    <result column="T1_C40" property="activityStatistics.blessingTempShareCount4"/>
+    <result column="T1_C41" property="activityStatistics.blessingTempGenerateCount5"/>
+    <result column="T1_C42" property="activityStatistics.blessingTempShareCount5"/>
+    <result column="T1_C43" property="activityStatistics.blessingTempGenerateCount6"/>
+    <result column="T1_C44" property="activityStatistics.blessingTempShareCount6"/>
+    <result column="T1_C45" property="activityStatistics.blessingTempGenerateCount7"/>
+    <result column="T1_C46" property="activityStatistics.blessingTempShareCount7"/>
+    <result column="T1_C47" property="activityStatistics.blessingTempGenerateCount8"/>
+    <result column="T1_C48" property="activityStatistics.blessingTempShareCount8"/>
+</resultMap>
+
+<select id="getAnonymousStructure_DB11DB070E59CA3CF50863F28883D060" resultMap="AnonymousStructure_DB11DB070E59CA3CF50863F28883D060">
+SELECT `activity_statistics`.`id` `T1_C1`,`activity_statistics`.`created_time` `T1_C2`,`activity_statistics`.`updated_time` `T1_C3`,`activity_statistics`.`created_by` `T1_C4`,`activity_statistics`.`updated_by` `T1_C5`,`activity_statistics`.`statistic_date` `T1_C6`,`activity_statistics`.`statistics_begin_time` `T1_C7`,`activity_statistics`.`statistics_end_time` `T1_C8`,`activity_statistics`.`activity_participant_num` `T1_C9`,`activity_statistics`.`completed_num20` `T1_C10`,`activity_statistics`.`rewards_issued_count8` `T1_C11`,`activity_statistics`.`completed_num70` `T1_C12`,`activity_statistics`.`rewards_issued_count20` `T1_C13`,`activity_statistics`.`completed_num170` `T1_C14`,`activity_statistics`.`rewards_issued_count40` `T1_C15`,`activity_statistics`.`model_training_start_num` `T1_C16`,`activity_statistics`.`model_training_completed_num` `T1_C17`,`activity_statistics`.`task_onlock_num2` `T1_C18`,`activity_statistics`.`task_completed_num2` `T1_C19`,`activity_statistics`.`task_reward_issued_count2` `T1_C20`,`activity_statistics`.`blessing_generation_user_num` `T1_C21`,`activity_statistics`.`blessing_generation_count` `T1_C22`,`activity_statistics`.`blessing_share_user_num` `T1_C23`,`activity_statistics`.`blessing_share_count` `T1_C24`,`activity_statistics`.`blessing_check_count` `T1_C25`,`activity_statistics`.`inviter_user_num` `T1_C26`,`activity_statistics`.`invitation_sent_count` `T1_C27`,`activity_statistics`.`inviter_registered_num` `T1_C28`,`activity_statistics`.`inviter_unfinished_num` `T1_C29`,`activity_statistics`.`inviter_finished_num` `T1_C30`,`activity_statistics`.`inviter_reward_count10` `T1_C31`,`activity_statistics`.`activity_statistics_type` `T1_C32`,`activity_statistics`.`blessing_temp_generate_count1` `T1_C33`,`activity_statistics`.`blessing_temp_share_count1` `T1_C34`,`activity_statistics`.`blessing_temp_generate_count2` `T1_C35`,`activity_statistics`.`blessing_temp_share_count2` `T1_C36`,`activity_statistics`.`blessing_temp_generate_count3` `T1_C37`,`activity_statistics`.`blessing_temp_share_count3` `T1_C38`,`activity_statistics`.`blessing_temp_generate_coun4` `T1_C39`,`activity_statistics`.`blessing_temp_share_count4` `T1_C40`,`activity_statistics`.`blessing_temp_generate_count5` `T1_C41`,`activity_statistics`.`blessing_temp_share_count5` `T1_C42`,`activity_statistics`.`blessing_temp_generate_count6` `T1_C43`,`activity_statistics`.`blessing_temp_share_count6` `T1_C44`,`activity_statistics`.`blessing_temp_generate_count7` `T1_C45`,`activity_statistics`.`blessing_temp_share_count7` `T1_C46`,`activity_statistics`.`blessing_temp_generate_count8` `T1_C47`,`activity_statistics`.`blessing_temp_share_count8` `T1_C48` FROM `activity_statistics` 
+<if test=" 1==1 or lastDay!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and lastDay!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`activity_statistics`.`statistic_date` = #{lastDay} 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`activity_statistics`.`activity_statistics_type` = 'day' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+
+<select id="getSql1" resultType="java.lang.Long">
+select COUNT( DISTINCT `user_id`) from `sound_user_subtask` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`task_id` in ( 3276661791712512 , 3276662043911424 ) and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</select>
+
+<select id="getSql2" resultType="java.lang.Long">
+select count( *) from `sound_user_subtask` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<trim prefix="(" suffix=")">
+	DATE(`updated_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY) and `material_config_id` = 3277388239443968
+</trim> and `status` = 2
+</trim>
+</select>
+
+<select id="getSql3" resultType="java.lang.Long">
+select count( *) from `sound_reward` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<trim prefix="(" suffix=")">
+	`material_config_id` = 3277388239443968 and `receive_status` = '2'
+</trim> and DATE(`updated_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</select>
+
+<select id="getSql4" resultType="java.lang.Long">
+select count( *) from `sound_user_subtask` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<trim prefix="(" suffix=")">
+	DATE(`updated_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY) and `material_config_id` = 3277388584187904
+</trim> and `status` = 2
+</trim>
+</select>
+
+<select id="getSql5" resultType="java.lang.Long">
+select count( *) from `sound_reward` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<trim prefix="(" suffix=")">
+	`material_config_id` = 3277388584187904 and `receive_status` = '2'
+</trim> and DATE(`updated_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</select>
+
+<select id="getSql6" resultType="java.lang.Long">
+select count( *) from `sound_user_subtask` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<trim prefix="(" suffix=")">
+	DATE(`updated_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY) and `material_config_id` = 3277388826089472
+</trim> and `status` = 2
+</trim>
+</select>
+
+<select id="getSql7" resultType="java.lang.Long">
+select count( DISTINCT `user_id`) from `sound_reward` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<trim prefix="(" suffix=")">
+	`material_config_id` = 3277388826089472 and `receive_status` = '2'
+</trim> and DATE(`updated_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</select>
+
+<select id="getSql8" resultType="java.lang.Long">
+select COUNT( DISTINCT `user_id`) from `user_model_set` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`type` = '1' and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</select>
+
+<select id="getSql9" resultType="java.lang.Long">
+select COUNT( DISTINCT `user_id`) from `user_model_set` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<trim prefix="(" suffix=")">
+	`type` = '1' and `model_id` is not null
+</trim> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</select>
+
+<select id="getSql10" resultType="java.lang.Long">
+select COUNT( DISTINCT `user_id`) from `sound_user_subtask` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`task_id` = 3276662043911424 and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</select>
+
+<select id="getSql11" resultType="java.lang.Long">
+select COUNT( DISTINCT `user_id`) from `sound_user_subtask` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<trim prefix="(" suffix=")">
+	`task_id` = 3276662043911424 and `status` = '2'
+</trim> and DATE(`updated_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</select>
+
+<select id="getSql12" resultType="java.lang.Long">
+select count( *) from `sound_reward` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<trim prefix="(" suffix=")">
+	`task_id` = 3276662043911424 and `receive_status` = '2'
+</trim> and DATE(`updated_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</select>
+
+<select id="getSql13" resultType="java.lang.Long">
+SELECT COUNT( DISTINCT `user_id`) FROM `blessing_records` WHERE DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</select>
+
+<select id="getSql14" resultType="java.lang.Long">
+SELECT COUNT( `user_id`) FROM `blessing_records` WHERE DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</select>
+
+<select id="getSql15" resultType="java.lang.Long">
+SELECT COUNT( DISTINCT `user_id`) FROM `blessing_shard_records` WHERE DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</select>
+
+<select id="getSql16" resultType="java.lang.Long">
+SELECT COUNT( *) FROM `burial_point_infor` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`poin_type` = '11' and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</select>
+
+<select id="getSql17" resultType="java.lang.Long">
+SELECT sum( `open_count`) FROM `blessing_records` WHERE DATE(`updated_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</select>
+
+<select id="getSql18" resultType="java.lang.Long">
+select COUNT( DISTINCT `user_id`) from `invitation_code_record` where DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</select>
+
+<select id="getSql19" resultType="java.lang.Long">
+select COUNT( *) from `invitation_code_record` where DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</select>
+
+<select id="getSql20" resultType="java.lang.Long">
+select COUNT( *) from `inviter_record` where DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</select>
+
+<select id="getSql21" resultType="java.lang.Long">
+select COUNT( *) from `inviter_record` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`phase_four_results` = 0 and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</select>
+
+<select id="getSql22" resultType="java.lang.Long">
+select COUNT( *) from `inviter_record` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`phase_four_results` = 1 and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</select>
+
+<select id="getSql23" resultType="java.lang.Long">
+select COUNT( *) from `invite_sound_reward` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<trim prefix="(" suffix=")">
+	`receive_status` = '2' and `amount` = 10
+</trim> and DATE(`reward_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</select>
+
+<select id="getSql24" resultType="java.lang.Long">
+select count( *) from `blessing_records` 
+<if test=" blessingTemplateId1!=null or 1==1 ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId1!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId1}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql25" resultType="java.lang.Long">
+select count( *) from `blessing_shard_records` 
+<if test=" blessingTemplateId1!=null or 1==1 ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId1!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId1}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql26" resultType="java.lang.Long">
+select count( *) from `blessing_records` 
+<if test=" blessingTemplateId2!=null or 1==1 ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId2!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId2}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql27" resultType="java.lang.Long">
+select count( *) from `blessing_shard_records` 
+<if test=" blessingTemplateId2!=null or 1==1 ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId2!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId2}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql28" resultType="java.lang.Long">
+select count( *) from `blessing_records` 
+<if test=" blessingTemplateId3!=null or 1==1 ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId3!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId3}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql29" resultType="java.lang.Long">
+select count( *) from `blessing_shard_records` 
+<if test=" blessingTemplateId3!=null or 1==1 ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId3!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId3}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql30" resultType="java.lang.Long">
+select count( *) from `blessing_records` 
+<if test=" 1==1 or blessingTemplateId4!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId4!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId4}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql31" resultType="java.lang.Long">
+select count( *) from `blessing_shard_records` 
+<if test=" 1==1 or blessingTemplateId4!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId4!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId4}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql32" resultType="java.lang.Long">
+select count( *) from `blessing_records` 
+<if test=" 1==1 or blessingTemplateId5!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId5!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId5}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql33" resultType="java.lang.Long">
+select count( *) from `blessing_shard_records` 
+<if test=" 1==1 or blessingTemplateId5!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId5!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId5}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql34" resultType="java.lang.Long">
+select count( *) from `blessing_records` 
+<if test=" 1==1 or blessingTemplateId6!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId6!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId6}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql35" resultType="java.lang.Long">
+select count( *) from `blessing_shard_records` 
+<if test=" 1==1 or blessingTemplateId6!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId6!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId6}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql36" resultType="java.lang.Long">
+select count( *) from `blessing_records` 
+<if test=" 1==1 or blessingTemplateId7!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId7!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId7}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql37" resultType="java.lang.Long">
+select count( *) from `blessing_shard_records` 
+<if test=" 1==1 or blessingTemplateId7!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId7!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId7}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql38" resultType="java.lang.Long">
+select count( *) from `blessing_records` 
+<if test=" 1==1 or blessingTemplateId8!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId8!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId8}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+
+<select id="getSql39" resultType="java.lang.Long">
+select count( *) from `blessing_shard_records` 
+<if test=" 1==1 or blessingTemplateId8!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" blessingTemplateId8!=null ">
+	
+<trim prefix="(" suffix=")">
+	`template_id` = #{blessingTemplateId8}
+</trim>
+</if> and DATE(`created_time`) = DATE_SUB(CURDATE() ,INTERVAL 1 DAY)
+</trim>
+</if>
+</select>
+</mapper>

@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated AgreementEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.AgreementEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.AgreementEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="user_agent" jdbcType="VARCHAR" property="userAgent" />
+        <result column="privacy_agreement" jdbcType="VARCHAR" property="privacyAgreement" />
+        <result column="privacy_abstract" jdbcType="VARCHAR" property="privacyAbstract" />
+        <result column="personal_information_list" jdbcType="VARCHAR" property="personalInformationList" />
+        <result column="third_party_information_list" jdbcType="VARCHAR" property="thirdPartyInformationList" />
+        <result column="btn_video_or_audio" jdbcType="VARCHAR" property="btnVideoOrAudio" />
+        <result column="children_privacy" jdbcType="VARCHAR" property="childrenPrivacy" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.AgreementEntity"  >
+        INSERT INTO `agreement` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_agent`
+            ,`privacy_agreement`
+            ,`privacy_abstract`
+            ,`personal_information_list`
+            ,`third_party_information_list`
+            ,`btn_video_or_audio`
+            ,`children_privacy`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userAgent,jdbcType=VARCHAR}
+            ,#{privacyAgreement,jdbcType=VARCHAR}
+            ,#{privacyAbstract,jdbcType=VARCHAR}
+            ,#{personalInformationList,jdbcType=VARCHAR}
+            ,#{thirdPartyInformationList,jdbcType=VARCHAR}
+            ,#{btnVideoOrAudio,jdbcType=VARCHAR}
+            ,#{childrenPrivacy,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `agreement` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_agent`
+            ,`privacy_agreement`
+            ,`privacy_abstract`
+            ,`personal_information_list`
+            ,`third_party_information_list`
+            ,`btn_video_or_audio`
+            ,`children_privacy`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.userAgent,jdbcType=VARCHAR}
+            ,#{item.privacyAgreement,jdbcType=VARCHAR}
+            ,#{item.privacyAbstract,jdbcType=VARCHAR}
+            ,#{item.personalInformationList,jdbcType=VARCHAR}
+            ,#{item.thirdPartyInformationList,jdbcType=VARCHAR}
+            ,#{item.btnVideoOrAudio,jdbcType=VARCHAR}
+            ,#{item.childrenPrivacy,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.AgreementEntity" >
+        UPDATE `agreement`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('userAgent')">`user_agent` = #{bean.userAgent, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('privacyAgreement')">`privacy_agreement` = #{bean.privacyAgreement, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('privacyAbstract')">`privacy_abstract` = #{bean.privacyAbstract, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('personalInformationList')">`personal_information_list` = #{bean.personalInformationList, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('thirdPartyInformationList')">`third_party_information_list` = #{bean.thirdPartyInformationList, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('btnVideoOrAudio')">`btn_video_or_audio` = #{bean.btnVideoOrAudio, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('childrenPrivacy')">`children_privacy` = #{bean.childrenPrivacy, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.AgreementEntity" >
+        UPDATE `agreement`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userAgent')">
+                `user_agent` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userAgent, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('privacyAgreement')">
+                `privacy_agreement` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.privacyAgreement, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('privacyAbstract')">
+                `privacy_abstract` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.privacyAbstract, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('personalInformationList')">
+                `personal_information_list` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.personalInformationList, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('thirdPartyInformationList')">
+                `third_party_information_list` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.thirdPartyInformationList, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('btnVideoOrAudio')">
+                `btn_video_or_audio` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.btnVideoOrAudio, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('childrenPrivacy')">
+                `children_privacy` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.childrenPrivacy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `agreement` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `agreement` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `agreement`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userAgent'">
+                    AND `user_agent` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'privacyAgreement'">
+                    AND `privacy_agreement` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'privacyAbstract'">
+                    AND `privacy_abstract` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'personalInformationList'">
+                    AND `personal_information_list` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'thirdPartyInformationList'">
+                    AND `third_party_information_list` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'btnVideoOrAudio'">
+                    AND `btn_video_or_audio` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'childrenPrivacy'">
+                    AND `children_privacy` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `agreement` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userAgent'">
+                    AND `user_agent` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'privacyAgreement'">
+                    AND `privacy_agreement` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'privacyAbstract'">
+                    AND `privacy_abstract` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'personalInformationList'">
+                    AND `personal_information_list` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'thirdPartyInformationList'">
+                    AND `third_party_information_list` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'btnVideoOrAudio'">
+                    AND `btn_video_or_audio` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'childrenPrivacy'">
+                    AND `children_privacy` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `agreement`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.AgreementEntity">
+        INSERT INTO `agreement` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_agent`
+            ,`privacy_agreement`
+            ,`privacy_abstract`
+            ,`personal_information_list`
+            ,`third_party_information_list`
+            ,`btn_video_or_audio`
+            ,`children_privacy`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userAgent,jdbcType=VARCHAR}
+            ,#{privacyAgreement,jdbcType=VARCHAR}
+            ,#{privacyAbstract,jdbcType=VARCHAR}
+            ,#{personalInformationList,jdbcType=VARCHAR}
+            ,#{thirdPartyInformationList,jdbcType=VARCHAR}
+            ,#{btnVideoOrAudio,jdbcType=VARCHAR}
+            ,#{childrenPrivacy,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `agreement`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('userAgent')">`user_agent` = #{bean.userAgent, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('privacyAgreement')">`privacy_agreement` = #{bean.privacyAgreement, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('privacyAbstract')">`privacy_abstract` = #{bean.privacyAbstract, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('personalInformationList')">`personal_information_list` = #{bean.personalInformationList, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('thirdPartyInformationList')">`third_party_information_list` = #{bean.thirdPartyInformationList, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('btnVideoOrAudio')">`btn_video_or_audio` = #{bean.btnVideoOrAudio, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('childrenPrivacy')">`children_privacy` = #{bean.childrenPrivacy, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `agreement`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `agreement`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `agreement`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

@@ -1,13 +1,13 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_90BB04F104917B26166C550B4A1B0632; 
-import com.defaulttenant.soundbridges.repository.LCAPLoadUserManagementSelectCustomizeServiceMapper; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import org.slf4j.LoggerFactory; 
 import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_4D9A93BC63E89DBCE2EF1B81A413CF1E; 
+import com.defaulttenant.soundbridges.repository.LCAPLoadUserManagementSelectCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPLoadUserManagementSelectCustomizeService {
@@ -17,12 +17,12 @@ public class LCAPLoadUserManagementSelectCustomizeService {
     @Autowired
     private LCAPLoadUserManagementSelectCustomizeServiceMapper lCAPLoadUserManagementSelectCustomizeServiceMapper;
 
-    public AnonymousStructure_90BB04F104917B26166C550B4A1B0632 lCAPLoadUserManagementSelect(Long page, Long size, String userId, String name) {
-        AnonymousStructure_90BB04F104917B26166C550B4A1B0632 result = new AnonymousStructure_90BB04F104917B26166C550B4A1B0632();
-        if (CommonFunctionUtil.hasValue(userId)) {
-            result = CommonFunctionUtil.createListPage(lCAPLoadUserManagementSelectCustomizeServiceMapper.getAnonymousStructure_47C167E7217746A55100F50A57F637C0(page, size, name, userId), lCAPLoadUserManagementSelectCustomizeServiceMapper.countAnonymousStructure_47C167E7217746A55100F50A57F637C0(page, size, name, userId).intValue(), AnonymousStructure_90BB04F104917B26166C550B4A1B0632.class); 
+    public AnonymousStructure_4D9A93BC63E89DBCE2EF1B81A413CF1E lCAPLoadUserManagementSelect(Long page, Long size, String userId, String name) {
+        AnonymousStructure_4D9A93BC63E89DBCE2EF1B81A413CF1E result = new AnonymousStructure_4D9A93BC63E89DBCE2EF1B81A413CF1E();
+        if (Buildins.function().hasValue(userId)) {
+            result = Buildins.function().createListPage(lCAPLoadUserManagementSelectCustomizeServiceMapper.getAnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C(page, size, name, userId), lCAPLoadUserManagementSelectCustomizeServiceMapper.countAnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C(page, size, name, userId).intValue(), AnonymousStructure_4D9A93BC63E89DBCE2EF1B81A413CF1E.class); 
         } else {
-            result = CommonFunctionUtil.createListPage(lCAPLoadUserManagementSelectCustomizeServiceMapper.getAnonymousStructure_47C167E7217746A55100F50A57F637C01(page, size, name), lCAPLoadUserManagementSelectCustomizeServiceMapper.countAnonymousStructure_47C167E7217746A55100F50A57F637C01(page, size, name).intValue(), AnonymousStructure_90BB04F104917B26166C550B4A1B0632.class); 
+            result = Buildins.function().createListPage(lCAPLoadUserManagementSelectCustomizeServiceMapper.getAnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C1(page, size, name), lCAPLoadUserManagementSelectCustomizeServiceMapper.countAnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C1(page, size, name).intValue(), AnonymousStructure_4D9A93BC63E89DBCE2EF1B81A413CF1E.class); 
         } 
 
         return result;

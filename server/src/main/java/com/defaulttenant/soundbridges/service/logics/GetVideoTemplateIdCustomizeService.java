@@ -1,17 +1,17 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import com.defaulttenant.soundbridges.service.entities.NewCallIdentifierEntityService; 
-import com.defaulttenant.soundbridges.domain.entities.VideoBusinessCardsSettingEntity; 
-import com.defaulttenant.soundbridges.domain.structure.NewCallReqStructure; 
-import com.defaulttenant.soundbridges.util.JacksonUtils; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_58DA9706F91775903B6422D7209DA239; 
-import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.domain.structure.NewCallRspStructure; 
 import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.NewCallReqStructure; 
+import com.defaulttenant.soundbridges.domain.structure.NewCallRspStructure; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_1E9A5201D7537376820471AF7FE59AEA; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_8BB8BE377B001F83F8E0A49D78BDABD5; 
+import com.defaulttenant.soundbridges.javalogic.AesDecService; 
+import com.defaulttenant.soundbridges.util.JacksonUtils; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class GetVideoTemplateIdCustomizeService {
@@ -22,31 +22,33 @@ public class GetVideoTemplateIdCustomizeService {
     private GetCallIdentifierCustomizeService getCallIdentifierCustomizeService;
 
     @Autowired
-    private GetOpneningVBCardSettingInfoByPhoneCustomizeService getOpneningVBCardSettingInfoByPhoneCustomizeService;
+    private AesDecService aesDecService;
 
     @Autowired
-    private NewCallIdentifierEntityService newCallIdentifierEntityService;
+    private GetOpneningVBCardSettingInfoByPhoneCustomizeService getOpneningVBCardSettingInfoByPhoneCustomizeService;
 
     public NewCallRspStructure getVideoTemplateId(NewCallReqStructure vo) {
-        VideoBusinessCardsSettingEntity rsp = new VideoBusinessCardsSettingEntity();
-        AnonymousStructure_58DA9706F91775903B6422D7209DA239 phRsp = new AnonymousStructure_58DA9706F91775903B6422D7209DA239();
+        AnonymousStructure_1E9A5201D7537376820471AF7FE59AEA rsp = new AnonymousStructure_1E9A5201D7537376820471AF7FE59AEA();
+        AnonymousStructure_8BB8BE377B001F83F8E0A49D78BDABD5 phRsp = new AnonymousStructure_8BB8BE377B001F83F8E0A49D78BDABD5();
+        String ph = "";
         NewCallRspStructure result = new NewCallRspStructure();
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("请求视频入参：")).append(CommonFunctionUtil.toString(JacksonUtils.toJson(vo))).toString()));
-        if (CommonFunctionUtil.hasValue(vo.callIdentifier)) {
+        LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("请求视频入参：")).append(Buildins.function().toString(JacksonUtils.toJson(vo))).toString()));
+        if (Buildins.function().hasValue(vo.callIdentifier)) {
             phRsp = getCallIdentifierCustomizeService.getCallIdentifier(vo.callIdentifier); 
-            if (CommonFunctionUtil.hasValue(phRsp)) {
-                rsp = getOpneningVBCardSettingInfoByPhoneCustomizeService.getOpneningVBCardSettingInfoByPhone(phRsp.newCallIdentifier.ph); 
+            if (Buildins.function().hasValue(phRsp)) {
+                ph = aesDecService.aesDec(phRsp.newCallIdentifier.ph); 
+                rsp = getOpneningVBCardSettingInfoByPhoneCustomizeService.getOpneningVBCardSettingInfoByPhone(ph); 
                 result.videoTemplateId = rsp.templateId; 
                 result.party = phRsp.newCallIdentifier.party; 
+                result.ph = ph; 
 
-                newCallIdentifierEntityService.delete(phRsp.newCallIdentifier.id);
             } else {
             } 
 
         } else {
         } 
 
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("看看视频ID返回：")).append(CommonFunctionUtil.toString(JacksonUtils.toJson(result))).toString()));
+        LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("看看视频ID返回：")).append(Buildins.function().toString(JacksonUtils.toJson(result))).toString()));
         return result;
     } 
 

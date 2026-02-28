@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LoadUserManagementTableCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LoadUserManagementTableCustomizeServiceMapper">
+
+<resultMap id="defaultDSAnonymousStructure_4DE40A2D651D8303CBD36845F6E24D68" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_4DE40A2D651D8303CBD36845F6E24D68">
+    <result column="id" property="id"/>
+    <result column="user_id" property="userId"/>
+    <result column="phone" property="phone"/>
+    <result column="dense_phone" property="densePhone"/>
+    <result column="inside_user" property="insideUser"/>
+    <result column="lastLoginTime" property="lastLoginTime"/>
+    <result column="firstLoginTime" property="firstLoginTime"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSAnonymousStructure_4DE40A2D651D8303CBD36845F6E24D68">
+SELECT `l`.`id`,`l`.`user_id`,`l`.`phone`,`l`.`dense_phone`,`l`.`inside_user`,`s`.`lastLoginTime`,`s`.`firstLoginTime` FROM `lcap_user_49dec6` `l` LEFT JOIN ( select `user_id` , max( `login_time`) as `lastLoginTime` , min( `login_time`) as `firstLoginTime` FROM `sound_bridges_loginlog` 
+<if test=" ( userReq!=null and userReq.lastLoginStartTime!=null ) or ( userReq!=null and userReq.firstLoginEndTime!=null ) or ( userReq!=null and userReq.lastLoginEndTime!=null ) or 1==1 or ( userReq!=null and userReq.firstLoginStartTime!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( userReq!=null and userReq.lastLoginStartTime!=null ) or ( userReq!=null and userReq.firstLoginEndTime!=null ) or ( userReq!=null and userReq.lastLoginEndTime!=null ) or ( userReq!=null and userReq.firstLoginStartTime!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( userReq!=null and userReq.firstLoginEndTime!=null ) or ( userReq!=null and userReq.firstLoginStartTime!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( userReq!=null and userReq.firstLoginStartTime!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`login_time` &gt;= #{userReq.firstLoginStartTime}
+</trim>
+</if> 
+<if test=" ( userReq!=null and userReq.firstLoginEndTime!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`login_time` &lt;= #{userReq.firstLoginEndTime}
+	</trim>
+</trim>
+</if>
+</trim>
+</trim>
+</if> 
+<if test=" ( userReq!=null and userReq.lastLoginStartTime!=null ) or ( userReq!=null and userReq.lastLoginEndTime!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")" prefixOverrides="and |or">
+		
+	<trim prefix="(" suffix=")" prefixOverrides="and |or">
+		
+	<if test=" ( userReq!=null and userReq.lastLoginStartTime!=null ) ">
+		
+	<trim prefix="(" suffix=")">
+		`login_time` &gt;= #{userReq.lastLoginStartTime}
+	</trim>
+	</if> 
+	<if test=" ( userReq!=null and userReq.lastLoginEndTime!=null ) ">
+		
+	<trim prefix="and">
+		
+		<trim prefix="(" suffix=")">
+			`login_time` &lt;= #{userReq.lastLoginEndTime}
+		</trim>
+	</trim>
+	</if>
+	</trim>
+	</trim>
+</trim>
+</if>
+</trim>
+</if> and `login_time` is not null
+</trim>
+</if> group by `user_id` ) `s` ON `l`.`user_id` = `s`.`user_id` 
+<if test=" ( userReq!=null and userReq.phoneStr!=null ) or ( userReq!=null and userReq.insideUser!=null ) or ( userReq!=null and userReq.userId!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( userReq!=null and userReq.phoneStr!=null ) or ( userReq!=null and userReq.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( userReq!=null and userReq.userId!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`l`.`user_id` = #{userReq.userId}
+</trim>
+</if> 
+<if test=" ( userReq!=null and userReq.phoneStr!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`l`.`phone` = #{userReq.phoneStr}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( userReq!=null and userReq.insideUser!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`l`.`inside_user` = #{userReq.insideUser}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`l`.`id` desc
+</trim>
+</trim> 
+<if test=" lcap_AA9F73EE_limit!=null ">
+	LIMIT 
+<if test=" lcap_7A86C157_offset!=null ">
+	${lcap_7A86C157_offset} ,
+</if> ${lcap_AA9F73EE_limit}
+</if>
+</select>
+
+<select id="countSql1" resultType="java.lang.Long">
+SELECT COUNT( *) FROM `lcap_user_49dec6` `l` LEFT JOIN ( select `user_id` , max( `login_time`) as `lastLoginTime` , min( `login_time`) as `firstLoginTime` FROM `sound_bridges_loginlog` 
+<if test=" ( userReq!=null and userReq.lastLoginStartTime!=null ) or ( userReq!=null and userReq.firstLoginEndTime!=null ) or ( userReq!=null and userReq.lastLoginEndTime!=null ) or 1==1 or ( userReq!=null and userReq.firstLoginStartTime!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( userReq!=null and userReq.lastLoginStartTime!=null ) or ( userReq!=null and userReq.firstLoginEndTime!=null ) or ( userReq!=null and userReq.lastLoginEndTime!=null ) or ( userReq!=null and userReq.firstLoginStartTime!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( userReq!=null and userReq.firstLoginEndTime!=null ) or ( userReq!=null and userReq.firstLoginStartTime!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( userReq!=null and userReq.firstLoginStartTime!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`login_time` &gt;= #{userReq.firstLoginStartTime}
+</trim>
+</if> 
+<if test=" ( userReq!=null and userReq.firstLoginEndTime!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`login_time` &lt;= #{userReq.firstLoginEndTime}
+	</trim>
+</trim>
+</if>
+</trim>
+</trim>
+</if> 
+<if test=" ( userReq!=null and userReq.lastLoginStartTime!=null ) or ( userReq!=null and userReq.lastLoginEndTime!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")" prefixOverrides="and |or">
+		
+	<trim prefix="(" suffix=")" prefixOverrides="and |or">
+		
+	<if test=" ( userReq!=null and userReq.lastLoginStartTime!=null ) ">
+		
+	<trim prefix="(" suffix=")">
+		`login_time` &gt;= #{userReq.lastLoginStartTime}
+	</trim>
+	</if> 
+	<if test=" ( userReq!=null and userReq.lastLoginEndTime!=null ) ">
+		
+	<trim prefix="and">
+		
+		<trim prefix="(" suffix=")">
+			`login_time` &lt;= #{userReq.lastLoginEndTime}
+		</trim>
+	</trim>
+	</if>
+	</trim>
+	</trim>
+</trim>
+</if>
+</trim>
+</if> and `login_time` is not null
+</trim>
+</if> group by `user_id` ) `s` ON `l`.`user_id` = `s`.`user_id` 
+<if test=" ( userReq!=null and userReq.phoneStr!=null ) or ( userReq!=null and userReq.insideUser!=null ) or ( userReq!=null and userReq.userId!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( userReq!=null and userReq.phoneStr!=null ) or ( userReq!=null and userReq.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( userReq!=null and userReq.userId!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`l`.`user_id` = #{userReq.userId}
+</trim>
+</if> 
+<if test=" ( userReq!=null and userReq.phoneStr!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`l`.`phone` = #{userReq.phoneStr}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( userReq!=null and userReq.insideUser!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`l`.`inside_user` = #{userReq.insideUser}
+	</trim>
+</trim>
+</if>
+</trim>
+</if>
+</select>
+</mapper>

@@ -2,13 +2,15 @@ package com.defaulttenant.soundbridges.web.interceptor;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.defaulttenant.soundbridges.config.Constants;
-import com.defaulttenant.soundbridges.config.LcpProperties;
 import com.defaulttenant.soundbridges.context.UserContext;
 import com.defaulttenant.soundbridges.domain.enumeration.ErrorCodeEnum;
+import com.defaulttenant.soundbridges.dataservice.IamAuthFilterDataService;
 import com.defaulttenant.soundbridges.exception.ErrorManager;
 import com.defaulttenant.soundbridges.service.system.UserServiceFactory;
 import com.defaulttenant.soundbridges.util.FileUploadUtils;
 import com.defaulttenant.soundbridges.web.ApiReturn;
+import com.defaulttenant.soundbridges.task.permission.AppStartPermissionTask;
+import com.defaulttenant.soundbridges.util.FileDataUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.MessageSource;
@@ -34,35 +36,32 @@ import java.util.regex.Pattern;
 @WebFilter(filterName = "authFilter", urlPatterns = {"/api/*","/upload/*"})
 @ConditionalOnProperty(value = "lcp.authCenter.enable", havingValue = "true")
 public class AuthFilter implements Filter {
+
     private final Logger log = LoggerFactory.getLogger(AuthFilter.class);
+
     private ObjectMapper objectMapper = new ObjectMapper();
-    private List<Pattern> patterns = new ArrayList<>();
+
     @Resource
     private MessageSource messageSource;
+
     @Resource
     private UserServiceFactory userServiceFactory;
+
     /**
      * 上传接口是否需要强制鉴权
      */
     @Value("${custom.upload_apiAuthFlag:false}")
     private Boolean uploadApiAuthFlag;
+
     @Resource
-    private LcpProperties lcpProperties;
+    private IamAuthFilterDataService iamAuthFilterDataService;
+
+    @Resource
+    private AppStartPermissionTask appStartPermissionTask;
+
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
-        noAuthPaths2Pattern(lcpProperties.getAuthCenter().getNoAuthPaths());
         log.info("initialize auth filter success");
-    }
-
-    private void noAuthPaths2Pattern(List<String> noAuthPaths) {
-        for (String noAuthPathAndMethod : noAuthPaths) {
-            // 处理以/id结尾的通用路径场景 /api/get/id:GET   -->  /api/get/[0-9a-zA-Z]+:GET
-            if (noAuthPathAndMethod.contains(Constants.AUTH_FILTER_ID_SUFFIX)) {
-                noAuthPathAndMethod = noAuthPathAndMethod.replace(Constants.AUTH_FILTER_ID_SUFFIX, "/[0-9a-zA-Z]+:");
-            }
-            Pattern pattern = Pattern.compile(noAuthPathAndMethod);
-            patterns.add(pattern);
-        }
     }
 
     private boolean needAuthApi(String path, String method){
@@ -77,7 +76,12 @@ public class AuthFilter implements Filter {
         if((path.equals("/api/system") || path.startsWith("/api/system/")) && Constants.SYSTEM_AUTHENTICATED_APIS.stream().noneMatch(s -> path.equals(s) || path.startsWith(s))){
             return false;
         }
+        if (FileDataUtils.enableResourceHotReload()) {
+            // 检测数据加载状态
+            appStartPermissionTask.checkState(10);
+        }
         // 在白名单里面，不需要鉴权
+        List<Pattern> patterns = iamAuthFilterDataService.getData(10);
         return !CollectionUtils.isEmpty(patterns) && patterns.stream().noneMatch(pattern->pattern.matcher(path + ":" + method).matches());
     }
 
@@ -159,7 +163,7 @@ public class AuthFilter implements Filter {
             response.setContentType(Constants.AUTH_FILTER_HEADER_CONTENT_TYPE);
             response.setStatus(HttpStatus.UNAUTHORIZED.value());
             String message = messageSource.getMessage(ErrorCodeEnum.NO_PERMISSION_ACCESS_RESOURCE.code,null, ErrorCodeEnum.NO_PERMISSION_ACCESS_RESOURCE.code, LocaleContextHolder.getLocale());
-            ApiReturn<Object> apiReturn = ApiReturn.ofError( ErrorManager.ofAuthUnAuthorizedError(message));
+            ApiReturn<Object> apiReturn = ApiReturn.ofError(HttpStatus.UNAUTHORIZED.value(),ErrorManager.ofAuthUnAuthorizedError(message),message);
             response.getWriter().write(objectMapper.writeValueAsString(apiReturn));
         }
     }

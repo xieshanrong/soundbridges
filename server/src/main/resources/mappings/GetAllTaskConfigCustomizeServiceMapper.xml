@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetAllTaskConfigCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetAllTaskConfigCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_A5625FFAFC9D66D8DF865E3CC21C1CEA" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A5625FFAFC9D66D8DF865E3CC21C1CEA">
+    <id column="T1_C1" property="soundTaskConfig.id"/>
+    <result column="T1_C2" property="soundTaskConfig.taskTitle"/>
+</resultMap>
+
+<select id="getAnonymousStructure_A5625FFAFC9D66D8DF865E3CC21C1CEA" resultMap="AnonymousStructure_A5625FFAFC9D66D8DF865E3CC21C1CEA">
+SELECT `sound_task_config`.`id` `T1_C1`,`sound_task_config`.`task_title` `T1_C2` FROM `sound_task_config` 
+<if test=" 1==1 ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`sound_task_config`.`task_status` = '1' 
+</trim> 
+</if>
+</select>
+</mapper>

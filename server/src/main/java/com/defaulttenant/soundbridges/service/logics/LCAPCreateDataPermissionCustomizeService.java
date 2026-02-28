@@ -1,12 +1,12 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
 import com.defaulttenant.soundbridges.domain.entities.LCAPDataPermission; 
 import com.defaulttenant.soundbridges.service.entities.LCAPDataPermissionService; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPCreateDataPermissionCustomizeService {

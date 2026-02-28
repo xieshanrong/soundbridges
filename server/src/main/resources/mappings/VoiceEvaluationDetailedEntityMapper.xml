@@ -1,0 +1,645 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated VoiceEvaluationDetailedEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.VoiceEvaluationDetailedEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.VoiceEvaluationDetailedEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="pychar" jdbcType="VARCHAR" property="pychar" />
+        <result column="target_initial" jdbcType="VARCHAR" property="targetInitial" />
+        <result column="target_initial_score" jdbcType="DECIMAL" property="targetInitialScore" />
+        <result column="target_final" jdbcType="VARCHAR" property="targetFinal" />
+        <result column="target_final_score" jdbcType="DECIMAL" property="targetFinalScore" />
+        <result column="target_tone" jdbcType="VARCHAR" property="targetTone" />
+        <result column="target_tone_score" jdbcType="DECIMAL" property="targetToneScore" />
+        <result column="predicted_initial" jdbcType="VARCHAR" property="predictedInitial" />
+        <result column="predicted_initial_score" jdbcType="DECIMAL" property="predictedInitialScore" />
+        <result column="predicted_final" jdbcType="VARCHAR" property="predictedFinal" />
+        <result column="predicted_final_score" jdbcType="DECIMAL" property="predictedFinalScore" />
+        <result column="predicted_tone" jdbcType="VARCHAR" property="predictedTone" />
+        <result column="predicted_tone_score" jdbcType="DECIMAL" property="predictedToneScore" />
+        <result column="initial_score" jdbcType="DECIMAL" property="initialScore" />
+        <result column="final_score" jdbcType="DECIMAL" property="finalScore" />
+        <result column="tone_score" jdbcType="DECIMAL" property="toneScore" />
+        <result column="overall_score" jdbcType="DECIMAL" property="overallScore" />
+        <result column="read_record_id" jdbcType="BIGINT" property="readRecordId" />
+        <result column="user_id" jdbcType="VARCHAR" property="userId" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.VoiceEvaluationDetailedEntity"  >
+        INSERT INTO `voice_evaluation_detailed` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`pychar`
+            ,`target_initial`
+            ,`target_initial_score`
+            ,`target_final`
+            ,`target_final_score`
+            ,`target_tone`
+            ,`target_tone_score`
+            ,`predicted_initial`
+            ,`predicted_initial_score`
+            ,`predicted_final`
+            ,`predicted_final_score`
+            ,`predicted_tone`
+            ,`predicted_tone_score`
+            ,`initial_score`
+            ,`final_score`
+            ,`tone_score`
+            ,`overall_score`
+            ,`read_record_id`
+            ,`user_id`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{pychar,jdbcType=VARCHAR}
+            ,#{targetInitial,jdbcType=VARCHAR}
+            ,#{targetInitialScore,jdbcType=DECIMAL}
+            ,#{targetFinal,jdbcType=VARCHAR}
+            ,#{targetFinalScore,jdbcType=DECIMAL}
+            ,#{targetTone,jdbcType=VARCHAR}
+            ,#{targetToneScore,jdbcType=DECIMAL}
+            ,#{predictedInitial,jdbcType=VARCHAR}
+            ,#{predictedInitialScore,jdbcType=DECIMAL}
+            ,#{predictedFinal,jdbcType=VARCHAR}
+            ,#{predictedFinalScore,jdbcType=DECIMAL}
+            ,#{predictedTone,jdbcType=VARCHAR}
+            ,#{predictedToneScore,jdbcType=DECIMAL}
+            ,#{initialScore,jdbcType=DECIMAL}
+            ,#{finalScore,jdbcType=DECIMAL}
+            ,#{toneScore,jdbcType=DECIMAL}
+            ,#{overallScore,jdbcType=DECIMAL}
+            ,#{readRecordId,jdbcType=BIGINT}
+            ,#{userId,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `voice_evaluation_detailed` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`pychar`
+            ,`target_initial`
+            ,`target_initial_score`
+            ,`target_final`
+            ,`target_final_score`
+            ,`target_tone`
+            ,`target_tone_score`
+            ,`predicted_initial`
+            ,`predicted_initial_score`
+            ,`predicted_final`
+            ,`predicted_final_score`
+            ,`predicted_tone`
+            ,`predicted_tone_score`
+            ,`initial_score`
+            ,`final_score`
+            ,`tone_score`
+            ,`overall_score`
+            ,`read_record_id`
+            ,`user_id`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.pychar,jdbcType=VARCHAR}
+            ,#{item.targetInitial,jdbcType=VARCHAR}
+            ,#{item.targetInitialScore,jdbcType=DECIMAL}
+            ,#{item.targetFinal,jdbcType=VARCHAR}
+            ,#{item.targetFinalScore,jdbcType=DECIMAL}
+            ,#{item.targetTone,jdbcType=VARCHAR}
+            ,#{item.targetToneScore,jdbcType=DECIMAL}
+            ,#{item.predictedInitial,jdbcType=VARCHAR}
+            ,#{item.predictedInitialScore,jdbcType=DECIMAL}
+            ,#{item.predictedFinal,jdbcType=VARCHAR}
+            ,#{item.predictedFinalScore,jdbcType=DECIMAL}
+            ,#{item.predictedTone,jdbcType=VARCHAR}
+            ,#{item.predictedToneScore,jdbcType=DECIMAL}
+            ,#{item.initialScore,jdbcType=DECIMAL}
+            ,#{item.finalScore,jdbcType=DECIMAL}
+            ,#{item.toneScore,jdbcType=DECIMAL}
+            ,#{item.overallScore,jdbcType=DECIMAL}
+            ,#{item.readRecordId,jdbcType=BIGINT}
+            ,#{item.userId,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.VoiceEvaluationDetailedEntity" >
+        UPDATE `voice_evaluation_detailed`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('pychar')">`pychar` = #{bean.pychar, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('targetInitial')">`target_initial` = #{bean.targetInitial, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('targetInitialScore')">`target_initial_score` = #{bean.targetInitialScore, jdbcType= DECIMAL},</if>
+            <if test="updateFields == null or updateFields.contains('targetFinal')">`target_final` = #{bean.targetFinal, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('targetFinalScore')">`target_final_score` = #{bean.targetFinalScore, jdbcType= DECIMAL},</if>
+            <if test="updateFields == null or updateFields.contains('targetTone')">`target_tone` = #{bean.targetTone, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('targetToneScore')">`target_tone_score` = #{bean.targetToneScore, jdbcType= DECIMAL},</if>
+            <if test="updateFields == null or updateFields.contains('predictedInitial')">`predicted_initial` = #{bean.predictedInitial, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('predictedInitialScore')">`predicted_initial_score` = #{bean.predictedInitialScore, jdbcType= DECIMAL},</if>
+            <if test="updateFields == null or updateFields.contains('predictedFinal')">`predicted_final` = #{bean.predictedFinal, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('predictedFinalScore')">`predicted_final_score` = #{bean.predictedFinalScore, jdbcType= DECIMAL},</if>
+            <if test="updateFields == null or updateFields.contains('predictedTone')">`predicted_tone` = #{bean.predictedTone, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('predictedToneScore')">`predicted_tone_score` = #{bean.predictedToneScore, jdbcType= DECIMAL},</if>
+            <if test="updateFields == null or updateFields.contains('initialScore')">`initial_score` = #{bean.initialScore, jdbcType= DECIMAL},</if>
+            <if test="updateFields == null or updateFields.contains('finalScore')">`final_score` = #{bean.finalScore, jdbcType= DECIMAL},</if>
+            <if test="updateFields == null or updateFields.contains('toneScore')">`tone_score` = #{bean.toneScore, jdbcType= DECIMAL},</if>
+            <if test="updateFields == null or updateFields.contains('overallScore')">`overall_score` = #{bean.overallScore, jdbcType= DECIMAL},</if>
+            <if test="updateFields == null or updateFields.contains('readRecordId')">`read_record_id` = #{bean.readRecordId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.VoiceEvaluationDetailedEntity" >
+        UPDATE `voice_evaluation_detailed`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('pychar')">
+                `pychar` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.pychar, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('targetInitial')">
+                `target_initial` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.targetInitial, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('targetInitialScore')">
+                `target_initial_score` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.targetInitialScore, jdbcType=DECIMAL}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('targetFinal')">
+                `target_final` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.targetFinal, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('targetFinalScore')">
+                `target_final_score` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.targetFinalScore, jdbcType=DECIMAL}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('targetTone')">
+                `target_tone` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.targetTone, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('targetToneScore')">
+                `target_tone_score` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.targetToneScore, jdbcType=DECIMAL}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('predictedInitial')">
+                `predicted_initial` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.predictedInitial, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('predictedInitialScore')">
+                `predicted_initial_score` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.predictedInitialScore, jdbcType=DECIMAL}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('predictedFinal')">
+                `predicted_final` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.predictedFinal, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('predictedFinalScore')">
+                `predicted_final_score` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.predictedFinalScore, jdbcType=DECIMAL}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('predictedTone')">
+                `predicted_tone` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.predictedTone, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('predictedToneScore')">
+                `predicted_tone_score` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.predictedToneScore, jdbcType=DECIMAL}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('initialScore')">
+                `initial_score` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.initialScore, jdbcType=DECIMAL}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('finalScore')">
+                `final_score` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.finalScore, jdbcType=DECIMAL}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('toneScore')">
+                `tone_score` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.toneScore, jdbcType=DECIMAL}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('overallScore')">
+                `overall_score` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.overallScore, jdbcType=DECIMAL}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('readRecordId')">
+                `read_record_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.readRecordId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userId')">
+                `user_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `voice_evaluation_detailed` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `voice_evaluation_detailed` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `voice_evaluation_detailed`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'pychar'">
+                    AND `pychar` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'targetInitial'">
+                    AND `target_initial` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'targetInitialScore'">
+                    AND `target_initial_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'targetFinal'">
+                    AND `target_final` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'targetFinalScore'">
+                    AND `target_final_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'targetTone'">
+                    AND `target_tone` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'targetToneScore'">
+                    AND `target_tone_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'predictedInitial'">
+                    AND `predicted_initial` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'predictedInitialScore'">
+                    AND `predicted_initial_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'predictedFinal'">
+                    AND `predicted_final` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'predictedFinalScore'">
+                    AND `predicted_final_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'predictedTone'">
+                    AND `predicted_tone` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'predictedToneScore'">
+                    AND `predicted_tone_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'initialScore'">
+                    AND `initial_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'finalScore'">
+                    AND `final_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'toneScore'">
+                    AND `tone_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'overallScore'">
+                    AND `overall_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'readRecordId'">
+                    AND `read_record_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `voice_evaluation_detailed` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'pychar'">
+                    AND `pychar` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'targetInitial'">
+                    AND `target_initial` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'targetInitialScore'">
+                    AND `target_initial_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'targetFinal'">
+                    AND `target_final` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'targetFinalScore'">
+                    AND `target_final_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'targetTone'">
+                    AND `target_tone` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'targetToneScore'">
+                    AND `target_tone_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'predictedInitial'">
+                    AND `predicted_initial` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'predictedInitialScore'">
+                    AND `predicted_initial_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'predictedFinal'">
+                    AND `predicted_final` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'predictedFinalScore'">
+                    AND `predicted_final_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'predictedTone'">
+                    AND `predicted_tone` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'predictedToneScore'">
+                    AND `predicted_tone_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'initialScore'">
+                    AND `initial_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'finalScore'">
+                    AND `final_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'toneScore'">
+                    AND `tone_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'overallScore'">
+                    AND `overall_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'readRecordId'">
+                    AND `read_record_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `voice_evaluation_detailed`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.VoiceEvaluationDetailedEntity">
+        INSERT INTO `voice_evaluation_detailed` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`pychar`
+            ,`target_initial`
+            ,`target_initial_score`
+            ,`target_final`
+            ,`target_final_score`
+            ,`target_tone`
+            ,`target_tone_score`
+            ,`predicted_initial`
+            ,`predicted_initial_score`
+            ,`predicted_final`
+            ,`predicted_final_score`
+            ,`predicted_tone`
+            ,`predicted_tone_score`
+            ,`initial_score`
+            ,`final_score`
+            ,`tone_score`
+            ,`overall_score`
+            ,`read_record_id`
+            ,`user_id`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{pychar,jdbcType=VARCHAR}
+            ,#{targetInitial,jdbcType=VARCHAR}
+            ,#{targetInitialScore,jdbcType=DECIMAL}
+            ,#{targetFinal,jdbcType=VARCHAR}
+            ,#{targetFinalScore,jdbcType=DECIMAL}
+            ,#{targetTone,jdbcType=VARCHAR}
+            ,#{targetToneScore,jdbcType=DECIMAL}
+            ,#{predictedInitial,jdbcType=VARCHAR}
+            ,#{predictedInitialScore,jdbcType=DECIMAL}
+            ,#{predictedFinal,jdbcType=VARCHAR}
+            ,#{predictedFinalScore,jdbcType=DECIMAL}
+            ,#{predictedTone,jdbcType=VARCHAR}
+            ,#{predictedToneScore,jdbcType=DECIMAL}
+            ,#{initialScore,jdbcType=DECIMAL}
+            ,#{finalScore,jdbcType=DECIMAL}
+            ,#{toneScore,jdbcType=DECIMAL}
+            ,#{overallScore,jdbcType=DECIMAL}
+            ,#{readRecordId,jdbcType=BIGINT}
+            ,#{userId,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `voice_evaluation_detailed`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('pychar')">`pychar` = #{bean.pychar, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('targetInitial')">`target_initial` = #{bean.targetInitial, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('targetInitialScore')">`target_initial_score` = #{bean.targetInitialScore, jdbcType= DECIMAL},</if>
+        <if test="updateFields == null or updateFields.contains('targetFinal')">`target_final` = #{bean.targetFinal, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('targetFinalScore')">`target_final_score` = #{bean.targetFinalScore, jdbcType= DECIMAL},</if>
+        <if test="updateFields == null or updateFields.contains('targetTone')">`target_tone` = #{bean.targetTone, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('targetToneScore')">`target_tone_score` = #{bean.targetToneScore, jdbcType= DECIMAL},</if>
+        <if test="updateFields == null or updateFields.contains('predictedInitial')">`predicted_initial` = #{bean.predictedInitial, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('predictedInitialScore')">`predicted_initial_score` = #{bean.predictedInitialScore, jdbcType= DECIMAL},</if>
+        <if test="updateFields == null or updateFields.contains('predictedFinal')">`predicted_final` = #{bean.predictedFinal, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('predictedFinalScore')">`predicted_final_score` = #{bean.predictedFinalScore, jdbcType= DECIMAL},</if>
+        <if test="updateFields == null or updateFields.contains('predictedTone')">`predicted_tone` = #{bean.predictedTone, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('predictedToneScore')">`predicted_tone_score` = #{bean.predictedToneScore, jdbcType= DECIMAL},</if>
+        <if test="updateFields == null or updateFields.contains('initialScore')">`initial_score` = #{bean.initialScore, jdbcType= DECIMAL},</if>
+        <if test="updateFields == null or updateFields.contains('finalScore')">`final_score` = #{bean.finalScore, jdbcType= DECIMAL},</if>
+        <if test="updateFields == null or updateFields.contains('toneScore')">`tone_score` = #{bean.toneScore, jdbcType= DECIMAL},</if>
+        <if test="updateFields == null or updateFields.contains('overallScore')">`overall_score` = #{bean.overallScore, jdbcType= DECIMAL},</if>
+        <if test="updateFields == null or updateFields.contains('readRecordId')">`read_record_id` = #{bean.readRecordId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `voice_evaluation_detailed`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `voice_evaluation_detailed`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `voice_evaluation_detailed`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

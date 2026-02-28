@@ -1,0 +1,18 @@
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 48" class="design-iconfont">
+  <g filter="url(#dpkint2pa__filter0_d_2627_31938)">
+    <rect x=".5" width="48" height="48" rx="16" fill="#F6F7F9" shape-rendering="crispEdges"/>
+    <path d="M30.5002 18C29.8902 18 29.3302 17.65 29.0502 17.11L28.3302 15.66C27.8702 14.75 26.6702 14 25.6502 14H23.3602C22.3302 14 21.1302 14.75 20.6702 15.66L19.9502 17.11C19.6702 17.65 19.1102 18 18.5002 18C16.3302 18 14.6102 19.83 14.7502 21.99L15.2702 30.25C15.3902 32.31 16.5002 34 19.2602 34H29.7402C32.5002 34 33.6002 32.31 33.7302 30.25L34.2502 21.99C34.3902 19.83 32.6702 18 30.5002 18ZM23.0002 19.25H26.0002C26.4102 19.25 26.7502 19.59 26.7502 20C26.7502 20.41 26.4102 20.75 26.0002 20.75H23.0002C22.5902 20.75 22.2502 20.41 22.2502 20C22.2502 19.59 22.5902 19.25 23.0002 19.25ZM24.5002 30.12C22.6402 30.12 21.1202 28.61 21.1202 26.74C21.1202 24.87 22.6302 23.36 24.5002 23.36C26.3702 23.36 27.8802 24.87 27.8802 26.74C27.8802 28.61 26.3602 30.12 24.5002 30.12Z" fill="#1A2029"/>
+  </g>
+  <defs>
+    <filter id="dpkint2pa__filter0_d_2627_31938" x="-7.9" y="-4.4" width="64.8" height="64.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="4"/>
+      <feGaussianBlur stdDeviation="4.2"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.02 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow_2627_31938"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow_2627_31938" result="shape"/>
+    </filter>
+  </defs>
+</svg>

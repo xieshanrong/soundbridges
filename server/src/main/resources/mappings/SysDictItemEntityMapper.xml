@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated SysDictItemEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.SysDictItemEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.SysDictItemEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="user_id" jdbcType="VARCHAR" property="userId" />
+        <result column="dict_group_id" jdbcType="BIGINT" property="dictGroupId" />
+        <result column="dict_code" jdbcType="VARCHAR" property="dict_code" />
+        <result column="dict_value" jdbcType="VARCHAR" property="dict_value" />
+        <result column="dict_remark" jdbcType="VARCHAR" property="dict_remark" />
+        <result column="sort" jdbcType="BIGINT" property="sort" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.SysDictItemEntity"  >
+        INSERT INTO `sys_dict_item` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`dict_group_id`
+            ,`dict_code`
+            ,`dict_value`
+            ,`dict_remark`
+            ,`sort`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{dictGroupId,jdbcType=BIGINT}
+            ,#{dict_code,jdbcType=VARCHAR}
+            ,#{dict_value,jdbcType=VARCHAR}
+            ,#{dict_remark,jdbcType=VARCHAR}
+            ,#{sort,jdbcType=BIGINT}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `sys_dict_item` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`dict_group_id`
+            ,`dict_code`
+            ,`dict_value`
+            ,`dict_remark`
+            ,`sort`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.userId,jdbcType=VARCHAR}
+            ,#{item.dictGroupId,jdbcType=BIGINT}
+            ,#{item.dict_code,jdbcType=VARCHAR}
+            ,#{item.dict_value,jdbcType=VARCHAR}
+            ,#{item.dict_remark,jdbcType=VARCHAR}
+            ,#{item.sort,jdbcType=BIGINT}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.SysDictItemEntity" >
+        UPDATE `sys_dict_item`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('dictGroupId')">`dict_group_id` = #{bean.dictGroupId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('dict_code')">`dict_code` = #{bean.dict_code, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('dict_value')">`dict_value` = #{bean.dict_value, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('dict_remark')">`dict_remark` = #{bean.dict_remark, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('sort')">`sort` = #{bean.sort, jdbcType= BIGINT},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.SysDictItemEntity" >
+        UPDATE `sys_dict_item`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userId')">
+                `user_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('dictGroupId')">
+                `dict_group_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.dictGroupId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('dict_code')">
+                `dict_code` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.dict_code, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('dict_value')">
+                `dict_value` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.dict_value, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('dict_remark')">
+                `dict_remark` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.dict_remark, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('sort')">
+                `sort` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.sort, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `sys_dict_item` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `sys_dict_item` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `sys_dict_item`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'dictGroupId'">
+                    AND `dict_group_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'dict_code'">
+                    AND `dict_code` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'dict_value'">
+                    AND `dict_value` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'dict_remark'">
+                    AND `dict_remark` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sort'">
+                    AND `sort` = #{value, jdbcType=BIGINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `sys_dict_item` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'dictGroupId'">
+                    AND `dict_group_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'dict_code'">
+                    AND `dict_code` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'dict_value'">
+                    AND `dict_value` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'dict_remark'">
+                    AND `dict_remark` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sort'">
+                    AND `sort` = #{value, jdbcType=BIGINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `sys_dict_item`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.SysDictItemEntity">
+        INSERT INTO `sys_dict_item` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`dict_group_id`
+            ,`dict_code`
+            ,`dict_value`
+            ,`dict_remark`
+            ,`sort`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{dictGroupId,jdbcType=BIGINT}
+            ,#{dict_code,jdbcType=VARCHAR}
+            ,#{dict_value,jdbcType=VARCHAR}
+            ,#{dict_remark,jdbcType=VARCHAR}
+            ,#{sort,jdbcType=BIGINT}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `sys_dict_item`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('dictGroupId')">`dict_group_id` = #{bean.dictGroupId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('dict_code')">`dict_code` = #{bean.dict_code, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('dict_value')">`dict_value` = #{bean.dict_value, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('dict_remark')">`dict_remark` = #{bean.dict_remark, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('sort')">`sort` = #{bean.sort, jdbcType= BIGINT},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `sys_dict_item`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `sys_dict_item`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `sys_dict_item`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

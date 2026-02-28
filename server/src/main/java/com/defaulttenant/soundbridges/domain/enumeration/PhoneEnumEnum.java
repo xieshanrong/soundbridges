@@ -1,10 +1,11 @@
 package com.defaulttenant.soundbridges.domain.enumeration; 
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
 import com.fasterxml.jackson.annotation.JsonValue; 
-import com.fasterxml.jackson.databind.JsonDeserializer; 
-import com.fasterxml.jackson.databind.DeserializationContext; 
 import com.fasterxml.jackson.core.JsonParser; 
+import com.fasterxml.jackson.databind.DeserializationContext; 
+import com.fasterxml.jackson.databind.JsonDeserializer; 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum; 
 
 @JsonDeserialize(using = PhoneEnumEnum.PhoneEnumEnumDeserializer.class)
 public enum PhoneEnumEnum implements BaseEnum<PhoneEnumEnum, String>{
@@ -13,7 +14,7 @@ public enum PhoneEnumEnum implements BaseEnum<PhoneEnumEnum, String>{
 
     FIELD_1("1", "苹果"),
 
-    FIELD_2("2", "h5"),; 
+    FIELD_2("2", "h5"); 
 
     public final String code;
 

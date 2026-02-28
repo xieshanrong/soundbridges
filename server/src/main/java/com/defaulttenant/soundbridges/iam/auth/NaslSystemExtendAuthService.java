@@ -36,6 +36,7 @@ public class NaslSystemExtendAuthService implements AuthService {
             UserContext.UserInfo userInfo = new UserContext.UserInfo();
             userInfo.setUserId(o.userId);
             userInfo.setUserName(o.userName);
+            userInfo.setNickName(o.displayName);
             UserContext.setCurrentUserInfo(userInfo);
             UserContext.setIfRemoteUserCenter(true);
             GlobalContext.fillInCurrentUserInSessionVariable(o);

@@ -1,10 +1,10 @@
 package com.defaulttenant.soundbridges.repository; 
 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A6432BA4F0970C7F18C94E4D683AFD2B; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_30DC60AF19FD05A52A3719624899EAFE; 
 
 public interface GetVideoBusinessCardsConfigInfoCustomizeServiceMapper {
 
-List<AnonymousStructure_30DC60AF19FD05A52A3719624899EAFE> getAnonymousStructure_30DC60AF19FD05A52A3719624899EAFE(); 
+List<AnonymousStructure_A6432BA4F0970C7F18C94E4D683AFD2B> getAnonymousStructure_A6432BA4F0970C7F18C94E4D683AFD2B(); 
 
 }

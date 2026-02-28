@@ -1,16 +1,14 @@
 package com.defaulttenant.soundbridges.web.controller.logics; 
 
-import org.springframework.web.bind.annotation.RestController; 
-import java.util.List; 
-import com.defaulttenant.soundbridges.web.controller.logics.dto.GetCateContentCustomizeControllerDto; 
-import com.defaulttenant.soundbridges.web.validation.Validation; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A4C474E2E38AB78FD105F6A3C1EFA1EB; 
 import com.defaulttenant.soundbridges.service.logics.GetCateContentCustomizeService; 
-import com.defaulttenant.soundbridges.domain.entities.MaterialDetailEntity; 
 import com.defaulttenant.soundbridges.web.ApiReturn; 
+import com.defaulttenant.soundbridges.web.controller.logics.dto.GetCateContentCustomizeControllerDto; 
+import java.util.List; 
 import org.springframework.beans.factory.annotation.Autowired; 
 import org.springframework.web.bind.annotation.PostMapping; 
 import org.springframework.web.bind.annotation.RequestBody; 
-import com.defaulttenant.soundbridges.web.validation.ValidationRuleGroup; 
+import org.springframework.web.bind.annotation.RestController; 
 
 @RestController
 public class GetCateContentCustomizeController {
@@ -18,9 +16,8 @@ public class GetCateContentCustomizeController {
     @Autowired
     private GetCateContentCustomizeService getCateContentCustomizeService;
 
-    @Validation(value = { @ValidationRuleGroup(value = "/m/index/videoShow/0",rules = { }),@ValidationRuleGroup(value = "/m/index/tabList/textIndex/0",rules = { }),@ValidationRuleGroup(value = "/m/index/textdetail/0",rules = { })})
     @PostMapping("/api/lcplogics/getCateContent")
-    public ApiReturn<List<MaterialDetailEntity>> getCateContent(@RequestBody GetCateContentCustomizeControllerDto body) throws Exception {
+    public ApiReturn<List<AnonymousStructure_A4C474E2E38AB78FD105F6A3C1EFA1EB>> getCateContent(@RequestBody GetCateContentCustomizeControllerDto body) throws Exception {
         return ApiReturn.of(getCateContentCustomizeService.getCateContent(body.getId()));
     } 
 

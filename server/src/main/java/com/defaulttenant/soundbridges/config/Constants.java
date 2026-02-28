@@ -3,6 +3,7 @@ package com.defaulttenant.soundbridges.config;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.regex.Pattern;
 
 import com.defaulttenant.soundbridges.Application;
 
@@ -73,6 +74,7 @@ public final class Constants {
     public static final String AUTH_FILTER_UPDATETIME_STR = "UpdateTime";
     public static final String AUTH_FILTER_NICKNAME_STR = "NickName";
     public static final String AUTH_FILTER_SOURCE_STR = "Source";
+    public static final String AUTH_FILTER_DISPLAY_NAME_STR = "DisplayName";
 
     /**
      * 文件上传相关的一些常量
@@ -148,4 +150,12 @@ public final class Constants {
     public static final List<String> RESERVED_PROPERTY_KEY_PREFIX = Collections.unmodifiableList(Arrays.asList("custom", "extensions"));
     public static final String LCAP_INFER_BASEPATH = "@@INFER_BASEPATH";
     public static final String DEFAULT_ROLE_NAME = "DEV-AdminRole";
+
+    private static final String DATETIME_REGEX = "^\\d{4}-\\d{1,2}-\\d{1,2}T([0-1][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9]).\\d{3}Z$";
+    private static final String DATE_REGEX = "^\\d{4}-\\d{1,2}-\\d{1,2}$";
+    private static final String TIME_REGEX = "^([0-1][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])$";
+
+    public static final Pattern DATETIME_FORMAT_PATTERN = Pattern.compile(DATETIME_REGEX);
+    public static final Pattern DATE_FORMAT_PATTERN = Pattern.compile(DATE_REGEX);
+    public static final Pattern TIME_FORMAT_PATTERN = Pattern.compile(TIME_REGEX);
 }

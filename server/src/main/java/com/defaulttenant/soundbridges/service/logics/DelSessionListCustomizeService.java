@@ -1,16 +1,16 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import java.util.ArrayList; 
-import com.defaulttenant.soundbridges.repository.DelSessionListCustomizeServiceMapper; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_7758404A978E8009067789E39F1B8AD3; 
-import java.util.List; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.service.entities.SessionContentAIEntityService; 
-import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import org.slf4j.LoggerFactory; 
 import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_1731A0137CA703EE30B3EBDBDA0E0A19; 
+import com.defaulttenant.soundbridges.repository.DelSessionListCustomizeServiceMapper; 
+import com.defaulttenant.soundbridges.service.entities.SessionContentAIEntityService; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import java.util.ArrayList; 
+import java.util.List; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class DelSessionListCustomizeService {
@@ -24,11 +24,11 @@ public class DelSessionListCustomizeService {
     private SessionContentAIEntityService sessionContentAIEntityService;
 
     public Boolean delSessionList(String userid) {
-        List<AnonymousStructure_7758404A978E8009067789E39F1B8AD3> list = new ArrayList<>();
+        List<AnonymousStructure_1731A0137CA703EE30B3EBDBDA0E0A19> list = new ArrayList<>();
         Boolean result = false;
-        list = delSessionListCustomizeServiceMapper.getAnonymousStructure_7758404A978E8009067789E39F1B8AD3(userid); 
-        if (CommonFunctionUtil.hasValue(CommonFunctionUtil.length(list))) {
-            sessionContentAIEntityService.batchDelete(CommonFunctionUtil.listTransform(list, (item) -> item.sessionContentAI.id));
+        list = delSessionListCustomizeServiceMapper.getAnonymousStructure_1731A0137CA703EE30B3EBDBDA0E0A19(userid); 
+        if (Buildins.function().hasValue(Buildins.function().length(list))) {
+            sessionContentAIEntityService.batchDelete(Buildins.function().listTransform(list, (item) -> item.sessionContentAI.id));
         } else {
         } 
 

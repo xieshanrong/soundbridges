@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated QueryCateContentCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.QueryCateContentCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_8B561AB736CD1EC0FD80D47EA59865AF" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_8B561AB736CD1EC0FD80D47EA59865AF">
+    <id column="T1_C1" property="quickCate.id"/>
+    <result column="T1_C2" property="quickCate.cateName"/>
+</resultMap>
+
+<select id="getAnonymousStructure_8B561AB736CD1EC0FD80D47EA59865AF" resultMap="AnonymousStructure_8B561AB736CD1EC0FD80D47EA59865AF">
+SELECT `quick_cate`.`id` `T1_C1`,`quick_cate`.`cate_name` `T1_C2` FROM `quick_cate` 
+<if test=" 1==1 and ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`quick_cate`.`create_u_id` = #{global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId} 
+</trim> 
+</if>
+</select>
+
+<resultMap id="AnonymousStructure_637D3E7DC570C7881EF5EBA72531E0C3" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_637D3E7DC570C7881EF5EBA72531E0C3">
+    <id column="T1_C1" property="quickCateContent.id"/>
+    <result column="T1_C2" property="quickCateContent.content"/>
+    <result column="T1_C3" property="quickCateContent.cateId"/>
+</resultMap>
+
+<select id="getAnonymousStructure_637D3E7DC570C7881EF5EBA72531E0C3" resultMap="AnonymousStructure_637D3E7DC570C7881EF5EBA72531E0C3">
+SELECT `quick_cate_content`.`id` `T1_C1`,`quick_cate_content`.`content` `T1_C2`,`quick_cate_content`.`cate_id` `T1_C3` FROM `quick_cate_content` 
+<if test=" 1==1 and cateId!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+#{cateId} = `quick_cate_content`.`cate_id` 
+</trim> 
+</if>
+</select>
+</mapper>

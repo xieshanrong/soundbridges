@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetBrInfoByUserIdNewCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetBrInfoByUserIdNewCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_9D129BD40911AE823B57E63CC466FAD8" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_9D129BD40911AE823B57E63CC466FAD8">
+    <id column="T1_C1" property="blessingRecords.id"/>
+    <result column="T1_C2" property="blessingRecords.createdTime"/>
+    <result column="T1_C3" property="blessingRecords.updatedTime"/>
+    <result column="T1_C4" property="blessingRecords.createdBy"/>
+    <result column="T1_C5" property="blessingRecords.updatedBy"/>
+    <result column="T1_C6" property="blessingRecords.userId"/>
+    <result column="T1_C7" property="blessingRecords.templateId"/>
+    <result column="T1_C8" property="blessingRecords.audioId"/>
+    <result column="T1_C9" property="blessingRecords.audioBlessingUrl"/>
+    <result column="T1_C10" property="blessingRecords.h5Url"/>
+    <result column="T1_C11" property="blessingRecords.hasShared"/>
+    <result column="T1_C12" property="blessingRecords.openCount"/>
+    <result column="T1_C13" property="blessingRecords.hasRewarded"/>
+    <result column="T1_C14" property="blessingRecords.expiredTime"/>
+    <result column="T1_C15" property="blessingRecords.nickName"/>
+    <result column="T1_C16" property="blessingRecords.hasExpired"/>
+    <result column="T1_C17" property="blessingRecords.densePhone"/>
+</resultMap>
+
+<select id="getAnonymousStructure_9D129BD40911AE823B57E63CC466FAD8" resultMap="AnonymousStructure_9D129BD40911AE823B57E63CC466FAD8">
+SELECT `blessing_records`.`id` `T1_C1`,`blessing_records`.`created_time` `T1_C2`,`blessing_records`.`updated_time` `T1_C3`,`blessing_records`.`created_by` `T1_C4`,`blessing_records`.`updated_by` `T1_C5`,`blessing_records`.`user_id` `T1_C6`,`blessing_records`.`template_id` `T1_C7`,`blessing_records`.`audio_id` `T1_C8`,`blessing_records`.`audio_blessing_url` `T1_C9`,`blessing_records`.`h5_url` `T1_C10`,`blessing_records`.`has_shared` `T1_C11`,`blessing_records`.`open_count` `T1_C12`,`blessing_records`.`has_rewarded` `T1_C13`,`blessing_records`.`expired_time` `T1_C14`,`blessing_records`.`nick_name` `T1_C15`,`blessing_records`.`has_expired` `T1_C16`,`blessing_records`.`dense_phone` `T1_C17` FROM `blessing_records` 
+<if test=" 1==1 or userId!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and userId!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`blessing_records`.`user_id` = #{userId} 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`blessing_records`.`has_shared` = '1' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

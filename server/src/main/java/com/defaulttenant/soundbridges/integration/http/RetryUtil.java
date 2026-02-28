@@ -1,6 +1,6 @@
 package com.defaulttenant.soundbridges.integration.http;
 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil;
+import com.netease.codewave.nasl.java.tools.Buildins;
 import com.github.rholder.retry.*;
 
 import java.util.concurrent.Callable;
@@ -39,7 +39,7 @@ public class RetryUtil {
                 exceptionClass = Throwable.class;
             }
             // 获取网关超时时间
-            int gatewayTimeout = HttpApiUtil.getTimeout(CommonFunctionUtil.environment.getProperty("http_request_timeout"), CommonFunctionUtil.environment.getProperty("custom.http_request_timeout"));
+            int gatewayTimeout = HttpApiUtil.getTimeout(Buildins.function().getAppConfigProperty("http_request_timeout"), Buildins.function().getAppConfigProperty("custom.http_request_timeout"));
 
             // 真实调用次数为重试次数加1
             int realCallTimes = times != null ? times + 1 : 1;

@@ -5,24 +5,32 @@
 -->
 <mapper namespace="com.defaulttenant.soundbridges.repository.LoadAddContentSelect_1ReadingMaterialCategoryCustomizeServiceMapper">
 
-<resultMap id="AnonymousStructure_949E08DFA54C5CE26C3FAF3667F451DD" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_949E08DFA54C5CE26C3FAF3667F451DD">
+<resultMap id="AnonymousStructure_6261BB3FB7FA72F7A7C6C7BDE503E4C5" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_6261BB3FB7FA72F7A7C6C7BDE503E4C5">
     <id column="T1_C1" property="readingMaterialCategory.id"/>
-    <result column="T1_C2" property="readingMaterialCategory.createdTime"/>
-    <result column="T1_C3" property="readingMaterialCategory.updatedTime"/>
-    <result column="T1_C4" property="readingMaterialCategory.createdBy"/>
-    <result column="T1_C5" property="readingMaterialCategory.updatedBy"/>
-    <result column="T1_C6" property="readingMaterialCategory.materialName"/>
-    <result column="T1_C7" property="readingMaterialCategory.category"/>
+    <result column="T1_C2" property="readingMaterialCategory.category"/>
+    <result column="T1_C3" property="readingMaterialCategory.materialName"/>
 </resultMap>
 
-<select id="getAnonymousStructure_949E08DFA54C5CE26C3FAF3667F451DD" resultMap="AnonymousStructure_949E08DFA54C5CE26C3FAF3667F451DD">
-SELECT `reading_material_category`.`id` `T1_C1`,`reading_material_category`.`created_time` `T1_C2`,`reading_material_category`.`updated_time` `T1_C3`,`reading_material_category`.`created_by` `T1_C4`,`reading_material_category`.`updated_by` `T1_C5`,`reading_material_category`.`material_name` `T1_C6`,`reading_material_category`.`category` `T1_C7` FROM `reading_material_category` 
+<select id="getAnonymousStructure_6261BB3FB7FA72F7A7C6C7BDE503E4C5" resultMap="AnonymousStructure_6261BB3FB7FA72F7A7C6C7BDE503E4C5">
+SELECT `reading_material_category`.`id` `T1_C1`,`reading_material_category`.`category` `T1_C2`,`reading_material_category`.`material_name` `T1_C3` FROM `reading_material_category` 
+<if test=" 1==1 and filterText!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`reading_material_category`.`material_name` LIKE concat('%', concat(#{filterText, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
 <if test=" 1==1 and lcap_71860C77_page!=null and lcap_F7BD60B7_size!=null ">
  LIMIT ${( lcap_F7BD60B7_size * ( lcap_71860C77_page - 1 ) )}, ${lcap_F7BD60B7_size} 
 </if>
 </select>
 
-<select id="countAnonymousStructure_949E08DFA54C5CE26C3FAF3667F451DD" resultType="java.lang.Long">
-SELECT COUNT(*) FROM `reading_material_category`
+<select id="countAnonymousStructure_6261BB3FB7FA72F7A7C6C7BDE503E4C5" resultType="java.lang.Long">
+SELECT COUNT(*) FROM `reading_material_category` 
+<if test=" 1==1 and filterText!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`reading_material_category`.`material_name` LIKE concat('%', concat(#{filterText, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if>
 </select>
 </mapper>

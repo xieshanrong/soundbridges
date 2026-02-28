@@ -1,15 +1,15 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C; 
+import com.defaulttenant.soundbridges.repository.LCAPGetUserNameByUserIdCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_47C167E7217746A55100F50A57F637C0; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.repository.LCAPGetUserNameByUserIdCustomizeServiceMapper; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPGetUserNameByUserIdCustomizeService {
@@ -20,12 +20,12 @@ public class LCAPGetUserNameByUserIdCustomizeService {
     private LCAPGetUserNameByUserIdCustomizeServiceMapper lCAPGetUserNameByUserIdCustomizeServiceMapper;
 
     public String lCAPGetUserNameByUserId(String userId) {
-        List<AnonymousStructure_47C167E7217746A55100F50A57F637C0> search = new ArrayList<>();
+        List<AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C> search = new ArrayList<>();
         String result = "";
-        if (CommonFunctionUtil.hasValue(userId)) {
-            search = lCAPGetUserNameByUserIdCustomizeServiceMapper.getAnonymousStructure_47C167E7217746A55100F50A57F637C0(userId); 
-            if (CommonFunctionUtil.hasValue(search)) {
-                result = CommonFunctionUtil.listHead(search).lCAPUser.userName; 
+        if (Buildins.function().hasValue(userId)) {
+            search = lCAPGetUserNameByUserIdCustomizeServiceMapper.getAnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C(userId); 
+            if (Buildins.function().hasValue(search)) {
+                result = Buildins.function().listHead(search).lCAPUser.userName; 
             } else {
                 result = ""; 
             } 

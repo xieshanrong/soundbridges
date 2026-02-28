@@ -1,6 +1,7 @@
 package com.defaulttenant.soundbridges.web.controller.logics.dto; 
 
 import com.defaulttenant.soundbridges.domain.entities.MaterialDetailEntity; 
+import com.defaulttenant.soundbridges.domain.enumeration.MaterTypeEnum; 
 
 public class LoadAddContentTableView_1CustomizeControllerDto {
 
@@ -11,6 +12,10 @@ public class LoadAddContentTableView_1CustomizeControllerDto {
     public String sort;
 
     public Long page;
+
+    public MaterTypeEnum category;
+
+    public String uerId;
 
     public String order;
 
@@ -44,6 +49,22 @@ public class LoadAddContentTableView_1CustomizeControllerDto {
 
     public void setPage(Long page) {
         this.page = page; 
+    } 
+
+    public MaterTypeEnum getCategory() {
+        return category;
+    } 
+
+    public void setCategory(MaterTypeEnum category) {
+        this.category = category; 
+    } 
+
+    public String getUerId() {
+        return uerId;
+    } 
+
+    public void setUerId(String uerId) {
+        this.uerId = uerId; 
     } 
 
     public String getOrder() {

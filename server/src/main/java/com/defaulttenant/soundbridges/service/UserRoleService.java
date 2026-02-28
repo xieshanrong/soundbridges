@@ -3,6 +3,7 @@ package com.defaulttenant.soundbridges.service;
 import java.util.List;
 import com.defaulttenant.soundbridges.web.dto.RoleListReqDTO;
 import com.defaulttenant.soundbridges.web.dto.RoleListResDTO;
+import com.defaulttenant.soundbridges.web.dto.UserListResDTO;
 
 /**
 * auto generate UserRoleService logic
@@ -17,6 +18,14 @@ public interface UserRoleService {
      * @return 用户名称集合
      */
     List<String> getUserListByRoleName(String roleName);
+
+    /**
+    * 根据角色名称获取其下的完整用户信息列表
+    *
+    * @param roleName 角色名称
+    * @return 用户集合
+    */
+    List<UserListResDTO> getCompleteUserListByRoleName(String roleName);
 
 
     /**

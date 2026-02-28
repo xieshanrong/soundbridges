@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated FetchGeneralModelUrlCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.FetchGeneralModelUrlCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_7CC303023B16FC6482D95AF40ABD7523" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_7CC303023B16FC6482D95AF40ABD7523">
+    <result column="T2_C1" property="fileUploadRecord.id"/>
+    <result column="T2_C2" property="fileUploadRecord.createdTime"/>
+    <result column="T2_C3" property="fileUploadRecord.updatedTime"/>
+    <result column="T2_C4" property="fileUploadRecord.createdBy"/>
+    <result column="T2_C5" property="fileUploadRecord.updatedBy"/>
+    <result column="T2_C6" property="fileUploadRecord.userid"/>
+    <result column="T2_C7" property="fileUploadRecord.fileUrl"/>
+    <result column="T2_C8" property="fileUploadRecord.fileContent"/>
+    <result column="T2_C9" property="fileUploadRecord.contentId"/>
+    <result column="T2_C10" property="fileUploadRecord.fraction"/>
+    <result column="T2_C11" property="fileUploadRecord.fileSize"/>
+    <result column="T2_C12" property="fileUploadRecord.fileDuration"/>
+</resultMap>
+
+<select id="getAnonymousStructure_7CC303023B16FC6482D95AF40ABD7523" resultMap="AnonymousStructure_7CC303023B16FC6482D95AF40ABD7523">
+SELECT `file_upload_record`.`id` `T2_C1`,`file_upload_record`.`created_time` `T2_C2`,`file_upload_record`.`updated_time` `T2_C3`,`file_upload_record`.`created_by` `T2_C4`,`file_upload_record`.`updated_by` `T2_C5`,`file_upload_record`.`userid` `T2_C6`,`file_upload_record`.`file_url` `T2_C7`,`file_upload_record`.`file_content` `T2_C8`,`file_upload_record`.`content_id` `T2_C9`,`file_upload_record`.`fraction` `T2_C10`,`file_upload_record`.`file_size` `T2_C11`,`file_upload_record`.`file_duration` `T2_C12` FROM `sound_training_data` LEFT JOIN `file_upload_record` ON `sound_training_data`.`upload_id` = `file_upload_record`.`id`
+</select>
+
+<resultMap id="AnonymousStructure_E41468642A005CAE6ECCA0C7C7999C56" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_E41468642A005CAE6ECCA0C7C7999C56">
+    <id column="T1_C1" property="cloudDiskRecord.id"/>
+    <result column="T1_C2" property="cloudDiskRecord.userId"/>
+    <result column="T1_C3" property="cloudDiskRecord.token"/>
+    <result column="T1_C4" property="cloudDiskRecord.expireTime"/>
+</resultMap>
+
+<select id="getAnonymousStructure_E41468642A005CAE6ECCA0C7C7999C56" resultMap="AnonymousStructure_E41468642A005CAE6ECCA0C7C7999C56">
+SELECT `cloud_disk_record`.`id` `T1_C1`,`cloud_disk_record`.`user_id` `T1_C2`,`cloud_disk_record`.`token` `T1_C3`,`cloud_disk_record`.`expire_time` `T1_C4` FROM `cloud_disk_record` 
+<if test=" 1==1 and ( userList!=null and userList.size()>0 ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+( `cloud_disk_record`.`user_id` IN 
+<foreach item="item" index="index" collection="userList" open="(" separator="," close=")">
+#{item} 
+</foreach> ) 
+</trim> 
+</if>
+</select>
+</mapper>

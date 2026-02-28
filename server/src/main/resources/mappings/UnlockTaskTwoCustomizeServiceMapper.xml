@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated UnlockTaskTwoCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.UnlockTaskTwoCustomizeServiceMapper">
+
+<resultMap id="defaultDSAnonymousStructure_BD601310C4A0C35E745EB9868281F485" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_BD601310C4A0C35E745EB9868281F485">
+    <result column="id" property="id"/>
+    <result column="materialId" property="materialId"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSAnonymousStructure_BD601310C4A0C35E745EB9868281F485">
+select `stc`.`id`,`rmc`.`id` `materialId` from `sound_task_config` `stc` left join `sound_material_config` `smc` on `smc`.`task_id` = `stc`.`id` left join `reading_material_category` `rmc` on `rmc`.`material_config_id` = `smc`.`id` 
+<if test=" userid!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`rmc`.`create_user_id` = #{userid}
+	</trim>
+</trim>
+</if> where `stc`.`id` = 3276661791712512
+</select>
+</mapper>

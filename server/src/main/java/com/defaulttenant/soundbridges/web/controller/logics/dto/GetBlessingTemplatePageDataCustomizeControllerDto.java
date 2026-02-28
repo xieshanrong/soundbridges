@@ -1,0 +1,26 @@
+package com.defaulttenant.soundbridges.web.controller.logics.dto; 
+
+
+public class GetBlessingTemplatePageDataCustomizeControllerDto {
+
+    public Long size;
+
+    public Long page;
+
+    public Long getSize() {
+        return size;
+    } 
+
+    public void setSize(Long size) {
+        this.size = size; 
+    } 
+
+    public Long getPage() {
+        return page;
+    } 
+
+    public void setPage(Long page) {
+        this.page = page; 
+    } 
+
+}

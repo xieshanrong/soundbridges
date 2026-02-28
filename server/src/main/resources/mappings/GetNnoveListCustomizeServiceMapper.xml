@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetNnoveListCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetNnoveListCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_279C1AEEDA0C490346FA706DDA71E9E9" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_279C1AEEDA0C490346FA706DDA71E9E9">
+    <id column="T1_C1" property="novelChapters.id"/>
+    <result column="T1_C2" property="novelChapters.createdTime"/>
+    <result column="T1_C3" property="novelChapters.updatedTime"/>
+    <result column="T1_C4" property="novelChapters.createdBy"/>
+    <result column="T1_C5" property="novelChapters.updatedBy"/>
+    <result column="T1_C6" property="novelChapters.chapterName"/>
+    <result column="T1_C7" property="novelChapters.chapterSeveral"/>
+    <result column="T1_C8" property="novelChapters.sort"/>
+    <result column="T1_C9" property="novelChapters.chapterId"/>
+    <result column="T2_C1" property="novelContent.id"/>
+    <result column="T2_C2" property="novelContent.createdTime"/>
+    <result column="T2_C3" property="novelContent.updatedTime"/>
+    <result column="T2_C4" property="novelContent.createdBy"/>
+    <result column="T2_C5" property="novelContent.updatedBy"/>
+    <result column="T2_C6" property="novelContent.content"/>
+    <result column="T2_C7" property="novelContent.contentRole"/>
+    <result column="T2_C8" property="novelContent.roleName"/>
+    <result column="T2_C9" property="novelContent.isRead"/>
+    <result column="T2_C10" property="novelContent.sort"/>
+    <result column="T2_C11" property="novelContent.chapterId"/>
+    <result column="T2_C12" property="novelContent.pinyin"/>
+</resultMap>
+
+<select id="getAnonymousStructure_279C1AEEDA0C490346FA706DDA71E9E9" resultMap="AnonymousStructure_279C1AEEDA0C490346FA706DDA71E9E9">
+SELECT `novel_chapters`.`id` `T1_C1`,`novel_chapters`.`created_time` `T1_C2`,`novel_chapters`.`updated_time` `T1_C3`,`novel_chapters`.`created_by` `T1_C4`,`novel_chapters`.`updated_by` `T1_C5`,`novel_chapters`.`chapter_name` `T1_C6`,`novel_chapters`.`chapter_several` `T1_C7`,`novel_chapters`.`sort` `T1_C8`,`novel_chapters`.`chapter_id` `T1_C9`,`novel_content`.`id` `T2_C1`,`novel_content`.`created_time` `T2_C2`,`novel_content`.`updated_time` `T2_C3`,`novel_content`.`created_by` `T2_C4`,`novel_content`.`updated_by` `T2_C5`,`novel_content`.`content` `T2_C6`,`novel_content`.`content_role` `T2_C7`,`novel_content`.`role_name` `T2_C8`,`novel_content`.`is_read` `T2_C9`,`novel_content`.`sort` `T2_C10`,`novel_content`.`chapter_id` `T2_C11`,`novel_content`.`pinyin` `T2_C12` FROM `novel_chapters` INNER JOIN `novel_content` ON `novel_chapters`.`id` = `novel_content`.`chapter_id` 
+<if test=" 1==1 ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`novel_content`.`is_read` = '1' 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`novel_chapters`.`created_time` 
+<if test=" 1==1 ">
+DESC 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`novel_content`.`created_time` 
+<if test=" 1==1 ">
+ASC 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

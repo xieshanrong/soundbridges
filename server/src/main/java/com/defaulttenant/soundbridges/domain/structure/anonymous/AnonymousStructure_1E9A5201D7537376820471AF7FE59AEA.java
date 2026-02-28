@@ -1,0 +1,80 @@
+package com.defaulttenant.soundbridges.domain.structure.anonymous; 
+
+import com.fasterxml.jackson.annotation.JsonAutoDetect; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
+import java.time.ZonedDateTime; 
+
+@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
+public class AnonymousStructure_1E9A5201D7537376820471AF7FE59AEA {
+
+    public Long id;
+
+    public ZonedDateTime createdTime;
+
+    public ZonedDateTime updatedTime;
+
+    public String templateId;
+
+    public String phone;
+
+    public String phoneStr;
+
+    public String userId;
+
+    public Long getId() {
+        return id;
+    } 
+
+    public void setId(Long id) {
+        this.id = id; 
+    } 
+
+    public ZonedDateTime getCreatedTime() {
+        return createdTime;
+    } 
+
+    public void setCreatedTime(ZonedDateTime createdTime) {
+        this.createdTime = createdTime; 
+    } 
+
+    public ZonedDateTime getUpdatedTime() {
+        return updatedTime;
+    } 
+
+    public void setUpdatedTime(ZonedDateTime updatedTime) {
+        this.updatedTime = updatedTime; 
+    } 
+
+    public String getTemplateId() {
+        return templateId;
+    } 
+
+    public void setTemplateId(String templateId) {
+        this.templateId = templateId; 
+    } 
+
+    public String getPhone() {
+        return phone;
+    } 
+
+    public void setPhone(String phone) {
+        this.phone = phone; 
+    } 
+
+    public String getPhoneStr() {
+        return phoneStr;
+    } 
+
+    public void setPhoneStr(String phoneStr) {
+        this.phoneStr = phoneStr; 
+    } 
+
+    public String getUserId() {
+        return userId;
+    } 
+
+    public void setUserId(String userId) {
+        this.userId = userId; 
+    } 
+
+}

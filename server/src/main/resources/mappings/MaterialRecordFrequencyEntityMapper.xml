@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated MaterialRecordFrequencyEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.MaterialRecordFrequencyEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.MaterialRecordFrequencyEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="material_id" jdbcType="BIGINT" property="materialId" />
+        <result column="frequency" jdbcType="BIGINT" property="frequency" />
+        <result column="user_id" jdbcType="VARCHAR" property="userId" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="record_duration" jdbcType="BIGINT" property="recordDuration" />
+        <result column="target_id" jdbcType="BIGINT" property="targetId" />
+        <result column="highest_score" jdbcType="DECIMAL" property="highestScore" />
+        <result column="filename" jdbcType="VARCHAR" property="filename" />
+        <result column="score_status" jdbcType="VARCHAR" property="scoreStatus" />
+        <result column="recognized_text" jdbcType="VARCHAR" property="recognizedText" />
+        <result column="read_record_id" jdbcType="BIGINT" property="readRecordId" />
+        <result column="reread" jdbcType="VARCHAR" property="reread" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.MaterialRecordFrequencyEntity"  >
+        INSERT INTO `material_record_frequency` (
+            `id`
+            ,`created_by`
+            ,`created_time`
+            ,`updated_time`
+            ,`material_id`
+            ,`frequency`
+            ,`user_id`
+            ,`updated_by`
+            ,`record_duration`
+            ,`target_id`
+            ,`highest_score`
+            ,`filename`
+            ,`score_status`
+            ,`recognized_text`
+            ,`read_record_id`
+            ,`reread`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{materialId,jdbcType=BIGINT}
+            ,#{frequency,jdbcType=BIGINT}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{recordDuration,jdbcType=BIGINT}
+            ,#{targetId,jdbcType=BIGINT}
+            ,#{highestScore,jdbcType=DECIMAL}
+            ,#{filename,jdbcType=VARCHAR}
+            ,#{scoreStatus,jdbcType=VARCHAR}
+            ,#{recognizedText,jdbcType=VARCHAR}
+            ,#{readRecordId,jdbcType=BIGINT}
+            ,#{reread,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `material_record_frequency` (
+            `id`
+            ,`created_by`
+            ,`created_time`
+            ,`updated_time`
+            ,`material_id`
+            ,`frequency`
+            ,`user_id`
+            ,`updated_by`
+            ,`record_duration`
+            ,`target_id`
+            ,`highest_score`
+            ,`filename`
+            ,`score_status`
+            ,`recognized_text`
+            ,`read_record_id`
+            ,`reread`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.materialId,jdbcType=BIGINT}
+            ,#{item.frequency,jdbcType=BIGINT}
+            ,#{item.userId,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.recordDuration,jdbcType=BIGINT}
+            ,#{item.targetId,jdbcType=BIGINT}
+            ,#{item.highestScore,jdbcType=DECIMAL}
+            ,#{item.filename,jdbcType=VARCHAR}
+            ,#{item.scoreStatus,jdbcType=VARCHAR}
+            ,#{item.recognizedText,jdbcType=VARCHAR}
+            ,#{item.readRecordId,jdbcType=BIGINT}
+            ,#{item.reread,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.MaterialRecordFrequencyEntity" >
+        UPDATE `material_record_frequency`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('materialId')">`material_id` = #{bean.materialId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('frequency')">`frequency` = #{bean.frequency, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('recordDuration')">`record_duration` = #{bean.recordDuration, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('targetId')">`target_id` = #{bean.targetId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('highestScore')">`highest_score` = #{bean.highestScore, jdbcType= DECIMAL},</if>
+            <if test="updateFields == null or updateFields.contains('filename')">`filename` = #{bean.filename, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('scoreStatus')">`score_status` = #{bean.scoreStatus, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('recognizedText')">`recognized_text` = #{bean.recognizedText, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('readRecordId')">`read_record_id` = #{bean.readRecordId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('reread')">`reread` = #{bean.reread, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.MaterialRecordFrequencyEntity" >
+        UPDATE `material_record_frequency`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('materialId')">
+                `material_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.materialId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('frequency')">
+                `frequency` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.frequency, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userId')">
+                `user_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('recordDuration')">
+                `record_duration` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.recordDuration, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('targetId')">
+                `target_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.targetId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('highestScore')">
+                `highest_score` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.highestScore, jdbcType=DECIMAL}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('filename')">
+                `filename` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.filename, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('scoreStatus')">
+                `score_status` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.scoreStatus, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('recognizedText')">
+                `recognized_text` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.recognizedText, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('readRecordId')">
+                `read_record_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.readRecordId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('reread')">
+                `reread` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.reread, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `material_record_frequency` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `material_record_frequency` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `material_record_frequency`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'materialId'">
+                    AND `material_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'frequency'">
+                    AND `frequency` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'recordDuration'">
+                    AND `record_duration` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'targetId'">
+                    AND `target_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'highestScore'">
+                    AND `highest_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'filename'">
+                    AND `filename` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'scoreStatus'">
+                    AND `score_status` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'recognizedText'">
+                    AND `recognized_text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'readRecordId'">
+                    AND `read_record_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'reread'">
+                    AND `reread` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `material_record_frequency` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'materialId'">
+                    AND `material_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'frequency'">
+                    AND `frequency` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'recordDuration'">
+                    AND `record_duration` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'targetId'">
+                    AND `target_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'highestScore'">
+                    AND `highest_score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'filename'">
+                    AND `filename` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'scoreStatus'">
+                    AND `score_status` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'recognizedText'">
+                    AND `recognized_text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'readRecordId'">
+                    AND `read_record_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'reread'">
+                    AND `reread` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `material_record_frequency`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.MaterialRecordFrequencyEntity">
+        INSERT INTO `material_record_frequency` (
+            `id`
+            ,`created_by`
+            ,`created_time`
+            ,`updated_time`
+            ,`material_id`
+            ,`frequency`
+            ,`user_id`
+            ,`updated_by`
+            ,`record_duration`
+            ,`target_id`
+            ,`highest_score`
+            ,`filename`
+            ,`score_status`
+            ,`recognized_text`
+            ,`read_record_id`
+            ,`reread`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{materialId,jdbcType=BIGINT}
+            ,#{frequency,jdbcType=BIGINT}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{recordDuration,jdbcType=BIGINT}
+            ,#{targetId,jdbcType=BIGINT}
+            ,#{highestScore,jdbcType=DECIMAL}
+            ,#{filename,jdbcType=VARCHAR}
+            ,#{scoreStatus,jdbcType=VARCHAR}
+            ,#{recognizedText,jdbcType=VARCHAR}
+            ,#{readRecordId,jdbcType=BIGINT}
+            ,#{reread,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `material_record_frequency`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('materialId')">`material_id` = #{bean.materialId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('frequency')">`frequency` = #{bean.frequency, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('recordDuration')">`record_duration` = #{bean.recordDuration, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('targetId')">`target_id` = #{bean.targetId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('highestScore')">`highest_score` = #{bean.highestScore, jdbcType= DECIMAL},</if>
+        <if test="updateFields == null or updateFields.contains('filename')">`filename` = #{bean.filename, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('scoreStatus')">`score_status` = #{bean.scoreStatus, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('recognizedText')">`recognized_text` = #{bean.recognizedText, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('readRecordId')">`read_record_id` = #{bean.readRecordId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('reread')">`reread` = #{bean.reread, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `material_record_frequency`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `material_record_frequency`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `material_record_frequency`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

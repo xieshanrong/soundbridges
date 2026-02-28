@@ -1,14 +1,15 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import java.util.ArrayList; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_7758404A978E8009067789E39F1B8AD3; 
-import java.util.List; 
-import com.defaulttenant.soundbridges.repository.GetPracticeByUserIdCustomizeServiceMapper; 
-import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import org.slf4j.LoggerFactory; 
 import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_9005ECF93EE5718CB9242E631086B05B; 
+import com.defaulttenant.soundbridges.repository.GetPracticeByUserIdCustomizeServiceMapper; 
+import com.defaulttenant.soundbridges.util.GlobalContext; 
+import java.util.ArrayList; 
+import java.util.List; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class GetPracticeByUserIdCustomizeService {
@@ -18,9 +19,9 @@ public class GetPracticeByUserIdCustomizeService {
     @Autowired
     private GetPracticeByUserIdCustomizeServiceMapper getPracticeByUserIdCustomizeServiceMapper;
 
-    public List<AnonymousStructure_7758404A978E8009067789E39F1B8AD3> getPracticeByUserId(String userID) {
-        List<AnonymousStructure_7758404A978E8009067789E39F1B8AD3> result = new ArrayList<>();
-        result = getPracticeByUserIdCustomizeServiceMapper.getAnonymousStructure_7758404A978E8009067789E39F1B8AD3(userID); 
+    public List<AnonymousStructure_9005ECF93EE5718CB9242E631086B05B> getPracticeByUserId() {
+        List<AnonymousStructure_9005ECF93EE5718CB9242E631086B05B> result = new ArrayList<>();
+        result = getPracticeByUserIdCustomizeServiceMapper.getAnonymousStructure_9005ECF93EE5718CB9242E631086B05B(GlobalContext.getSessionVariable().currentUser); 
         return result;
     } 
 

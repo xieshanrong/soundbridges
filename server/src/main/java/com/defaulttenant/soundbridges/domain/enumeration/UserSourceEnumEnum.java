@@ -1,10 +1,11 @@
 package com.defaulttenant.soundbridges.domain.enumeration; 
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
 import com.fasterxml.jackson.annotation.JsonValue; 
-import com.fasterxml.jackson.databind.JsonDeserializer; 
-import com.fasterxml.jackson.databind.DeserializationContext; 
 import com.fasterxml.jackson.core.JsonParser; 
+import com.fasterxml.jackson.databind.DeserializationContext; 
+import com.fasterxml.jackson.databind.JsonDeserializer; 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum; 
 
 @JsonDeserialize(using = UserSourceEnumEnum.UserSourceEnumEnumDeserializer.class)
 public enum UserSourceEnumEnum implements BaseEnum<UserSourceEnumEnum, String>{
@@ -17,7 +18,7 @@ public enum UserSourceEnumEnum implements BaseEnum<UserSourceEnumEnum, String>{
 
     FIELD_Netease("Netease", ""),
 
-    FIELD_Github("Github", ""),; 
+    FIELD_Github("Github", ""); 
 
     public final String code;
 

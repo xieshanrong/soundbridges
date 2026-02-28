@@ -1,0 +1,557 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated ActivityResourceCollectionRecordEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.ActivityResourceCollectionRecordEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.ActivityResourceCollectionRecordEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="user_id" jdbcType="VARCHAR" property="userId" />
+        <result column="activity_resource_id" jdbcType="BIGINT" property="activityResourceId" />
+        <result column="claim_status" jdbcType="VARCHAR" property="claimStatus" />
+        <result column="result_time" jdbcType="TIMESTAMP" property="resultTime" />
+        <result column="task_id" jdbcType="BIGINT" property="taskId" />
+        <result column="task_stage_id" jdbcType="BIGINT" property="taskStageId" />
+        <result column="channel_no" jdbcType="VARCHAR" property="channelNo" />
+        <result column="order_no" jdbcType="VARCHAR" property="orderNo" />
+        <result column="sound_reward_id" jdbcType="BIGINT" property="soundRewardId" />
+        <result column="status_msg" jdbcType="VARCHAR" property="statusMsg" />
+        <result column="status" jdbcType="VARCHAR" property="status" />
+        <result column="request_parameter" jdbcType="VARCHAR" property="requestParameter" />
+        <result column="response_parameter" jdbcType="VARCHAR" property="responseParameter" />
+        <result column="type" jdbcType="VARCHAR" property="type" />
+        <result column="order_callback" jdbcType="VARCHAR" property="orderCallback" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.ActivityResourceCollectionRecordEntity"  >
+        INSERT INTO `activity_resource_collection_record` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`activity_resource_id`
+            ,`claim_status`
+            ,`result_time`
+            ,`task_id`
+            ,`task_stage_id`
+            ,`channel_no`
+            ,`order_no`
+            ,`sound_reward_id`
+            ,`status_msg`
+            ,`status`
+            ,`request_parameter`
+            ,`response_parameter`
+            ,`type`
+            ,`order_callback`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{activityResourceId,jdbcType=BIGINT}
+            ,#{claimStatus,jdbcType=VARCHAR}
+            ,#{resultTime,jdbcType=TIMESTAMP}
+            ,#{taskId,jdbcType=BIGINT}
+            ,#{taskStageId,jdbcType=BIGINT}
+            ,#{channelNo,jdbcType=VARCHAR}
+            ,#{orderNo,jdbcType=VARCHAR}
+            ,#{soundRewardId,jdbcType=BIGINT}
+            ,#{statusMsg,jdbcType=VARCHAR}
+            ,#{status,jdbcType=VARCHAR}
+            ,#{requestParameter,jdbcType=VARCHAR}
+            ,#{responseParameter,jdbcType=VARCHAR}
+            ,#{type,jdbcType=VARCHAR}
+            ,#{orderCallback,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `activity_resource_collection_record` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`activity_resource_id`
+            ,`claim_status`
+            ,`result_time`
+            ,`task_id`
+            ,`task_stage_id`
+            ,`channel_no`
+            ,`order_no`
+            ,`sound_reward_id`
+            ,`status_msg`
+            ,`status`
+            ,`request_parameter`
+            ,`response_parameter`
+            ,`type`
+            ,`order_callback`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.userId,jdbcType=VARCHAR}
+            ,#{item.activityResourceId,jdbcType=BIGINT}
+            ,#{item.claimStatus,jdbcType=VARCHAR}
+            ,#{item.resultTime,jdbcType=TIMESTAMP}
+            ,#{item.taskId,jdbcType=BIGINT}
+            ,#{item.taskStageId,jdbcType=BIGINT}
+            ,#{item.channelNo,jdbcType=VARCHAR}
+            ,#{item.orderNo,jdbcType=VARCHAR}
+            ,#{item.soundRewardId,jdbcType=BIGINT}
+            ,#{item.statusMsg,jdbcType=VARCHAR}
+            ,#{item.status,jdbcType=VARCHAR}
+            ,#{item.requestParameter,jdbcType=VARCHAR}
+            ,#{item.responseParameter,jdbcType=VARCHAR}
+            ,#{item.type,jdbcType=VARCHAR}
+            ,#{item.orderCallback,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.ActivityResourceCollectionRecordEntity" >
+        UPDATE `activity_resource_collection_record`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('activityResourceId')">`activity_resource_id` = #{bean.activityResourceId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('claimStatus')">`claim_status` = #{bean.claimStatus, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('resultTime')">`result_time` = #{bean.resultTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('taskId')">`task_id` = #{bean.taskId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('taskStageId')">`task_stage_id` = #{bean.taskStageId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('channelNo')">`channel_no` = #{bean.channelNo, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('orderNo')">`order_no` = #{bean.orderNo, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('soundRewardId')">`sound_reward_id` = #{bean.soundRewardId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('statusMsg')">`status_msg` = #{bean.statusMsg, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('status')">`status` = #{bean.status, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('requestParameter')">`request_parameter` = #{bean.requestParameter, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('responseParameter')">`response_parameter` = #{bean.responseParameter, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('type')">`type` = #{bean.type, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('orderCallback')">`order_callback` = #{bean.orderCallback, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.ActivityResourceCollectionRecordEntity" >
+        UPDATE `activity_resource_collection_record`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userId')">
+                `user_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('activityResourceId')">
+                `activity_resource_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.activityResourceId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('claimStatus')">
+                `claim_status` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.claimStatus, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('resultTime')">
+                `result_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.resultTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('taskId')">
+                `task_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.taskId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('taskStageId')">
+                `task_stage_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.taskStageId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('channelNo')">
+                `channel_no` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.channelNo, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('orderNo')">
+                `order_no` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.orderNo, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('soundRewardId')">
+                `sound_reward_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.soundRewardId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('statusMsg')">
+                `status_msg` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.statusMsg, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('status')">
+                `status` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.status, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('requestParameter')">
+                `request_parameter` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.requestParameter, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('responseParameter')">
+                `response_parameter` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.responseParameter, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('type')">
+                `type` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.type, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('orderCallback')">
+                `order_callback` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.orderCallback, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `activity_resource_collection_record` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `activity_resource_collection_record` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `activity_resource_collection_record`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'activityResourceId'">
+                    AND `activity_resource_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'claimStatus'">
+                    AND `claim_status` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'resultTime'">
+                    AND `result_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'taskId'">
+                    AND `task_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'taskStageId'">
+                    AND `task_stage_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'channelNo'">
+                    AND `channel_no` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'orderNo'">
+                    AND `order_no` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'soundRewardId'">
+                    AND `sound_reward_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'statusMsg'">
+                    AND `status_msg` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'status'">
+                    AND `status` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'requestParameter'">
+                    AND `request_parameter` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'responseParameter'">
+                    AND `response_parameter` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'type'">
+                    AND `type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'orderCallback'">
+                    AND `order_callback` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `activity_resource_collection_record` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'activityResourceId'">
+                    AND `activity_resource_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'claimStatus'">
+                    AND `claim_status` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'resultTime'">
+                    AND `result_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'taskId'">
+                    AND `task_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'taskStageId'">
+                    AND `task_stage_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'channelNo'">
+                    AND `channel_no` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'orderNo'">
+                    AND `order_no` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'soundRewardId'">
+                    AND `sound_reward_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'statusMsg'">
+                    AND `status_msg` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'status'">
+                    AND `status` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'requestParameter'">
+                    AND `request_parameter` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'responseParameter'">
+                    AND `response_parameter` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'type'">
+                    AND `type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'orderCallback'">
+                    AND `order_callback` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `activity_resource_collection_record`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.ActivityResourceCollectionRecordEntity">
+        INSERT INTO `activity_resource_collection_record` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`activity_resource_id`
+            ,`claim_status`
+            ,`result_time`
+            ,`task_id`
+            ,`task_stage_id`
+            ,`channel_no`
+            ,`order_no`
+            ,`sound_reward_id`
+            ,`status_msg`
+            ,`status`
+            ,`request_parameter`
+            ,`response_parameter`
+            ,`type`
+            ,`order_callback`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{activityResourceId,jdbcType=BIGINT}
+            ,#{claimStatus,jdbcType=VARCHAR}
+            ,#{resultTime,jdbcType=TIMESTAMP}
+            ,#{taskId,jdbcType=BIGINT}
+            ,#{taskStageId,jdbcType=BIGINT}
+            ,#{channelNo,jdbcType=VARCHAR}
+            ,#{orderNo,jdbcType=VARCHAR}
+            ,#{soundRewardId,jdbcType=BIGINT}
+            ,#{statusMsg,jdbcType=VARCHAR}
+            ,#{status,jdbcType=VARCHAR}
+            ,#{requestParameter,jdbcType=VARCHAR}
+            ,#{responseParameter,jdbcType=VARCHAR}
+            ,#{type,jdbcType=VARCHAR}
+            ,#{orderCallback,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `activity_resource_collection_record`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('activityResourceId')">`activity_resource_id` = #{bean.activityResourceId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('claimStatus')">`claim_status` = #{bean.claimStatus, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('resultTime')">`result_time` = #{bean.resultTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('taskId')">`task_id` = #{bean.taskId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('taskStageId')">`task_stage_id` = #{bean.taskStageId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('channelNo')">`channel_no` = #{bean.channelNo, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('orderNo')">`order_no` = #{bean.orderNo, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('soundRewardId')">`sound_reward_id` = #{bean.soundRewardId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('statusMsg')">`status_msg` = #{bean.statusMsg, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('status')">`status` = #{bean.status, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('requestParameter')">`request_parameter` = #{bean.requestParameter, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('responseParameter')">`response_parameter` = #{bean.responseParameter, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('type')">`type` = #{bean.type, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('orderCallback')">`order_callback` = #{bean.orderCallback, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `activity_resource_collection_record`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `activity_resource_collection_record`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `activity_resource_collection_record`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

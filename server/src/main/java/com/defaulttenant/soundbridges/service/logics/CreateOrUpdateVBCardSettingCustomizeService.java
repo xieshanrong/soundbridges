@@ -1,16 +1,17 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import com.defaulttenant.soundbridges.util.GlobalContext; 
-import com.defaulttenant.soundbridges.domain.entities.VideoBusinessCardsSettingEntity; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import java.util.Arrays; 
-import com.defaulttenant.soundbridges.service.entities.VideoBusinessCardsSettingEntityService; 
-import com.defaulttenant.soundbridges.javalogic.AesDecService; 
-import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import org.slf4j.LoggerFactory; 
 import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.VideoBusinessCardsSettingEntity; 
+import com.defaulttenant.soundbridges.domain.structure.VideoBusinessCardsSettingDataStructure; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_1E9A5201D7537376820471AF7FE59AEA; 
+import com.defaulttenant.soundbridges.service.entities.VideoBusinessCardsSettingEntityService; 
+import com.defaulttenant.soundbridges.util.LambdaParamWrapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import java.util.Arrays; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class CreateOrUpdateVBCardSettingCustomizeService {
@@ -18,29 +19,35 @@ public class CreateOrUpdateVBCardSettingCustomizeService {
     private static final Logger LCAP_LOGGER = LoggerFactory.getLogger(Constants.LCAP_CUSTOMIZE_LOGGER);
 
     @Autowired
-    private VideoBusinessCardsSettingEntityService videoBusinessCardsSettingEntityService;
+    private GetVBCardSettingInfoByPhoneCustomizeService getVBCardSettingInfoByPhoneCustomizeService;
 
     @Autowired
-    private AesDecService aesDecService;
+    private VideoBusinessCardsSettingEntityService videoBusinessCardsSettingEntityService;
 
-    public VideoBusinessCardsSettingEntity createOrUpdateVBCardSetting(VideoBusinessCardsSettingEntity settingParam) {
-        String phoneStr = "";
-        VideoBusinessCardsSettingEntity result = new VideoBusinessCardsSettingEntity();
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("调用createOrUpdateVBCardSetting入参：")).append(CommonFunctionUtil.toString(settingParam)).toString()));
-        if (CommonFunctionUtil.hasValue(settingParam.id)) {
-            result = videoBusinessCardsSettingEntityService.update(settingParam, Arrays.asList("id", "updatedBy", "updatedTime", "templateId")); 
+    public void createOrUpdateVBCardSetting(VideoBusinessCardsSettingDataStructure settingParam) {
+        LambdaParamWrapper<VideoBusinessCardsSettingDataStructure> settingParamWrapper = new LambdaParamWrapper<>(settingParam);
+        LambdaParamWrapper<AnonymousStructure_1E9A5201D7537376820471AF7FE59AEA> settingInfo = new LambdaParamWrapper<>(new AnonymousStructure_1E9A5201D7537376820471AF7FE59AEA());
+        VideoBusinessCardsSettingEntity addSettingInfo = new VideoBusinessCardsSettingEntity();
+        LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("调用createOrUpdateVBCardSetting入参：")).append(Buildins.function().toString(settingParamWrapper.param)).toString()));
+        settingInfo.param = getVBCardSettingInfoByPhoneCustomizeService.getVBCardSettingInfoByPhone(settingParamWrapper.param.phone); 
+        if (Buildins.function().hasValue(settingInfo.param.id)) {
+            settingInfo.param.templateId = settingParamWrapper.param.templateId; 
+            addSettingInfo = Buildins.function().newWithInitiation(new VideoBusinessCardsSettingEntity(), _bean1 -> {
+    _bean1.id = settingInfo.param.id; 
+    _bean1.templateId = settingInfo.param.templateId; 
+} ); 
+            videoBusinessCardsSettingEntityService.update(addSettingInfo, Arrays.asList("id", "updatedBy", "updatedTime", "templateId"));
         } else {
-            phoneStr = aesDecService.aesDec(CommonFunctionUtil.mapGet(GlobalContext.getSessionVariable().currentUser.extensionInfos, "Phone")); 
-            settingParam.displayName = CommonFunctionUtil.mapGet(GlobalContext.getSessionVariable().currentUser.extensionInfos, "DisplayName"); 
-            settingParam.phoneStr = new StringBuilder().append(CommonFunctionUtil.toString(CommonFunctionUtil.subString(phoneStr, 0L, 3L))).append(CommonFunctionUtil.toString("****")).append(CommonFunctionUtil.toString(CommonFunctionUtil.subString(phoneStr, 7L, 4L))).toString(); 
-            settingParam.userId = GlobalContext.getSessionVariable().currentUser.userId; 
-            settingParam.phone = CommonFunctionUtil.mapGet(GlobalContext.getSessionVariable().currentUser.extensionInfos, "Phone"); 
-
-            result = videoBusinessCardsSettingEntityService.create(settingParam); 
+            addSettingInfo = Buildins.function().newWithInitiation(new VideoBusinessCardsSettingEntity(), _bean1 -> {
+    _bean1.phone = settingParamWrapper.param.phone; 
+    _bean1.phoneStr = settingParamWrapper.param.phoneStr; 
+    _bean1.templateId = settingParamWrapper.param.templateId; 
+    _bean1.userId = settingParamWrapper.param.userId; 
+} ); 
+            videoBusinessCardsSettingEntityService.create(addSettingInfo);
         } 
 
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("调用createOrUpdateVBCardSetting回参：")).append(CommonFunctionUtil.toString(result)).toString()));
-        return result;
+        return ;
     } 
 
 }

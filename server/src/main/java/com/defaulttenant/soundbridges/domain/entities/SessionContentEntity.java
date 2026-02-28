@@ -1,14 +1,14 @@
 package com.defaulttenant.soundbridges.domain.entities; 
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect; 
-import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import com.defaulttenant.soundbridges.annotation.Label; 
 import com.defaulttenant.soundbridges.config.DateTimeFormatConfiguration; 
+import com.defaulttenant.soundbridges.domain.enumeration.ContentTypeEnumEnum; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
+import com.fasterxml.jackson.annotation.JsonFormat; 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import java.time.ZonedDateTime; 
 import javax.validation.constraints.NotNull; 
-import com.fasterxml.jackson.annotation.JsonFormat; 
-import com.defaulttenant.soundbridges.domain.enumeration.ContentTypeEnumEnum; 
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
@@ -53,7 +53,23 @@ public class SessionContentEntity {
     @Label("文件大小")
     public String size;
 
+    @Label("主题")
     public String title;
+
+    @Label("文字转语音")
+    public String audioUUid;
+
+    @Label("操作类型")
+    public String operationType;
+
+    @Label("会话id")
+    public Long sessionId;
+
+    @Label("用户id")
+    public String userId;
+
+    @Label("用户模型id")
+    public String modalId;
 
     public Long getId() {
         return id;
@@ -157,6 +173,46 @@ public class SessionContentEntity {
 
     public void setTitle(String title) {
         this.title = title; 
+    } 
+
+    public String getAudioUUid() {
+        return audioUUid;
+    } 
+
+    public void setAudioUUid(String audioUUid) {
+        this.audioUUid = audioUUid; 
+    } 
+
+    public String getOperationType() {
+        return operationType;
+    } 
+
+    public void setOperationType(String operationType) {
+        this.operationType = operationType; 
+    } 
+
+    public Long getSessionId() {
+        return sessionId;
+    } 
+
+    public void setSessionId(Long sessionId) {
+        this.sessionId = sessionId; 
+    } 
+
+    public String getUserId() {
+        return userId;
+    } 
+
+    public void setUserId(String userId) {
+        this.userId = userId; 
+    } 
+
+    public String getModalId() {
+        return modalId;
+    } 
+
+    public void setModalId(String modalId) {
+        this.modalId = modalId; 
     } 
 
 }

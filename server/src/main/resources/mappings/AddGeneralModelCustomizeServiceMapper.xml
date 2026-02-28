@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated AddGeneralModelCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.AddGeneralModelCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_AD784E43A2CBEDE84D1771AFADB1DDB6" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_AD784E43A2CBEDE84D1771AFADB1DDB6">
+    <id column="T1_C1" property="soundGeneralModel.id"/>
+    <result column="T1_C2" property="soundGeneralModel.createdTime"/>
+    <result column="T1_C3" property="soundGeneralModel.updatedTime"/>
+    <result column="T1_C4" property="soundGeneralModel.createdBy"/>
+    <result column="T1_C5" property="soundGeneralModel.updatedBy"/>
+    <result column="T1_C6" property="soundGeneralModel.taskId"/>
+    <result column="T1_C7" property="soundGeneralModel.modelId"/>
+    <result column="T1_C8" property="soundGeneralModel.name"/>
+    <result column="T1_C9" property="soundGeneralModel.finishTime"/>
+    <result column="T1_C10" property="soundGeneralModel.wer"/>
+</resultMap>
+
+<select id="getAnonymousStructure_AD784E43A2CBEDE84D1771AFADB1DDB6" resultMap="AnonymousStructure_AD784E43A2CBEDE84D1771AFADB1DDB6">
+SELECT `sound_general_model`.`id` `T1_C1`,`sound_general_model`.`created_time` `T1_C2`,`sound_general_model`.`updated_time` `T1_C3`,`sound_general_model`.`created_by` `T1_C4`,`sound_general_model`.`updated_by` `T1_C5`,`sound_general_model`.`task_id` `T1_C6`,`sound_general_model`.`model_id` `T1_C7`,`sound_general_model`.`name` `T1_C8`,`sound_general_model`.`finish_time` `T1_C9`,`sound_general_model`.`wer` `T1_C10` FROM `sound_general_model` 
+<if test=" 1==1 and taskId!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`sound_general_model`.`task_id` = #{taskId} 
+</trim> 
+</if>
+</select>
+</mapper>

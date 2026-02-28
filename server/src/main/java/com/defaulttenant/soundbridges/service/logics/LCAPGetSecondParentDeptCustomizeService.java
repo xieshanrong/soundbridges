@@ -1,16 +1,16 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPDepartment; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_F9E505C142A6B2F09987EA516634F5CD; 
 import com.defaulttenant.soundbridges.repository.LCAPGetSecondParentDeptCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
 import org.slf4j.Logger; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPDepartment; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_FF3D47421C85AD91C2FDAE6821984202; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPGetSecondParentDeptCustomizeService {
@@ -21,14 +21,14 @@ public class LCAPGetSecondParentDeptCustomizeService {
     private LCAPGetSecondParentDeptCustomizeServiceMapper lCAPGetSecondParentDeptCustomizeServiceMapper;
 
     public LCAPDepartment lCAPGetSecondParentDept(String deptId, String oldDeptId) {
-        List<AnonymousStructure_FF3D47421C85AD91C2FDAE6821984202> searchList = new ArrayList<>();
+        List<AnonymousStructure_F9E505C142A6B2F09987EA516634F5CD> searchList = new ArrayList<>();
         LCAPDepartment dept = new LCAPDepartment();
         LCAPDepartment result = new LCAPDepartment();
-        if (CommonFunctionUtil.hasValue(deptId)) {
-            searchList = lCAPGetSecondParentDeptCustomizeServiceMapper.getAnonymousStructure_FF3D47421C85AD91C2FDAE6821984202(deptId); 
-            if ((CommonFunctionUtil.length(searchList).compareTo(0L) > 0)) {
-                dept = CommonFunctionUtil.listHead(searchList).lCAPDepartment; 
-                while ((CommonFunctionUtil.notEquals(dept.parentDeptId, oldDeptId))) {
+        if (Buildins.function().hasValue(deptId)) {
+            searchList = lCAPGetSecondParentDeptCustomizeServiceMapper.getAnonymousStructure_F9E505C142A6B2F09987EA516634F5CD(deptId); 
+            if ((Buildins.function().length(searchList).compareTo(0L) > 0)) {
+                dept = Buildins.function().listHead(searchList).lCAPDepartment; 
+                while ((Buildins.function().notEquals(dept.parentDeptId, oldDeptId))) {
                     dept = this.lCAPGetSecondParentDept(dept.parentDeptId, oldDeptId); 
                 } 
 

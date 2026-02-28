@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated VoiceEvaluationCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.VoiceEvaluationCustomizeServiceMapper">
+
+<resultMap id="defaultDSMaterialRecordFrequency" type="com.defaulttenant.soundbridges.domain.entities.MaterialRecordFrequencyEntity">
+    <result column="id" property="id"/>
+    <result column="created_by" property="createdBy"/>
+    <result column="created_time" property="createdTime"/>
+    <result column="updated_time" property="updatedTime"/>
+    <result column="material_id" property="materialId"/>
+    <result column="frequency" property="frequency"/>
+    <result column="user_id" property="userId"/>
+    <result column="updated_by" property="updatedBy"/>
+    <result column="record_duration" property="recordDuration"/>
+    <result column="target_id" property="targetId"/>
+    <result column="highest_score" property="highestScore"/>
+    <result column="filename" property="filename"/>
+    <result column="score_status" property="scoreStatus"/>
+    <result column="recognized_text" property="recognizedText"/>
+    <result column="read_record_id" property="readRecordId"/>
+    <result column="reread" property="reread"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSMaterialRecordFrequency">
+select * FROM `material_record_frequency` 
+<if test=" ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) or materialId!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" materialId!=null ">
+	
+<trim prefix="(" suffix=")">
+	`material_id` = #{materialId}
+</trim>
+</if> 
+<if test=" ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`user_id` = #{global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> LIMIT 1
+</select>
+
+<select id="getSql2" resultMap="defaultDSMaterialRecordFrequency">
+select * FROM `material_record_frequency` 
+<if test=" ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) or targetId!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" targetId!=null ">
+	
+<trim prefix="(" suffix=")">
+	`target_id` = #{targetId}
+</trim>
+</if> 
+<if test=" ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`user_id` = #{global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> LIMIT 1
+</select>
+</mapper>

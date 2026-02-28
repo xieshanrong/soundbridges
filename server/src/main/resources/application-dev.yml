@@ -58,8 +58,8 @@ spring:
         useServerPrepStmts: true
   servlet:
     multipart:
-      max-file-size: 50MB
-      max-request-size: 50MB
+      max-file-size: 300MB
+      max-request-size: 300MB
   messages:
     basename: i18n/messages
 mybatis:
@@ -86,7 +86,7 @@ lcp:
       lockMilliseconds: 900000
       maxFailureTimes: 5
     taskEnable: true
-    noAuthPaths: /api/lcplogics/chatCompletions:POST,/api/lcplogics/reviewRating:POST,/api/lcplogics/touristLogin:POST,/api/lcap_auth/getUser:POST,/api/IDUtil/UUIDSimple:POST,/api/lcplogics/addUserInfo:POST,/api/lcplogics/createOrUpdateGDMSetting:POST,/api/lcplogics/createOrUpdateVBCardSetting:POST,/api/lcplogics/getAiConversations:POST,/api/lcplogics/createActionRecord:POST,/api/lcplogics/getAiPromptsConfigInfo:POST,/api/lcplogics/loadSelfDirectedPracticeConfigTableView_1:POST,/api/self-directed-practice-config:DELETE,/api/self-directed-practice-config:PUT,/api/self-directed-practice-config:POST,/api/lcplogics/loadVideoBusinessCardsConfigPageTableView_1:POST,/api/video-business-cards-config:DELETE,/api/video-business-cards-config:PUT,/api/video-business-cards-config:POST,/api/lcplogics/loadGuaranteedDeliveryMsgPageTableView_1:POST,/api/guaranteed-delivery-msg-config:DELETE,/api/guaranteed-delivery-msg-config:PUT,/api/guaranteed-delivery-msg-config:POST,/api/lcplogics/loadOrderOrUnsubscribePageTableView_1:POST,/api/new-call-subscriptions:DELETE,/api/new-call-subscriptions:PUT,/api/lcplogics/aesEnc:POST,/api/new-call-subscriptions:POST,/api/lcplogics/newCallSubscription:POST,/api/lcplogics/newCallUnsign:POST,/api/lcplogics/loadAddContentSelect_1ReadingMaterialCategory:POST,/api/lcplogics/loadAddContentTableView_1:POST,/api/material-detail:DELETE,/api/material-detail:PUT,/api/material-detail:POST,/api/lcplogics/loadAddTableView_1:POST,/api/reading-material-category:DELETE,/api/reading-material-category:PUT,/api/reading-material-category:POST,/api/lcplogics/LCAPLoginNormal:POST,/api/auth_library_tools/getCookie:POST,/api/lcap_auth/removeToken:POST,/api/auth_library_tools/clearCookie:POST,/api/lcplogics/getLoginComponentUserInfo:POST,/api/yycgzjwd/yuYinConnectV6:POST,/api/lcplogics/getLoginComponentUserInfoH5:POST,/upload:POST,/upload/download_files:POST,/api/logics/downloadFile:POST,/api/logics/downloadFile:GET
+    noAuthPaths: /api/lcplogics/loadRegistrationTableViewCo2:POST,/api/registration:DELETE,/api/registration:PUT,/api/registration:POST,/api/lcplogics/createActionRecord:POST,/api/lcplogics/getWxUrlLink:POST,/api/lcplogics/LCAPLoginNormal:POST,/api/lcap_auth/removeToken:POST,/api/lcplogics/touristLogin:POST,/api/auth_library_tools/getCookie:POST,/api/lcplogics/getUserAgent:POST,/api/lcplogics/getUpdateQrCodeShare:POST,/api/lcplogics/getSignatureVerification:POST,/api/lcplogics/getQrCodeShareInfo:POST,/api/lcplogics/getLoginComponentUserInfoByPc:POST,/api/lcplogics/getLoginComponentUserInfo:POST,/api/lcplogics/getLoginComponentUserInfoH5:POST,/api/lcplogics/getLoginComponent:POST,/api/lcplogics/getLoginComponentUserInfoByH5:POST,/upload/download_files:POST,/api/logics/downloadFile:POST,/api/logics/downloadFile:GET
   gatewayUrl: ''
   uiResourceAddress: /client.js
   gatewayType: light
@@ -126,9 +126,9 @@ lcp:
     pageTitle:
       m: ''
     secret:
-      m: def47e7fd1e954d3b3ac64fa27d1f286
+      m: 526d92dd5dbc9ec6baac0770bc7aa832
     appId:
-      m: wx2edea74aad8678b5
+      m: wx743d9e40f253f12d
   quartzTables:
     SIMPROP_TRIGGERS: N49DEC57_SIMPROP_TRIGGERS
     BLOB_TRIGGERS: N49DEC57_BLOB_TRIGGERS
@@ -145,6 +145,15 @@ upload:
   base-path: app
 file:
   types: text/plain;text/html;text/css;application/javascript
+  event:
+    watcher:
+      dirs:
+      - permission
+      - validation
+    enable: true
+    rootPathEnv: SYSTEM_RELOAD_RESOURCE_PATH
+  upload:
+    allowed-types: avi;wmv;mov;flv;mkv;wma;mp3;wav;webp;webm;mp4;png;jpeg;jpg;xls;xlsx;m4a
 extensions:
   lcap_annotation_data_permission:
     custom:
@@ -161,6 +170,63 @@ extensions:
       checkUrl: https://m.yun.139.com/cmic-auth-ability/login/validateToken
       enkey: '1823423190561419'
       eniv: 123456789012345f
+  auth_library_wechath5:
+    custom:
+      interceptUrls: /api/system/wechat/getOpenid,/api/system/wechat/getPhoneNumber
+      clientId: ''
+      clientSecret: ''
+      sessionExpireSeconds: '86400'
+      successRedirectPage: dashboard
+  lcap_security:
+    custom:
+      whiteUrlList: ''
+      enableXss: 'true'
+      xssWhiteLabel: ''
+      xssBlackLabel: ''
+      enableSecurityHeaders: 'true'
+      securityResHeaderJsonStr: '{}'
+      enableTamperProofAndReplay: 'false'
+      signMaxTime: '60000'
+      storageStrategy: local
+      enableCorsRequest: 'false'
+      accessControlAllowOrigin: ''
+      accessControlAllowHeaders: ''
+      accessControlAllowCredentials: 'false'
+      enableCheckFileHeader: 'false'
+      enableIpWhite: 'false'
+      ipWhiteList: ''
+      enableInterfaceEncrypt: 'false'
+      blackList: /api/system/user/userListFromNuimsOrApp
+      interceptUrls: ''
+      enableInterceptException: 'true'
+  yd_redis_tool:
+    custom:
+      mode: cluster
+      username: lcb
+      password: 5a3968e5f08c7cff71d8d924a101370ffaf8f14ec872374ef67ebb8082709435
+      timeout: '3000'
+      address: '1'
+      minIdle: '5'
+      maxIdle: '20'
+      maxActive: '20'
+      maxWait: '3000'
+      nodes: 10.27.169.3:21371,10.27.169.3:21372,10.27.169.3:21373,10.27.169.3:21374,10.27.169.3:21375,10.27.169.3:21376,10.27.169.3:21377,10.27.169.3:21378,10.27.169.3:21379,10.27.169.3:21380,10.27.169.3:21381,10.27.169.3:21382,10.27.169.3:21383,10.27.169.3:21384,10.27.169.3:21385,10.27.169.3:21386
+      scanInterval: '2000'
+  backendTracking:
+    custom:
+      logAppId: '1234'
+      logAppName: appname
+      logEnv: dev
+      logPrefix: cmicapm.backlog
+      logPrivateKey: EINDdiewaQ
+      logPublicKey: MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC7UEOgJK80WRLyfndV9m99Py+rdTf0FEGEBe8swW7yg2bXYyVfLwzp3v23BLauaWKYCLlqUVaS+r44HelWptNxzF/Xxatj1Lwc1VNiDQKGQv3RNYb1H3bZZ4SYwGCderumDup4F2PsEk7aT95TLiU8H4S/jz3LrSiF7yD4yqRmDQIDAQAB
+  freeSpeech:
+    custom:
+      freeSpeechAppId: dsjwzacx
+      freeSpeechAppSecret: ' 8bfc49f6ab79db40e08a8e215a4ea172'
+      freeSpeechReqUrl: ws://10.20.9.52:9050/ws/groupaceBwaXq/api/v2/tingzhang/asr
+      freeSpeechRate: 16k
+      freeSpeechFormat: PCM
 logicAuthFlag: true
 auth:
   token:
@@ -185,18 +251,57 @@ connector:
 gw:
   app:
     addr:
-      asr: http://10.19.213.9:5618
-      AtomicCapabilities: http://10.19.219.11
-      fivegnewcalls-OpenSSL: false
-      asr-OpenSSL: true
+      cloudEduMobileCloudDisk: https://miniapp.yun.139.com
+      asr: http://10.20.9.52:9050
+      cloudDriveCapability-OpenSSL: true
+      cloudEduMobileCloudDisk-OpenSSL: true
+      abilityProduct: https://ability.yun.139.com:5000
+      AudioDesc: http://10.35.66.35:9050
       lowcode: http://lcap.low-code:22988
-      AtomicCapabilities-OpenSSL: true
-      HI_TrasPA-OpenSSL: true
+      speechSynthesisDemo: http://10.20.9.52:9050
+      disabledPersonsFederation: http://36.141.30.131:5426
+      trainingPlatform: http://10.35.68.20/asr/ability
+      HI_TrasPA: http://10.19.213.7:8168
+      AtomicCapabilities: http://10.19.219.11
+      asr-OpenSSL: true
+      fivegnewcalls-OpenSSL: false
+      cloudDiskAbility: http://10.19.219.11
+      IDaaS-OpenSSL: true
+      AudioEvaluation: http://10.19.212.8:8001
+      smscenterapi-OpenSSL: true
+      disabledPersonsFederation-OpenSSL: true
+      voicetexte0708: https://ability.yun.139.com:5000
+      cloudDriveCapability: https://miniapp.yun.139.com
       chatCompletions-OpenSSL: true
+      IDaaS: https://test.cmccsign.com/api_b
+      RightsCenter-OpenSSL: true
+      chatCompletions: http://10.19.213.7:8169
+      voicetexte0708-OpenSSL: true
+      guardianTreasure-OpenSSL: true
+      WeChatInterface-OpenSSL: true
+      trainingPlatform-OpenSSL: true
+      AudioReport-OpenSSL: true
       nuims: http://nuims.low-code:8081
+      abilityProduct-OpenSSL: true
       fivegnewcalls: http://lc-svc-fivegnewcalls-dev-defaulttenant-1.ns-hz-ten-defaulttenant:8080
-      HI_TrasPA: http://10.19.213.10:8168
-      chatCompletions: http://10.19.213.10:8169
+      WeChatInterface: https://api.weixin.qq.com
+      speechSynthesisDemo-OpenSSL: true
+      cloudDiskAbility-OpenSSL: true
+      smscenterapi: http://10.35.29.38:80
+      RightsCenter: https://test-szsh.cmicrwx.cn
+      AudioDesc-OpenSSL: true
+      AtomicCapabilities-OpenSSL: true
+      guardianTreasure: http://10.19.219.11
+      AudioReport: http://10.19.212.8:1123
+      HI_TrasPA-OpenSSL: true
+      AudioEvaluation-OpenSSL: true
+lcap:
+  domain:
+    package:
+      structure: com.defaulttenant.soundbridges.domain.structure
+      anonymous_structure: com.defaulttenant.soundbridges.domain.structure.anonymous
+      entities: com.defaulttenant.soundbridges.domain.entities
+      enumeration: com.defaulttenant.soundbridges.domain.enumeration
 custom:
   loginComponent: loginComponent
   secureGateway: secureGateway
@@ -208,7 +313,7 @@ custom:
   platformKey: ${auth.token.secret}
   encryption: QJvlWJS84zuO4tzIvlDBI7zL5XMdq2y2Xc92LVcqhZ4=
   vi: 123456789012345f
-  bnameH5: soundBridges
+  bnameH5: soundBridgesH5
   touristID: '3152834207696384'
   WxLoginType: WX
   # 新通话配置
@@ -224,9 +329,174 @@ custom:
   msgApId: '678123'
   msgAppId: '300016367890'
   msgAppKey: 4F9BDE56ED3B602C114B34345965E98B
+  LoginComponentUrl: https://m.yun.139.com/cmic-auth-qd/index.html#/login?bname=soundJoyBridge
+  bname: soundJoyBridge
+  textApId: '768848'
+  textAppId: '300013079564'
+  textAppKey: 38D7E88E51CB5596B2945775A3934B97
+  sysPublicBaseUrl: https://dev09-defaulttenant.cmic.site
+  controlURL: http://[2409:808a:6005:c001:9861:d14f:f448:c3d8]:8899/v1/thirdas/faultNotify/
+  captionTemplateId: '0001000000644632'
+  notifyURL: http://[2409:808a:6005:c001:9861:d14f:f448:c3d8]:8899/v1/thirdas/translation/notifyResult/
+  ttsUrl: http://[2409:808a:6004:d002:3fd9:8b61:13da:f57a]:8761/aisg/task/tts
+  playbackCallbackUrl: http://[2409:808a:6005:c001:9861:d14f:f448:c3d8]:8899/v1/thirdas/play/notifyResult/
+  defaultMesTemplateId: NS202506251627462fa056
+  defaultVideoTemplateId: '1903000000714176'
+  ownVideoTemplateId: '1903000000714209'
+  messageTemplateId: 688083c767770b41fa24e4f4
+  mediaPlatformUrl: http://[2409:808a:6005:c002:6dc4:52be:def:e7a0]:8761/aisg/media/create
+  messageChatbotURI: sip:125200201211002393@botplatform.rcs.chinamobile.com
+  upload_apiAuthFlag: 'true'
+  messageApid: '727220'
+  messageServerRoot: https://rcs.10086.cn/5g-csp/csp-dev
+  messageAppID: '300017773098'
+  operType: '01030006'
+  messageAppKey: 90588991AE0B4F699932925F6664966C
+  staticTemplateId: 68808febddf3dc1749d0bfc2
+  miniProgramAppId: wx743d9e40f253f12d
+  miniProgramAppSecret: 526d92dd5dbc9ec6baac0770bc7aa832
+  # 新配置
+  conReqUrl: ws://10.19.219.2:7700/rtview
+  moveDiskAppId: '000006'
+  moveDiskToken: UydwaX
+  moveDiskAppkey: N5bMQMB3tS
+  moveDiskUpload: http://cloudstorage.portal.cmic:30080/cloudstorage/file/ssoUpload
+  enkey: '1823423190561419'
+  moveDiskAccount: '13798070342'
+  cloudDiskAppid: '1960202843440943104'
+  cloudDiskAppkey: f8af4bdfc4409f85603f2374307497dd
+  cloudDiskBaseUrl: https://miniapp.yun.139.com/middle/index.html#/middlePage
+  ownSystemBaseUrl: https://dev09-defaulttenant.cmic.site/m
+  cloudDiskAppSecret: ed2f4a36435e1cc678b9856e92b048ac4137917362995f245d19143e2d784361
+  cloudDiskChannelId: '10002'
+  whiteUrlList: /api/lcplogics/LCAPLoginNormal,/api/system/getCustomConfigV2/enableInterfaceEncrypt,/rest/security/publicKey,/api/lcplogics/getLoginComponentUserInfo,/api/lcplogics/getLoginComponentUserInfoByPc,/api/lcplogics/getLoginComponentUserInfoH5,/api/lcplogics/getLoginComponentUserInfoByH5,/api/system/login,/api/lcplogics/touristLogin,/api/system/getCustomConfigV2/appCookieKey,/api/auth_library_tools/getCookie,/api/lcplogics/addUserInfo,/api/lcplogics/getLoginComponent,/api/lcplogics/getLoginComponent,/api/system/getCustomConfigV2/platformKey,/api/system/getCustomConfigV2/LoginComponentUrl,/api/lcplogics/createActionRecord,/api/system/logReport,/api/system/getCustomConfigV2/touristID,/api/lcplogics/getCreateTempTokenByAES,/api/lcplogics/getUserAgent,/api/lcplogics/getActivityDisplay,/api/lcplogics/getActivityHead
+  LoginComponentUrlH5Prod: https://m.yun.139.com/cmic-auth-qd/index.html#/login?bname=soundBridgesH5
+  mediaUrl: https://dev09-defaulttenant.cmic.site/upload/需求文档中4-1-通话结束后卡片消息提示.png?fileName=需求文档中4-1-通话结束后卡片消息提示.png&fut=1756802701072&ai=49dec575-07eb-485e-b6d7-daedce96cc1b&con=lcap_default_connection&fpp=/app
+  filterUrlList: /api/, /gw/, /r
+  cloudDiskParentCatalogId: '00019700101000000071'
+  saveContactMediaUrl: https://dev09-defaulttenant.cmic.site/upload/需求文档中4-3-保存联系人提示卡.png?fileName=需求文档中4-3-保存联系人提示卡.png&fut=1756799217229&ai=49dec575-07eb-485e-b6d7-daedce96cc1b&con=lcap_default_connection&fpp=/app
+  cloudDiskCatalogUrl: https://miniapp.yun.139.com/richlifeApp/devapp/createCatalogExt
+  cloudDiskSelCatalogUrl: https://miniapp.yun.139.com/richlifeApp/devapp/getdisk
+  cloudDiskDirectoryName: 中移无障碍
+  healthyListenStaticTemplateId: 68bfc6b40138207151e1fc7c
+  middleNumStreamUrl: ws://10.19.219.11/lcap/dev09/rest/ws/asr
+  callPlan: 5gnewCall
+  middleNumModel: paraformer
+  img3BymySelf: /upload/Slice82x.png?fileName=Slice82x.png&fut=1761895000232&ai=49dec575-07eb-485e-b6d7-daedce96cc1b&con=lcap_default_connection&fpp=/app
+  img1BymySelf: /upload/Rectangle346273282x.png?fileName=Rectangle346273282x.png&fut=1758166056634&ai=49dec575-07eb-485e-b6d7-daedce96cc1b&con=lcap_default_connection&fpp=/app
+  middleNumMsgAppId: '300017777155'
+  middleNumMsgApId: '727546'
+  middleNumMsgAppKey: 1FB9C945699730F903A4B7F55294B33B
+  middleMsgChatbotURI: sip:125200201211002426@botplatform.rcs.chinamobile.com
+  middleNumStaticTemplateId: 68d8a6c4fd3835093b8a7d0e
+  middleNumOthStaticTemplateId: 68d8a6b363ab3857be882126
+  middleNumBlankTemplate: 68da3575ad8fca6484aec2b1
+  urlCheckPaths: pictureAndVideoAnalysis,reviewRating,test001
+  allowedDomains: yyq.ability.yun.139.com,dev09-defaulttenant.cmic.site,dev07-defaulttenant.cmic.site
+  checkFields: url,audioRspUrl,imageUrl,videoUrl,test
+  speechToTextApid: '749215'
+  speechToTextAppId: '300012351793'
+  speechToTextAppSecret: EC225F4043C580179899578501C35B31
+  speechToTextForwardedFor: 120.238.191.115
+  speechToTextReqUrl: wss://ability.yun.139.com:5000/api/websocket/speech/translate
+  qrCodeAppId: '400017773021'
+  qrCodeDuration: '2'
+  qrCodeBaseUrl: https://dev09-defaulttenant.cmic.site/m/SharedFaceToFace
+  newCallBusAppId: '0002020000000216'
+  speechTranscriptionAppId: xtgcthcx
+  speechTranscriptionAppKey: 2a51df75dd25bf442ef8ea812a070615
+  speechTranscriptionApiPath5G: ws://10.20.9.52:9050/ws/api/v1/proxy/ast
+  speechTranscriptionApiPath: /api/v1/proxy/ast
+  smsSignature: 【中移互联】
+  isTwoApKey: F75F35A884FA3768E053370AA40AE2B1
+  isTwoApId: '724051'
+  isTwoAppKey: DD924966B38481BDC0D531B707C51F45
+  isTwoAppId: '300016300098'
+  isTwoClientCode: lyh_pijia
+  smsShortLink: https://hfx.net/i/oImmRe  SDATA[NoLink]
+  cardUrl: https://dev09-defaulttenant.cmic.site/upload/cardPic.png?fileName=cardPic.png&fut=1763450959393&ai=49dec575-07eb-485e-b6d7-daedce96cc1b&con=lcap_default_connection&fpp=/app
+  trainingPlatformAppId: asr_xcx_test
+  trainingPlatformAppKey: M4y6S1GP
+  trainingPlatformAesKey: '9876543210333333'
+  duplicateLoginList: /api/lcap_auth/removeToken,/api/lcplogics/touristLogin,/api/lcplogics/createActionRecord
+  middleNumSmsShortLink: https://hfx.net/i/oImmRw  SDATA[NoLink]
+  AsrTranscriptionAuth: eyJjc2lkIjoiZHNqd3phY3gyMDI1MTEyNzEwMDc1MTM0MTdhYjczMzdkNDQ2ODA5ODMwOGJlZjVjMGVhMTA0IiwiYXBwaWQiOiJkc2p3emFjeCJ9
+  AsrMultiModelInterfaceCallBack: http://10.19.219.11/lcap/dev09/api/rest/asrCallBack
+  AsrOfflineTranscriptionCallBack: http://10.19.219.11/lcap/dev09/api/rest/AsrOfflineTransscriptionCallbcak
+  asrAppId: dsjwzacx
+  asrAppkey: 8bfc49f6ab79db40e08a8e215a4ea172
+  asrAppName: groupcHBZZHJO
+  task1MaterialId: '3278059019180032'
+  mixAppKey: e0df50a732bac54d5668902aa474e0ec
+  mixApiUrl: groupaceBwaXq
+  taskOneId: '3276658527364352'
+  IDaaSAppId: '300017781652'
+  IDassAppKey: 8BE0DD0FBD6AD4234D955D1E0ECD3F5F
+  orderApild: '30001'
+  orderSelApild: '30002'
+  orderChannelCode: '8142'
+  orderPrivateKey: ASHI392S82NANAXX
+  orderProdId: '6001359'
+  orderSalesId: '101272649'
+  eventLink: https://dev09-defaulttenant.cmic.site/m/activateWeChat
+  eventAmount: 8元
+  notifyImportDownloadUrl: https://dev09-defaulttenant.cmic.site/upload/通知人员名单.xlsx?fileName=通知人员名单.xlsx&fut=1766392337144&ai=49dec575-07eb-485e-b6d7-daedce96cc1b&con=lcap_default_connection&fpp=/app
+  verifyKeyId: '1549074221'
+  verifyPublicKey: 04add7f46832c76ec99188d8f18a7f19ffeebb678935d739c63ea7f2398acb9090d73dcd289aa98444fe4319e1f03b23ad5367f6670057125afb378e195a29e181
+  verifyPrivateKey: 00ec8f295376f0ecbd66383ac1382aa8553ee11f4050d10bc1bcfc53d5bcfa075c
+  activateWeChat: weixin://dl/business/?appid=wx743d9e40f253f12d&path=pages/index/index
+  setPhoneNum1: '15205424121'
+  setPhoneNum2: '18468307589'
+  setPhoneNum3: '17844702061'
+  setPhoneNum4: '18446450586'
+  verifyUrl: http://36.141.30.131:5426/disabled/verify
+  smsSecret: L1Cf13nVZBwUOWQA
+  smsCompanyId: '79598'
+  smsAppKey: ad198b75-e6b0-4df8-8df7-4c83a6ced217
+  smsAppFrom: '79598'
+  smsTemplateId: '1289505'
+  smsyiwangTemplateId: '1289507'
+  distributedLock_activity: YYQ:LOCK:NYACTIVITY
+  taskSecondId: '3276661791712512'
+  distributedLock_unit: '4'
+  distributedLock_waitTime: '5'
+  distributedLock_leaseTime: '60'
+  smsAppSecret: 141937cf-fdf4-4b08-aeb3-9ce2cbd82806
+  smsspnumber: '125200201211002426'
+  frontEndEncryption: f0b3d5e7c9a1b2d4
+  frontEndvi: 130271946503821j
+  smsCenterApiUrl: http://10.35.29.38:80/SendMailModule/commonMarket
+  smsSendType: 5GMes
+  orderSubChannelCode: '8142'
+  followActivityId: '3276657993557248'
+  AsrMultiModelInterfaceCallBackModel: http://yyq.ability.yun.139.com/lcap/dev09/api/rest/asrCallBackNew
+  addAsrMultiModelDataUrl: http://yyq.ability.yun.139.com/rest/createAsrData
+  ActivityOneTaskId: '3276661791712512'
+  ActivityTwoTaskId: '3276662043911424'
+  RecruitmentActivityOneId: '3297340944897280'
+  RecruitmentActivityTwoId: '3297341397038336'
+  RecruitmentActivityThreeId: '3297341732361472'
+  RecruitmentActivityLimit: '10'
+  RecruitmentActivityFourId: '3298628164465920'
+  ActivityOneRewardsTotalNum: '5'
+  ActivityTwoRewardsTotalNum: '10'
+  ReceiveDownloadUrl: https://dev09-defaulttenant.cmic.site/upload/领奖白名单模板.xlsx?fileName=领奖白名单模板.xlsx&fut=1768890346245&ai=49dec575-07eb-485e-b6d7-daedce96cc1b&con=lcap_default_connection&fpp=/app
+  generalModelPh: '15217686217'
+  BlessingTemplateId1: '3277210573137152'
+  BlessingTemplateId2: '3280919970231296'
+  BlessingTemplateId3: '3280920239395840'
+  BlessingTemplateId4: '3280921392460800'
+  BlessingTemplateId5: '3280921625662464'
+  BlessingTemplateId6: '3280922527347712'
+  BlessingTemplateId7: '3280922732999680'
+  BlessingTemplateId8: '3280922732999854'
   api:
     context-path: /
   system:
     time-zone: user
+enable:
+  debug:
+    log: 'false'
+http_request_timeout: '90'
 fileStorage:
   lcap_default_connection: '{"refConnection":"","defaultConnection":true,"title":"系统文件存储"}'

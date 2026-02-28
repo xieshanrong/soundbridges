@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetSmsTemplateListCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetSmsTemplateListCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_5917950B63CF550B97A772B20BC20041" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_5917950B63CF550B97A772B20BC20041">
+    <result column="T1_C1" property="smsTemplate.templateId"/>
+    <result column="T1_C2" property="smsTemplate.templateContent"/>
+</resultMap>
+
+<select id="getAnonymousStructure_5917950B63CF550B97A772B20BC20041" resultMap="AnonymousStructure_5917950B63CF550B97A772B20BC20041">
+SELECT `sms_template`.`template_id` `T1_C1`,`sms_template`.`template_content` `T1_C2` FROM `sms_template`
+</select>
+</mapper>

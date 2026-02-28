@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated FetchTrainingDataCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.FetchTrainingDataCustomizeServiceMapper">
+
+<resultMap id="defaultDSAnonymousStructure_DDEDAADFD591D622D6CA9AFAA9429F8C" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_DDEDAADFD591D622D6CA9AFAA9429F8C">
+    <result column="userid" property="userid"/>
+    <result column="max_createtime" property="max_createtime"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSAnonymousStructure_DDEDAADFD591D622D6CA9AFAA9429F8C">
+SELECT `f`.`userid`,MAX( `f`.`created_time`) `max_createtime` FROM `file_upload_record` `f` left JOIN `sound_reward` `s` ON `f`.`userid` = `s`.`user_id` left join `cloud_disk_record` `cdr` on `cdr`.`user_id` = `f`.`userid` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<trim prefix="(" suffix=")">
+	`s`.`receive_status` = '2' and `f`.`content_id` IS NOT NULL
+</trim> and 
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	NOW() &lt; `cdr`.`expire_time`
+</trim>
+</trim> GROUP BY `f`.`userid` HAVING COUNT( *) &gt;= 100 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`max_createtime` DESC
+</trim>
+</trim> LIMIT 50
+</select>
+
+<resultMap id="defaultDSAnonymousStructure_4A48208A4596984A2D3A7247CE86F409" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_4A48208A4596984A2D3A7247CE86F409">
+    <result column="uploadId" property="uploadId"/>
+    <result column="content_id" property="contentId"/>
+    <result column="userid" property="userid"/>
+</resultMap>
+
+<select id="getSql2" resultMap="defaultDSAnonymousStructure_4A48208A4596984A2D3A7247CE86F409">
+select `id` `uploadId`,`content_id`,`userid` from `file_upload_record` 
+<if test=" item!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`userid` = #{item}
+</trim>
+</if> 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`created_time` desc
+</trim>
+</trim> limit 100
+</select>
+</mapper>

@@ -1,17 +1,36 @@
 package com.defaulttenant.soundbridges.domain.enumeration; 
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
 import com.fasterxml.jackson.annotation.JsonValue; 
-import com.fasterxml.jackson.databind.JsonDeserializer; 
-import com.fasterxml.jackson.databind.DeserializationContext; 
 import com.fasterxml.jackson.core.JsonParser; 
+import com.fasterxml.jackson.databind.DeserializationContext; 
+import com.fasterxml.jackson.databind.JsonDeserializer; 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum; 
 
 @JsonDeserialize(using = MaterTypeEnum.MaterTypeEnumDeserializer.class)
 public enum MaterTypeEnum implements BaseEnum<MaterTypeEnum, String>{
 
-    FIELD_0("0", "短句"),
+    FIELD_0("0", "课文跟读"),
 
-    FIELD_1("1", "词组"),; 
+    FIELD_1("1", "拼读训练"),
+
+    FIELD_2("2", "日常用语"),
+
+    FIELD_3("3", "日常描述"),
+
+    FIELD_4("4", "小说跟读"),
+
+    FIELD_5("5", "残运会用语"),
+
+    FIELD_6("6", "自定义用语"),
+
+    FIELD_7("7", "活动材料"),
+
+    FIELD_8("8", "活动动态材料"),
+
+    FIELD_9("9", "新春祝福语"),
+
+    FIELD_10("10", "新春活动20句"); 
 
     public final String code;
 

@@ -53,7 +53,9 @@ public class QueryFilterInterceptor implements Interceptor {
         AbstractQueryFilter filter = null;
         for (Object obj : paramMap.values()) {
             if (obj instanceof AbstractQueryFilter) {
-                LOGGER.info("filter: " + obj.getClass().getName());
+                if (LOGGER.isDebugEnabled()) {
+                   LOGGER.debug("filter: " + obj.getClass().getName());
+                }
                 filter = (AbstractQueryFilter) obj;
             }
         }
@@ -80,7 +82,9 @@ public class QueryFilterInterceptor implements Interceptor {
         if (queryArgs.length == 6 && queryArgs[5] instanceof BoundSql) {
             queryArgs[5] = newBoundSql;
         }
-        LOGGER.info("改写后的sql为：{}", newBoundSql.getSql());
+        if (LOGGER.isDebugEnabled()) {
+            LOGGER.debug("改写后的sql为：{}", newBoundSql.getSql());
+        }
         Object result = invocation.proceed();
         return result;
     }

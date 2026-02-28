@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated CurrentUserExistWhiteListCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.CurrentUserExistWhiteListCustomizeServiceMapper">
+
+<select id="getSql1" resultType="java.lang.Long">
+select count( 1) from `white_list_management` `wm` LEFT JOIN `function_id_config` `fc` on `wm`.`function_config_id` = `fc`.`id` 
+<if test=" phone!=null or 1==1 ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<trim prefix="(" suffix=")">
+	`wm`.`status` = 1 and `fc`.`function_status` = 1
+</trim> 
+<if test=" phone!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`wm`.`phone` = #{phone}
+	</trim>
+</trim>
+</if>
+</trim>
+</if>
+</select>
+</mapper>

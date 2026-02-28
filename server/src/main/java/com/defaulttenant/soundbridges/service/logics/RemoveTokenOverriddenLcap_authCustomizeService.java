@@ -1,17 +1,17 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import com.defaulttenant.soundbridges.util.GlobalContext; 
-import com.netease.lowcode.auth.util.http.HttpRequestHandler; 
+import com.defaulttenant.soundbridges.config.Constants; 
 import com.defaulttenant.soundbridges.domain.entities.SoundBridgesTempTokenEntity; 
 import com.defaulttenant.soundbridges.domain.structure.TokenParamStructure; 
 import com.defaulttenant.soundbridges.service.entities.SoundBridgesTempTokenEntityService; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import org.slf4j.LoggerFactory; 
 import com.defaulttenant.soundbridges.service.system.configuration.NaslConfigurationComponent; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.util.GlobalContext; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import com.netease.lowcode.auth.util.http.HttpRequestHandler; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class RemoveTokenOverriddenLcap_authCustomizeService {
@@ -31,13 +31,13 @@ public class RemoveTokenOverriddenLcap_authCustomizeService {
         SoundBridgesTempTokenEntity userParam = new SoundBridgesTempTokenEntity();
         TokenParamStructure resultToken = new TokenParamStructure();
         Boolean result = false;
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("调用removeToken，当前用户信息：")).append(CommonFunctionUtil.toString(GlobalContext.getSessionVariable().currentUser)).toString()));
+        LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("调用removeToken，当前用户信息：")).append(Buildins.function().toString(GlobalContext.getSessionVariable().currentUser)).toString()));
         userParam.userId = GlobalContext.getSessionVariable().currentUser.userId; 
         userParam.userName = GlobalContext.getSessionVariable().currentUser.userName; 
-        userParam.token = CommonFunctionUtil.mapGet(GlobalContext.getSessionVariable().httpRequest.cookies, naslConfigurationComponent.getCustomConfig("appCookieKey")).value; 
+        userParam.token = Buildins.function().mapGet(GlobalContext.getSessionVariable().httpRequest.cookies, naslConfigurationComponent.getCustomConfig("appCookieKey")).value; 
 
         resultToken = getTempTokenCustomizeService.getTempToken(userParam); 
-        if ((CommonFunctionUtil.equals(resultToken.isValue, true))) {
+        if ((Buildins.function().equals(resultToken.isValue, true))) {
             soundBridgesTempTokenEntityService.delete(resultToken.user.id);
         } else {
         } 

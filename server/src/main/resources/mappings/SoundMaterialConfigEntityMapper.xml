@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated SoundMaterialConfigEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.SoundMaterialConfigEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.SoundMaterialConfigEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="activity_id" jdbcType="BIGINT" property="activityId" />
+        <result column="task_id" jdbcType="BIGINT" property="taskId" />
+        <result column="status" jdbcType="VARCHAR" property="status" />
+        <result column="reward_amount" jdbcType="VARCHAR" property="rewardAmount" />
+        <result column="aea_prod_name" jdbcType="VARCHAR" property="aeaProdName" />
+        <result column="quantity" jdbcType="BIGINT" property="quantity" />
+        <result column="user_id" jdbcType="VARCHAR" property="userId" />
+        <result column="material_name" jdbcType="VARCHAR" property="materialName" />
+        <result column="material_pic" jdbcType="VARCHAR" property="materialPic" />
+        <result column="remaining_quantity" jdbcType="BIGINT" property="remainingQuantity" />
+        <result column="activity_resource_allocation_id" jdbcType="BIGINT" property="activityResourceAllocationId" />
+        <result column="issued_quantity" jdbcType="BIGINT" property="issuedQuantity" />
+        <result column="sort_order" jdbcType="BIGINT" property="sortOrder" />
+        <result column="display_amount" jdbcType="VARCHAR" property="displayAmount" />
+        <result column="claim_times" jdbcType="BIGINT" property="claimTimes" />
+        <result column="sub_name" jdbcType="VARCHAR" property="subName" />
+        <result column="version" jdbcType="BIGINT" property="version" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundMaterialConfigEntity"  >
+        INSERT INTO `sound_material_config` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`activity_id`
+            ,`task_id`
+            ,`status`
+            ,`reward_amount`
+            ,`aea_prod_name`
+            ,`quantity`
+            ,`user_id`
+            ,`material_name`
+            ,`material_pic`
+            ,`remaining_quantity`
+            ,`activity_resource_allocation_id`
+            ,`issued_quantity`
+            ,`sort_order`
+            ,`display_amount`
+            ,`claim_times`
+            ,`sub_name`
+            ,`version`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{activityId,jdbcType=BIGINT}
+            ,#{taskId,jdbcType=BIGINT}
+            ,#{status,jdbcType=VARCHAR}
+            ,#{rewardAmount,jdbcType=VARCHAR}
+            ,#{aeaProdName,jdbcType=VARCHAR}
+            ,#{quantity,jdbcType=BIGINT}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{materialName,jdbcType=VARCHAR}
+            ,#{materialPic,jdbcType=VARCHAR}
+            ,#{remainingQuantity,jdbcType=BIGINT}
+            ,#{activityResourceAllocationId,jdbcType=BIGINT}
+            ,#{issuedQuantity,jdbcType=BIGINT}
+            ,#{sortOrder,jdbcType=BIGINT}
+            ,#{displayAmount,jdbcType=VARCHAR}
+            ,#{claimTimes,jdbcType=BIGINT}
+            ,#{subName,jdbcType=VARCHAR}
+            ,#{version,jdbcType=BIGINT}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `sound_material_config` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`activity_id`
+            ,`task_id`
+            ,`status`
+            ,`reward_amount`
+            ,`aea_prod_name`
+            ,`quantity`
+            ,`user_id`
+            ,`material_name`
+            ,`material_pic`
+            ,`remaining_quantity`
+            ,`activity_resource_allocation_id`
+            ,`issued_quantity`
+            ,`sort_order`
+            ,`display_amount`
+            ,`claim_times`
+            ,`sub_name`
+            ,`version`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.activityId,jdbcType=BIGINT}
+            ,#{item.taskId,jdbcType=BIGINT}
+            ,#{item.status,jdbcType=VARCHAR}
+            ,#{item.rewardAmount,jdbcType=VARCHAR}
+            ,#{item.aeaProdName,jdbcType=VARCHAR}
+            ,#{item.quantity,jdbcType=BIGINT}
+            ,#{item.userId,jdbcType=VARCHAR}
+            ,#{item.materialName,jdbcType=VARCHAR}
+            ,#{item.materialPic,jdbcType=VARCHAR}
+            ,#{item.remainingQuantity,jdbcType=BIGINT}
+            ,#{item.activityResourceAllocationId,jdbcType=BIGINT}
+            ,#{item.issuedQuantity,jdbcType=BIGINT}
+            ,#{item.sortOrder,jdbcType=BIGINT}
+            ,#{item.displayAmount,jdbcType=VARCHAR}
+            ,#{item.claimTimes,jdbcType=BIGINT}
+            ,#{item.subName,jdbcType=VARCHAR}
+            ,#{item.version,jdbcType=BIGINT}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundMaterialConfigEntity" >
+        UPDATE `sound_material_config`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('activityId')">`activity_id` = #{bean.activityId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('taskId')">`task_id` = #{bean.taskId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('status')">`status` = #{bean.status, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('rewardAmount')">`reward_amount` = #{bean.rewardAmount, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('aeaProdName')">`aea_prod_name` = #{bean.aeaProdName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('quantity')">`quantity` = #{bean.quantity, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('materialName')">`material_name` = #{bean.materialName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('materialPic')">`material_pic` = #{bean.materialPic, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('remainingQuantity')">`remaining_quantity` = #{bean.remainingQuantity, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('activityResourceAllocationId')">`activity_resource_allocation_id` = #{bean.activityResourceAllocationId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('issuedQuantity')">`issued_quantity` = #{bean.issuedQuantity, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('sortOrder')">`sort_order` = #{bean.sortOrder, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('displayAmount')">`display_amount` = #{bean.displayAmount, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('claimTimes')">`claim_times` = #{bean.claimTimes, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('subName')">`sub_name` = #{bean.subName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('version')">`version` = #{bean.version, jdbcType= BIGINT},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundMaterialConfigEntity" >
+        UPDATE `sound_material_config`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('activityId')">
+                `activity_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.activityId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('taskId')">
+                `task_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.taskId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('status')">
+                `status` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.status, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('rewardAmount')">
+                `reward_amount` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.rewardAmount, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('aeaProdName')">
+                `aea_prod_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.aeaProdName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('quantity')">
+                `quantity` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.quantity, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userId')">
+                `user_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('materialName')">
+                `material_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.materialName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('materialPic')">
+                `material_pic` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.materialPic, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('remainingQuantity')">
+                `remaining_quantity` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.remainingQuantity, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('activityResourceAllocationId')">
+                `activity_resource_allocation_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.activityResourceAllocationId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('issuedQuantity')">
+                `issued_quantity` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.issuedQuantity, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('sortOrder')">
+                `sort_order` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.sortOrder, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('displayAmount')">
+                `display_amount` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.displayAmount, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('claimTimes')">
+                `claim_times` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.claimTimes, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('subName')">
+                `sub_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.subName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('version')">
+                `version` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.version, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `sound_material_config` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `sound_material_config` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `sound_material_config`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'activityId'">
+                    AND `activity_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'taskId'">
+                    AND `task_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'status'">
+                    AND `status` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'rewardAmount'">
+                    AND `reward_amount` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'aeaProdName'">
+                    AND `aea_prod_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'quantity'">
+                    AND `quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'materialName'">
+                    AND `material_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'materialPic'">
+                    AND `material_pic` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'remainingQuantity'">
+                    AND `remaining_quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'activityResourceAllocationId'">
+                    AND `activity_resource_allocation_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'issuedQuantity'">
+                    AND `issued_quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'sortOrder'">
+                    AND `sort_order` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'displayAmount'">
+                    AND `display_amount` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'claimTimes'">
+                    AND `claim_times` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'subName'">
+                    AND `sub_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'version'">
+                    AND `version` = #{value, jdbcType=BIGINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `sound_material_config` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'activityId'">
+                    AND `activity_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'taskId'">
+                    AND `task_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'status'">
+                    AND `status` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'rewardAmount'">
+                    AND `reward_amount` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'aeaProdName'">
+                    AND `aea_prod_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'quantity'">
+                    AND `quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'materialName'">
+                    AND `material_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'materialPic'">
+                    AND `material_pic` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'remainingQuantity'">
+                    AND `remaining_quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'activityResourceAllocationId'">
+                    AND `activity_resource_allocation_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'issuedQuantity'">
+                    AND `issued_quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'sortOrder'">
+                    AND `sort_order` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'displayAmount'">
+                    AND `display_amount` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'claimTimes'">
+                    AND `claim_times` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'subName'">
+                    AND `sub_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'version'">
+                    AND `version` = #{value, jdbcType=BIGINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `sound_material_config`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundMaterialConfigEntity">
+        INSERT INTO `sound_material_config` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`activity_id`
+            ,`task_id`
+            ,`status`
+            ,`reward_amount`
+            ,`aea_prod_name`
+            ,`quantity`
+            ,`user_id`
+            ,`material_name`
+            ,`material_pic`
+            ,`remaining_quantity`
+            ,`activity_resource_allocation_id`
+            ,`issued_quantity`
+            ,`sort_order`
+            ,`display_amount`
+            ,`claim_times`
+            ,`sub_name`
+            ,`version`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{activityId,jdbcType=BIGINT}
+            ,#{taskId,jdbcType=BIGINT}
+            ,#{status,jdbcType=VARCHAR}
+            ,#{rewardAmount,jdbcType=VARCHAR}
+            ,#{aeaProdName,jdbcType=VARCHAR}
+            ,#{quantity,jdbcType=BIGINT}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{materialName,jdbcType=VARCHAR}
+            ,#{materialPic,jdbcType=VARCHAR}
+            ,#{remainingQuantity,jdbcType=BIGINT}
+            ,#{activityResourceAllocationId,jdbcType=BIGINT}
+            ,#{issuedQuantity,jdbcType=BIGINT}
+            ,#{sortOrder,jdbcType=BIGINT}
+            ,#{displayAmount,jdbcType=VARCHAR}
+            ,#{claimTimes,jdbcType=BIGINT}
+            ,#{subName,jdbcType=VARCHAR}
+            ,#{version,jdbcType=BIGINT}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `sound_material_config`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('activityId')">`activity_id` = #{bean.activityId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('taskId')">`task_id` = #{bean.taskId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('status')">`status` = #{bean.status, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('rewardAmount')">`reward_amount` = #{bean.rewardAmount, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('aeaProdName')">`aea_prod_name` = #{bean.aeaProdName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('quantity')">`quantity` = #{bean.quantity, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('materialName')">`material_name` = #{bean.materialName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('materialPic')">`material_pic` = #{bean.materialPic, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('remainingQuantity')">`remaining_quantity` = #{bean.remainingQuantity, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('activityResourceAllocationId')">`activity_resource_allocation_id` = #{bean.activityResourceAllocationId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('issuedQuantity')">`issued_quantity` = #{bean.issuedQuantity, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('sortOrder')">`sort_order` = #{bean.sortOrder, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('displayAmount')">`display_amount` = #{bean.displayAmount, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('claimTimes')">`claim_times` = #{bean.claimTimes, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('subName')">`sub_name` = #{bean.subName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('version')">`version` = #{bean.version, jdbcType= BIGINT},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `sound_material_config`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `sound_material_config`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `sound_material_config`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

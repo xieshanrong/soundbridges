@@ -1,10 +1,11 @@
 package com.defaulttenant.soundbridges.domain.enumeration; 
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
 import com.fasterxml.jackson.annotation.JsonValue; 
-import com.fasterxml.jackson.databind.JsonDeserializer; 
-import com.fasterxml.jackson.databind.DeserializationContext; 
 import com.fasterxml.jackson.core.JsonParser; 
+import com.fasterxml.jackson.databind.DeserializationContext; 
+import com.fasterxml.jackson.databind.JsonDeserializer; 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum; 
 
 @JsonDeserialize(using = VideoStatusEnumEnum.VideoStatusEnumEnumDeserializer.class)
 public enum VideoStatusEnumEnum implements BaseEnum<VideoStatusEnumEnum, String>{
@@ -17,7 +18,7 @@ public enum VideoStatusEnumEnum implements BaseEnum<VideoStatusEnumEnum, String>
 
     FIELD_3("3", "录制结束"),
 
-    FIELD_4("4", "录制播放"),; 
+    FIELD_4("4", "录制播放"); 
 
     public final String code;
 

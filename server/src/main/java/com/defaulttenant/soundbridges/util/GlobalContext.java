@@ -1,5 +1,6 @@
 package com.defaulttenant.soundbridges.util;
 
+import com.defaulttenant.soundbridges.context.UserContext;
 import com.defaulttenant.soundbridges.domain.SessionVariables;
 import com.defaulttenant.soundbridges.domain.http.HttpRequest;
 import com.defaulttenant.soundbridges.domain.http.HttpResponse;
@@ -128,11 +129,28 @@ public class GlobalContext {
         }
         return httpResponses;
     }
+
     public static void fillInCurrentUserInSessionVariable(String userId,String userName) {
-        fillInCurrentUserInSessionVariable(userId, userName, null);
+        fillInCurrentUserInSessionVariable(userId, userName,null, null);
     }
 
-    public static void fillInCurrentUserInSessionVariable(String userId,String userName,Map<String,String> extraInfoMap) {
+    public static void fillInUserInfoInSessionVariable(UserContext.UserInfo userInfo) {
+        if(Objects.nonNull(userInfo.extraInfo)){
+            Map<String,String> extraMap = null;
+            try{
+                extraMap = JacksonUtils.fromJson(userInfo.extraInfo, Map.class);
+            }catch (Exception e){
+                LOGGER.error("extraInfo is not json format, userId={}", userInfo.userId);
+            }
+            GlobalContext.fillInCurrentUserInSessionVariable(userInfo.userId,userInfo.userName,userInfo.nickName,extraMap);
+        }else{
+            GlobalContext.fillInCurrentUserInSessionVariable(userInfo.userId,userInfo.userName,userInfo.nickName,null);
+        }
+    }
+
+    public static void fillInCurrentUserInSessionVariable(String userId
+            ,String userName,String displayName
+            ,Map<String,String> extraInfoMap) {
         SessionVariables sessionVariables = getSessionVariable();
         if(Objects.isNull(sessionVariables)){
             sessionVariables = new SessionVariables();
@@ -159,7 +177,13 @@ public class GlobalContext {
                         ReflectionUtils.makeAccessible(nameField);
                         ReflectionUtils.setField(nameField, ReflectionUtils.getField(field,sessionVariables), userName);
                     }
-
+                    if(Objects.nonNull(displayName)){
+                        Field displayNameFiled = ReflectionUtils.findField(field.getType(), "displayName", String.class);
+                        if (Objects.nonNull(displayNameFiled)) {
+                            ReflectionUtils.makeAccessible(displayNameFiled);
+                            ReflectionUtils.setField(displayNameFiled, ReflectionUtils.getField(field,sessionVariables), displayName);
+                        }
+                    }
                 }
             } catch (Exception e) {
                 LOGGER.error("sessionVariables autowire CurrentUser fail={}", e.getMessage());

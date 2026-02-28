@@ -20,6 +20,8 @@
     <result column="direct_leader_id" property="directLeaderId"/>
     <result column="dense_phone" property="densePhone"/>
     <result column="openid" property="openid"/>
+    <result column="pro_picture_url" property="proPictureUrl"/>
+    <result column="inside_user" property="insideUser"/>
 </resultMap>
 
 <select id="getSql1" resultMap="defaultDSLCAPUser">

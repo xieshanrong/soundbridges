@@ -1,27 +1,25 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import java.util.HashMap; 
-import com.defaulttenant.soundbridges.domain.structure.ResultStructure; 
-import com.netease.lowcode.permission.LCAPPermissionService; 
-import com.example.lcbIpUtil.model.VO.IpModel; 
 import com.baogu.login.guardiantreasurelogin.api.checkTokenApi; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import java.util.Map; 
 import com.baogu.login.guardiantreasurelogin.model.RequestParam; 
-import com.defaulttenant.soundbridges.util.LambdaParamWrapper; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPUser; 
-import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import com.example.lcbIpUtil.api.LoginInfoUtil; 
-import com.defaulttenant.soundbridges.domain.entities.SoundBridgesLoginlogEntity; 
-import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.service.system.configuration.NaslConfigurationComponent; 
-import com.defaulttenant.soundbridges.service.entities.SoundBridgesLoginlogEntityService; 
-import com.baogu.login.guardiantreasurelogin.model.vo.ResultVO; 
 import com.baogu.login.guardiantreasurelogin.model.vo.LoginComponentVo; 
+import com.baogu.login.guardiantreasurelogin.model.vo.ResultVO; 
 import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPUser; 
+import com.defaulttenant.soundbridges.domain.entities.SoundBridgesLoginlogEntity; 
 import com.defaulttenant.soundbridges.domain.enumeration.LoginStatusEnumEnum; 
+import com.defaulttenant.soundbridges.domain.structure.ResultStructure; 
+import com.defaulttenant.soundbridges.service.entities.SoundBridgesLoginlogEntityService; 
+import com.defaulttenant.soundbridges.service.system.configuration.NaslConfigurationComponent; 
+import com.defaulttenant.soundbridges.util.LambdaParamWrapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import com.netease.lowcode.permission.LCAPPermissionService; 
+import java.util.HashMap; 
+import java.util.Map; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class GetLoginComponentUserInfoH5CustomizeService {
@@ -30,9 +28,6 @@ public class GetLoginComponentUserInfoH5CustomizeService {
 
     @Autowired
     private checkTokenApi checkTokenApi;
-
-    @Autowired
-    private LoginInfoUtil loginInfoUtil;
 
     @Autowired
     private IsExistsUserInfoCustomizeService isExistsUserInfoCustomizeService;
@@ -59,29 +54,25 @@ public class GetLoginComponentUserInfoH5CustomizeService {
         String phone = "";
         Map<String, String> extensionInfosMap = new HashMap<>();
         LoginComponentVo loginComponentResult = new LoginComponentVo();
-        LambdaParamWrapper<IpModel> ipInfo = new LambdaParamWrapper<>(new IpModel());
         ResultStructure res = new ResultStructure();
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("登录组件调用getLoginComponentUserInfoH5入参：")).append(CommonFunctionUtil.toString(sso_token)).toString()));
+        LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("登录组件调用getLoginComponentUserInfoH5入参：")).append(Buildins.function().toString(sso_token)).toString()));
         params.ssoToken = sso_token; 
 
         result.param = checkTokenApi.SgTokenValidateGuardian(params); 
-        ipInfo.param = loginInfoUtil.ipModel(); 
         dbUserInfo.param = isExistsUserInfoCustomizeService.isExistsUserInfo(result.param.mobile); 
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("是否存在用户")).append(CommonFunctionUtil.toString(dbUserInfo.param)).toString()));
-        if ((CommonFunctionUtil.equals(result.param.result, "1000"))) {
-            if ((CommonFunctionUtil.notEquals(dbUserInfo.param, null))) {
+        LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("是否存在用户")).append(Buildins.function().toString(dbUserInfo.param)).toString()));
+        if ((Buildins.function().equals(result.param.result, "1000"))) {
+            if ((Buildins.function().notEquals(dbUserInfo.param, null))) {
                 LCAPPermissionService.getUserResources(dbUserInfo.param.userId);
-                CommonFunctionUtil.mapPut(extensionInfosMap, "loginType", "h5");
+                Buildins.function().mapPut(extensionInfosMap, "loginType", "h5");
                 lcapUser.extensionInfos = extensionInfosMap; 
                 lcapUser.userId = dbUserInfo.param.userId; 
                 lcapUser.userName = dbUserInfo.param.userName; 
 
                 resultoken = createTokenOverriddenLcap_authCustomizeService.createTokenOverriddenLcap_auth(lcapUser); 
-                LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("返回token:")).append(CommonFunctionUtil.toString(resultoken)).toString()));
-                soundBridgesLoginlogEntityService.create(CommonFunctionUtil.newWithInitiation(new SoundBridgesLoginlogEntity(), _bean1 -> {
-    _bean1.loginIp = ipInfo.param.ip; 
-    _bean1.loginAddress = (ipInfo.param.subdivision + (" " + ipInfo.param.city)); 
-    _bean1.loginTime = CommonFunctionUtil.currDateTime("global"); 
+                LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("返回token:")).append(Buildins.function().toString(resultoken)).toString()));
+                soundBridgesLoginlogEntityService.create(Buildins.function().newWithInitiation(new SoundBridgesLoginlogEntity(), _bean1 -> {
+    _bean1.loginTime = Buildins.function().currDateTime("global"); 
     _bean1.loginStatus = LoginStatusEnumEnum.FIELD_1; 
     _bean1.displayName = dbUserInfo.param.displayName; 
     _bean1.userId = dbUserInfo.param.userId; 
@@ -98,10 +89,8 @@ public class GetLoginComponentUserInfoH5CustomizeService {
                 res.phone = result.param.mobile; 
 
             } else {
-                soundBridgesLoginlogEntityService.create(CommonFunctionUtil.newWithInitiation(new SoundBridgesLoginlogEntity(), _bean1 -> {
-    _bean1.loginTime = CommonFunctionUtil.currDateTime("global"); 
-    _bean1.loginIp = ipInfo.param.ip; 
-    _bean1.loginAddress = (ipInfo.param.subdivision + (" " + ipInfo.param.city)); 
+                soundBridgesLoginlogEntityService.create(Buildins.function().newWithInitiation(new SoundBridgesLoginlogEntity(), _bean1 -> {
+    _bean1.loginTime = Buildins.function().currDateTime("global"); 
     _bean1.loginStatus = LoginStatusEnumEnum.FIELD_2; 
     _bean1.loginPhone = result.param.mobile; 
 } ));
@@ -112,10 +101,8 @@ public class GetLoginComponentUserInfoH5CustomizeService {
             } 
 
         } else {
-            soundBridgesLoginlogEntityService.create(CommonFunctionUtil.newWithInitiation(new SoundBridgesLoginlogEntity(), _bean1 -> {
-    _bean1.loginTime = CommonFunctionUtil.currDateTime("global"); 
-    _bean1.loginAddress = (ipInfo.param.subdivision + (" " + ipInfo.param.city)); 
-    _bean1.loginIp = ipInfo.param.ip; 
+            soundBridgesLoginlogEntityService.create(Buildins.function().newWithInitiation(new SoundBridgesLoginlogEntity(), _bean1 -> {
+    _bean1.loginTime = Buildins.function().currDateTime("global"); 
     _bean1.loginStatus = LoginStatusEnumEnum.FIELD_1; 
 } ));
             res.code = 1L; 
@@ -124,7 +111,7 @@ public class GetLoginComponentUserInfoH5CustomizeService {
 
         } 
 
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("调用getLoginComponentUserInfo回参：")).append(CommonFunctionUtil.toString(res)).toString()));
+        LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("调用getLoginComponentUserInfo回参：")).append(Buildins.function().toString(res)).toString()));
         return res;
     } 
 

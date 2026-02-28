@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Arrays;
 import java.math.BigDecimal;
-import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 
 import com.defaulttenant.soundbridges.domain.PageOf;
@@ -33,7 +33,6 @@ import com.defaulttenant.soundbridges.service.dto.filters.FilterWrapper;
 import com.defaulttenant.soundbridges.service.entities.LCAPDataPermissionService;
 import com.defaulttenant.soundbridges.util.JacksonUtils;
 import com.defaulttenant.soundbridges.web.ApiReturn;
-import com.defaulttenant.soundbridges.web.validation.*;
 
 /**
 * auto generate LCAPDataPermission controller
@@ -42,7 +41,7 @@ import com.defaulttenant.soundbridges.web.validation.*;
 */
 @RestController
 public class LCAPDataPermissionController {
-    @Resource
+    @Autowired
     private LCAPDataPermissionService service;
 
 
@@ -50,7 +49,6 @@ public class LCAPDataPermissionController {
     /**
     * auto gen create method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/permissionCenter/roleManagement/0",rules = { })})
     @PostMapping("/api/l-c-a-p-data-permission")
     public ApiReturn<LCAPDataPermission> create(@RequestBody LCAPDataPermission body) {
         return ApiReturn.of(service.create(body));
@@ -59,7 +57,6 @@ public class LCAPDataPermissionController {
     /**
     * auto gen update method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/permissionCenter/roleManagement/0",rules = { })})
     @PutMapping("/api/l-c-a-p-data-permission")
     public ApiReturn<LCAPDataPermission> update(@RequestBody EntityFilter filter) {
         if (filter == null || filter.getEntity() == null) {
@@ -74,7 +71,6 @@ public class LCAPDataPermissionController {
     /**
     * auto gen batch delete method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/permissionCenter/roleManagement/0",rules = { })})
     @DeleteMapping("/api/l-c-a-p-data-permission/batch")
     public ApiReturn<Long> batchDelete(@RequestBody List<Long> ids) {
         return ApiReturn.of(service.batchDelete(ids));

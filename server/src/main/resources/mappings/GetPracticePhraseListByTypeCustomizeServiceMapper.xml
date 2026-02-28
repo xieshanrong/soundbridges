@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetPracticePhraseListByTypeCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetPracticePhraseListByTypeCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_B64BD634914AA4A9A5A1160167087986" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_B64BD634914AA4A9A5A1160167087986">
+    <id column="T1_C1" property="selfDirectedPracticeConfig.id"/>
+    <result column="T1_C2" property="selfDirectedPracticeConfig.createdTime"/>
+    <result column="T1_C3" property="selfDirectedPracticeConfig.updatedTime"/>
+    <result column="T1_C4" property="selfDirectedPracticeConfig.createdBy"/>
+    <result column="T1_C5" property="selfDirectedPracticeConfig.updatedBy"/>
+    <result column="T1_C6" property="selfDirectedPracticeConfig.type"/>
+    <result column="T1_C7" property="selfDirectedPracticeConfig.name"/>
+    <result column="T1_C8" property="selfDirectedPracticeConfig.pinyin"/>
+    <result column="T1_C9" property="selfDirectedPracticeConfig.feedback"/>
+    <result column="T1_C10" property="selfDirectedPracticeConfig.picUrl"/>
+    <result column="T1_C11" property="selfDirectedPracticeConfig.score"/>
+    <result column="T1_C12" property="selfDirectedPracticeConfig.status"/>
+    <result column="T1_C13" property="selfDirectedPracticeConfig.phraseType"/>
+    <result column="T1_C14" property="selfDirectedPracticeConfig.sentenceType"/>
+    <result column="T1_C15" property="selfDirectedPracticeConfig.articleType"/>
+    <result column="T1_C16" property="selfDirectedPracticeConfig.title"/>
+    <result column="T1_C17" property="selfDirectedPracticeConfig.content"/>
+    <result column="T1_C18" property="selfDirectedPracticeConfig.poemContentList" typeHandler="com.defaulttenant.soundbridges.repository.handler.ListTypeHandler_1"/>
+</resultMap>
+
+<select id="getAnonymousStructure_B64BD634914AA4A9A5A1160167087986" resultMap="AnonymousStructure_B64BD634914AA4A9A5A1160167087986">
+SELECT `self_directed_practice_config`.`id` `T1_C1`,`self_directed_practice_config`.`created_time` `T1_C2`,`self_directed_practice_config`.`updated_time` `T1_C3`,`self_directed_practice_config`.`created_by` `T1_C4`,`self_directed_practice_config`.`updated_by` `T1_C5`,`self_directed_practice_config`.`type` `T1_C6`,`self_directed_practice_config`.`name` `T1_C7`,`self_directed_practice_config`.`pinyin` `T1_C8`,`self_directed_practice_config`.`feedback` `T1_C9`,`self_directed_practice_config`.`pic_url` `T1_C10`,`self_directed_practice_config`.`score` `T1_C11`,`self_directed_practice_config`.`status` `T1_C12`,`self_directed_practice_config`.`phrase_type` `T1_C13`,`self_directed_practice_config`.`sentence_type` `T1_C14`,`self_directed_practice_config`.`article_type` `T1_C15`,`self_directed_practice_config`.`title` `T1_C16`,`self_directed_practice_config`.`content` `T1_C17`,`self_directed_practice_config`.`poem_content_list` `T1_C18` FROM `self_directed_practice_config` 
+<if test=" 1==1 and type!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`self_directed_practice_config`.`type` = #{type} 
+</trim> 
+</if>
+</select>
+</mapper>

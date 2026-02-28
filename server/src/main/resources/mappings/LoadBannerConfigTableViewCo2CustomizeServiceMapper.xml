@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LoadBannerConfigTableViewCo2CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LoadBannerConfigTableViewCo2CustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_5297D3E0DEB09EB344F264F952300A85" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_5297D3E0DEB09EB344F264F952300A85">
+    <id column="T1_C1" property="bannerConfig.id"/>
+    <result column="T1_C2" property="bannerConfig.createdTime"/>
+    <result column="T1_C3" property="bannerConfig.updatedTime"/>
+    <result column="T1_C4" property="bannerConfig.createdBy"/>
+    <result column="T1_C5" property="bannerConfig.updatedBy"/>
+    <result column="T1_C6" property="bannerConfig.name"/>
+    <result column="T1_C7" property="bannerConfig.imageUrl"/>
+    <result column="T1_C8" property="bannerConfig.jumpPath"/>
+    <result column="T1_C9" property="bannerConfig.enableRule"/>
+    <result column="T1_C10" property="bannerConfig.ruleContent"/>
+    <result column="T1_C11" property="bannerConfig.enablePromotion"/>
+    <result column="T1_C12" property="bannerConfig.promotionContent"/>
+    <result column="T1_C13" property="bannerConfig.isActive"/>
+    <result column="T1_C14" property="bannerConfig.position"/>
+    <result column="T1_C15" property="bannerConfig.sortOrder"/>
+    <result column="T1_C16" property="bannerConfig.enableWhitelist"/>
+</resultMap>
+
+<select id="getAnonymousStructure_5297D3E0DEB09EB344F264F952300A85" resultMap="AnonymousStructure_5297D3E0DEB09EB344F264F952300A85">
+SELECT `banner_config`.`id` `T1_C1`,`banner_config`.`created_time` `T1_C2`,`banner_config`.`updated_time` `T1_C3`,`banner_config`.`created_by` `T1_C4`,`banner_config`.`updated_by` `T1_C5`,`banner_config`.`name` `T1_C6`,`banner_config`.`image_url` `T1_C7`,`banner_config`.`jump_path` `T1_C8`,`banner_config`.`enable_rule` `T1_C9`,`banner_config`.`rule_content` `T1_C10`,`banner_config`.`enable_promotion` `T1_C11`,`banner_config`.`promotion_content` `T1_C12`,`banner_config`.`is_active` `T1_C13`,`banner_config`.`position` `T1_C14`,`banner_config`.`sort_order` `T1_C15`,`banner_config`.`enable_whitelist` `T1_C16` FROM `banner_config` 
+<if test=" 1==1 and ( filter!=null and filter.name!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`banner_config`.`name` LIKE concat('%', concat(#{filter.name, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" sort!=null ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" sort!=null ">
+
+<trim  suffix=",">
+${sort} 
+<if test=" order!=null ">
+${@com.defaulttenant.soundbridges.util.SqlInjectCheckUtil@checkAscOrDesc(order)} 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and lcap_71860C77_page!=null and lcap_F7BD60B7_size!=null ">
+ LIMIT ${( lcap_F7BD60B7_size * ( lcap_71860C77_page - 1 ) )}, ${lcap_F7BD60B7_size} 
+</if>
+</select>
+
+<select id="countAnonymousStructure_5297D3E0DEB09EB344F264F952300A85" resultType="java.lang.Long">
+SELECT COUNT(*) FROM `banner_config` 
+<if test=" 1==1 and ( filter!=null and filter.name!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`banner_config`.`name` LIKE concat('%', concat(#{filter.name, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if>
+</select>
+</mapper>

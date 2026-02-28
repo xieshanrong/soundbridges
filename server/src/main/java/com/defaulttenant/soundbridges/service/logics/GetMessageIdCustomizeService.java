@@ -1,17 +1,13 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import com.defaulttenant.soundbridges.service.entities.NewCallIdentifierEntityService; 
-import com.defaulttenant.soundbridges.domain.structure.NewCallReqStructure; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.domain.entities.GuaranteedDeliveryMsgSettingEntity; 
-import com.defaulttenant.soundbridges.domain.entities.NewCallIdentifierEntity; 
-import com.defaulttenant.soundbridges.util.LambdaParamWrapper; 
-import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.domain.structure.NewCallRspStructure; 
 import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.NewCallReqStructure; 
+import com.defaulttenant.soundbridges.domain.structure.NewCallRspStructure; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_1E9A5201D7537376820471AF7FE59AEA; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class GetMessageIdCustomizeService {
@@ -21,19 +17,10 @@ public class GetMessageIdCustomizeService {
     @Autowired
     private GetOpneningGDMSettingInfoByPhoneCustomizeService getOpneningGDMSettingInfoByPhoneCustomizeService;
 
-    @Autowired
-    private NewCallIdentifierEntityService newCallIdentifierEntityService;
-
     public NewCallRspStructure getMessageId(NewCallReqStructure vo) {
-        LambdaParamWrapper<NewCallReqStructure> voWrapper = new LambdaParamWrapper<>(vo);
-        GuaranteedDeliveryMsgSettingEntity rsp = new GuaranteedDeliveryMsgSettingEntity();
+        AnonymousStructure_1E9A5201D7537376820471AF7FE59AEA rsp = new AnonymousStructure_1E9A5201D7537376820471AF7FE59AEA();
         NewCallRspStructure result = new NewCallRspStructure();
-        rsp = getOpneningGDMSettingInfoByPhoneCustomizeService.getOpneningGDMSettingInfoByPhone(voWrapper.param.phone); 
-        newCallIdentifierEntityService.create(CommonFunctionUtil.newWithInitiation(new NewCallIdentifierEntity(), _bean1 -> {
-    _bean1.callIdentifier = voWrapper.param.callIdentifier; 
-    _bean1.party = voWrapper.param.party; 
-    _bean1.ph = voWrapper.param.phone; 
-} ));
+        rsp = getOpneningGDMSettingInfoByPhoneCustomizeService.getOpneningGDMSettingInfoByPhone(vo.phone); 
         result.messageTemplateId = rsp.templateId; 
 
         return result;

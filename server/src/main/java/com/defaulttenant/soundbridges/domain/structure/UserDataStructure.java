@@ -1,19 +1,17 @@
 package com.defaulttenant.soundbridges.domain.structure; 
 
+import com.defaulttenant.soundbridges.annotation.Label; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.defaulttenant.soundbridges.annotation.Label; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPUser; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPRole; 
 
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
 public class UserDataStructure {
 
     @Label("用户信息")
-    public LCAPUser userInfo;
+    public UserInfoH5Structure userInfo;
 
     @Label("用户角色")
-    public LCAPRole userRole;
+    public RoleInfoDataStructure userRole;
 
     @Label("登录类型：网关、登录组件")
     public String loginType;
@@ -27,19 +25,22 @@ public class UserDataStructure {
     @Label("是否是App")
     public Boolean isApp;
 
-    public LCAPUser getUserInfo() {
+    @Label("登录组件是否登录")
+    public Boolean isLoginCompent;
+
+    public UserInfoH5Structure getUserInfo() {
         return userInfo;
     } 
 
-    public void setUserInfo(LCAPUser userInfo) {
+    public void setUserInfo(UserInfoH5Structure userInfo) {
         this.userInfo = userInfo; 
     } 
 
-    public LCAPRole getUserRole() {
+    public RoleInfoDataStructure getUserRole() {
         return userRole;
     } 
 
-    public void setUserRole(LCAPRole userRole) {
+    public void setUserRole(RoleInfoDataStructure userRole) {
         this.userRole = userRole; 
     } 
 
@@ -73,6 +74,14 @@ public class UserDataStructure {
 
     public void setIsApp(Boolean isApp) {
         this.isApp = isApp; 
+    } 
+
+    public Boolean getIsLoginCompent() {
+        return isLoginCompent;
+    } 
+
+    public void setIsLoginCompent(Boolean isLoginCompent) {
+        this.isLoginCompent = isLoginCompent; 
     } 
 
 }

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetNoveContenMgtCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetNoveContenMgtCustomizeServiceMapper">
+
+<resultMap id="defaultDSAnonymousStructure_7503F9DDC3314CFA53F68147410DCEDE" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_7503F9DDC3314CFA53F68147410DCEDE">
+    <result column="id" property="id"/>
+    <result column="content" property="content"/>
+    <result column="content_role" property="contentRole"/>
+    <result column="role_name" property="roleName"/>
+    <result column="is_read" property="isRead"/>
+    <result column="chapter_id" property="chapterId"/>
+    <result column="sort" property="sort"/>
+    <result column="pinyin" property="pinyin"/>
+    <result column="materialRecordFrequencyId" property="materialRecordFrequencyId"/>
+    <result column="frequency" property="frequency"/>
+    <result column="user_id" property="userId"/>
+    <result column="record_duration" property="recordDuration"/>
+    <result column="updated_time" property="updatedTime"/>
+    <result column="updated_timeupdated_time" property="updated_timeupdated_time"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSAnonymousStructure_7503F9DDC3314CFA53F68147410DCEDE">
+SELECT `nc`.`id`,`nc`.`content`,`nc`.`content_role`,`nc`.`role_name`,`nc`.`is_read`,`nc`.`chapter_id`,`nc`.`sort`,`nc`.`pinyin`,`mrf`.`id` `materialRecordFrequencyId`,`mrf`.`frequency`,`mrf`.`user_id`,`mrf`.`record_duration`,`mrf`.`updated_time`,`nc`.`updated_time` `updated_timeupdated_time` FROM `novel_content` `nc` LEFT JOIN `material_record_frequency` `mrf` ON `nc`.`id` = `mrf`.`material_id` 
+<if test=" userId!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`mrf`.`user_id` = #{userId}
+	</trim>
+</trim>
+</if> 
+<if test=" chapterId!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`nc`.`chapter_id` = #{chapterId}
+</trim>
+</if>
+</select>
+</mapper>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetTaskProgressCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetTaskProgressCustomizeServiceMapper">
+
+<resultMap id="defaultDSAnonymousStructure_8204A5604FF5F60A0FA405EF1FFC2BE9" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_8204A5604FF5F60A0FA405EF1FFC2BE9">
+    <result column="taskTitle" property="taskTitle"/>
+    <result column="total" property="total"/>
+    <result column="taskId" property="taskId"/>
+    <result column="sort_order" property="sortOrder"/>
+    <result column="taskStatus" property="taskStatus"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSAnonymousStructure_8204A5604FF5F60A0FA405EF1FFC2BE9">
+SELECT `stc`.`subtitle` `taskTitle`,COUNT( DISTINCT `smc`.`id`) `total`,`stc`.`id` `taskId`,`stc`.`sort_order`,CASE WHEN COUNT( DISTINCT `smc`.`id`) = 0 THEN '无子任务' WHEN COUNT( DISTINCT CASE WHEN `sus`.`status` = '2' THEN `smc`.`id` END) = COUNT( DISTINCT `smc`.`id`) THEN '2' WHEN COUNT( DISTINCT CASE WHEN `sus`.`status` IN ( '1' , '2' ) THEN `smc`.`id` END) &gt; 0 THEN '1' WHEN COUNT( DISTINCT CASE WHEN `sus`.`status` = '0' THEN `smc`.`id` END) &gt; 0 THEN '0' ELSE '3' END `taskStatus` FROM `sound_task_config` `stc` LEFT JOIN `sound_material_config` `smc` ON `stc`.`id` = `smc`.`task_id` LEFT JOIN `sound_user_subtask` `sus` ON `smc`.`id` = `sus`.`material_config_id` 
+<if test=" userid!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`sus`.`user_id` = #{userid}
+	</trim>
+</trim>
+</if> 
+<if test=" activityId!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`stc`.`activity_id` = #{activityId}
+</trim>
+</if> GROUP BY `stc`.`id` , `stc`.`subtitle` 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`stc`.`sort_order`
+</trim>
+</trim>
+</select>
+
+<resultMap id="defaultDSAnonymousStructure_D604088C3096F8F6545B2990C573BF7C" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_D604088C3096F8F6545B2990C573BF7C">
+    <result column="material_name" property="materialName"/>
+    <result column="task_id" property="taskId"/>
+    <result column="materialConfigId" property="materialConfigId"/>
+    <result column="status" property="status"/>
+</resultMap>
+
+<select id="getSql2" resultMap="defaultDSAnonymousStructure_D604088C3096F8F6545B2990C573BF7C">
+SELECT DISTINCT `smc`.`material_name`,`sus`.`task_id`,`smc`.`id` `materialConfigId`,CASE WHEN `sus`.`status` IS NULL THEN '0' WHEN `sus`.`status` = '0' THEN '0' WHEN `sus`.`status` = '1' THEN '1' WHEN `sus`.`status` = '2' THEN '2' WHEN `sus`.`status` = '3' THEN '3' END `status` FROM `sound_material_config` `smc` left join `sound_user_subtask` `sus` on `smc`.`id` = `sus`.`material_config_id` 
+<if test=" userid!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`sus`.`user_id` = #{userid}
+	</trim>
+</trim>
+</if> 
+<if test=" taskId!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`smc`.`task_id` = #{taskId}
+</trim>
+</if>
+</select>
+</mapper>

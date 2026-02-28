@@ -5,7 +5,7 @@
 -->
 <mapper namespace="com.defaulttenant.soundbridges.repository.LCAPLoadDeptAddUserSelectCustomizeServiceMapper">
 
-<resultMap id="AnonymousStructure_47C167E7217746A55100F50A57F637C0" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_47C167E7217746A55100F50A57F637C0">
+<resultMap id="AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C">
     <result column="T2_C1" property="lCAPUser.id"/>
     <result column="T2_C2" property="lCAPUser.createdTime"/>
     <result column="T2_C3" property="lCAPUser.updatedTime"/>
@@ -20,10 +20,12 @@
     <result column="T2_C12" property="lCAPUser.directLeaderId"/>
     <result column="T2_C13" property="lCAPUser.densePhone"/>
     <result column="T2_C14" property="lCAPUser.openid"/>
+    <result column="T2_C15" property="lCAPUser.proPictureUrl"/>
+    <result column="T2_C16" property="lCAPUser.insideUser"/>
 </resultMap>
 
-<select id="getAnonymousStructure_47C167E7217746A55100F50A57F637C0" resultMap="AnonymousStructure_47C167E7217746A55100F50A57F637C0">
-SELECT `lcap_user_49dec6`.`id` `T2_C1`,`lcap_user_49dec6`.`created_time` `T2_C2`,`lcap_user_49dec6`.`updated_time` `T2_C3`,`lcap_user_49dec6`.`user_id` `T2_C4`,`lcap_user_49dec6`.`user_name` `T2_C5`,`lcap_user_49dec6`.`password` `T2_C6`,`lcap_user_49dec6`.`phone` `T2_C7`,`lcap_user_49dec6`.`email` `T2_C8`,`lcap_user_49dec6`.`display_name` `T2_C9`,`lcap_user_49dec6`.`status` `T2_C10`,`lcap_user_49dec6`.`source` `T2_C11`,`lcap_user_49dec6`.`direct_leader_id` `T2_C12`,`lcap_user_49dec6`.`dense_phone` `T2_C13`,`lcap_user_49dec6`.`openid` `T2_C14` FROM `lcap_user_dept_mapping_49dec6` RIGHT JOIN `lcap_user_49dec6` ON `lcap_user_dept_mapping_49dec6`.`user_id` = `lcap_user_49dec6`.`user_id` 
+<select id="getAnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C" resultMap="AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C">
+SELECT `lcap_user_49dec6`.`id` `T2_C1`,`lcap_user_49dec6`.`created_time` `T2_C2`,`lcap_user_49dec6`.`updated_time` `T2_C3`,`lcap_user_49dec6`.`user_id` `T2_C4`,`lcap_user_49dec6`.`user_name` `T2_C5`,`lcap_user_49dec6`.`password` `T2_C6`,`lcap_user_49dec6`.`phone` `T2_C7`,`lcap_user_49dec6`.`email` `T2_C8`,`lcap_user_49dec6`.`display_name` `T2_C9`,`lcap_user_49dec6`.`status` `T2_C10`,`lcap_user_49dec6`.`source` `T2_C11`,`lcap_user_49dec6`.`direct_leader_id` `T2_C12`,`lcap_user_49dec6`.`dense_phone` `T2_C13`,`lcap_user_49dec6`.`openid` `T2_C14`,`lcap_user_49dec6`.`pro_picture_url` `T2_C15`,`lcap_user_49dec6`.`inside_user` `T2_C16` FROM `lcap_user_dept_mapping_49dec6` RIGHT JOIN `lcap_user_49dec6` ON `lcap_user_dept_mapping_49dec6`.`user_id` = `lcap_user_49dec6`.`user_id` 
 <if test=" 1==1 or deptId!=null or search!=null ">
 
 <trim  prefix="WHERE" prefixOverrides="and |or">
@@ -41,7 +43,10 @@ SELECT `lcap_user_49dec6`.`id` `T2_C1`,`lcap_user_49dec6`.`created_time` `T2_C2`
 <if test=" 1==1 ">
 
 <trim  prefix="or">
-(( ( `lcap_user_dept_mapping_49dec6`.`dept_id` ) IS NULL )) 
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+( ( `lcap_user_dept_mapping_49dec6`.`dept_id` ) IS NULL ) 
+</trim> 
 </trim> 
 </if> 
 </trim> 

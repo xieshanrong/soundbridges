@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated CloudUploadFirstStageCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.CloudUploadFirstStageCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_8D570B91F379C315936BA649AD1B5688" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_8D570B91F379C315936BA649AD1B5688">
+    <result column="T1_C1" property="cloudDiskRecord.token"/>
+    <result column="T1_C2" property="cloudDiskRecord.userId"/>
+</resultMap>
+
+<select id="getAnonymousStructure_8D570B91F379C315936BA649AD1B5688" resultMap="AnonymousStructure_8D570B91F379C315936BA649AD1B5688">
+SELECT `cloud_disk_record`.`token` `T1_C1`,`cloud_disk_record`.`user_id` `T1_C2` FROM `cloud_disk_record` 
+<if test=" 1==1 and userId!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`cloud_disk_record`.`user_id` = #{userId} 
+</trim> 
+</if>
+</select>
+</mapper>

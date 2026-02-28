@@ -15,8 +15,6 @@
         <result column="token" jdbcType="VARCHAR" property="token" />
         <result column="exp_time" jdbcType="TIMESTAMP" property="expTime" />
         <result column="login_type" jdbcType="VARCHAR" property="loginType" />
-        <result column="login_ip" jdbcType="VARCHAR" property="loginIp" />
-        <result column="login_address" jdbcType="VARCHAR" property="loginAddress" />
         <result column="login_browser" jdbcType="VARCHAR" property="loginBrowser" />
         <result column="login_operating_system" jdbcType="VARCHAR" property="loginOperatingSystem" />
         <result column="login_staus" jdbcType="VARCHAR" property="loginStaus" />
@@ -39,8 +37,6 @@
             ,`token`
             ,`exp_time`
             ,`login_type`
-            ,`login_ip`
-            ,`login_address`
             ,`login_browser`
             ,`login_operating_system`
             ,`login_staus`
@@ -56,8 +52,6 @@
             ,#{token,jdbcType=VARCHAR}
             ,#{expTime,jdbcType=TIMESTAMP}
             ,#{loginType,jdbcType=VARCHAR}
-            ,#{loginIp,jdbcType=VARCHAR}
-            ,#{loginAddress,jdbcType=VARCHAR}
             ,#{loginBrowser,jdbcType=VARCHAR}
             ,#{loginOperatingSystem,jdbcType=VARCHAR}
             ,#{loginStaus,jdbcType=VARCHAR}
@@ -76,8 +70,6 @@
             ,`token`
             ,`exp_time`
             ,`login_type`
-            ,`login_ip`
-            ,`login_address`
             ,`login_browser`
             ,`login_operating_system`
             ,`login_staus`
@@ -95,8 +87,6 @@
             ,#{item.token,jdbcType=VARCHAR}
             ,#{item.expTime,jdbcType=TIMESTAMP}
             ,#{item.loginType,jdbcType=VARCHAR}
-            ,#{item.loginIp,jdbcType=VARCHAR}
-            ,#{item.loginAddress,jdbcType=VARCHAR}
             ,#{item.loginBrowser,jdbcType=VARCHAR}
             ,#{item.loginOperatingSystem,jdbcType=VARCHAR}
             ,#{item.loginStaus,jdbcType=VARCHAR}
@@ -116,8 +106,6 @@
             <if test="updateFields == null or updateFields.contains('token')">`token` = #{bean.token, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('expTime')">`exp_time` = #{bean.expTime, jdbcType= TIMESTAMP},</if>
             <if test="updateFields == null or updateFields.contains('loginType')">`login_type` = #{bean.loginType, jdbcType= VARCHAR},</if>
-            <if test="updateFields == null or updateFields.contains('loginIp')">`login_ip` = #{bean.loginIp, jdbcType= VARCHAR},</if>
-            <if test="updateFields == null or updateFields.contains('loginAddress')">`login_address` = #{bean.loginAddress, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('loginBrowser')">`login_browser` = #{bean.loginBrowser, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('loginOperatingSystem')">`login_operating_system` = #{bean.loginOperatingSystem, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('loginStaus')">`login_staus` = #{bean.loginStaus, jdbcType= VARCHAR},</if>
@@ -188,20 +176,6 @@
                 `login_type` = CASE `id`
                 <foreach collection="beans" item="bean" index="index" separator=" ">
                     WHEN #{bean.id} THEN #{bean.loginType, jdbcType=VARCHAR}
-                </foreach>
-                END,
-            </if>
-            <if test="updateFields == null or updateFields.contains('loginIp')">
-                `login_ip` = CASE `id`
-                <foreach collection="beans" item="bean" index="index" separator=" ">
-                    WHEN #{bean.id} THEN #{bean.loginIp, jdbcType=VARCHAR}
-                </foreach>
-                END,
-            </if>
-            <if test="updateFields == null or updateFields.contains('loginAddress')">
-                `login_address` = CASE `id`
-                <foreach collection="beans" item="bean" index="index" separator=" ">
-                    WHEN #{bean.id} THEN #{bean.loginAddress, jdbcType=VARCHAR}
                 </foreach>
                 END,
             </if>
@@ -280,12 +254,6 @@
                 <when test="property == 'loginType'">
                     AND `login_type` = #{value, jdbcType=VARCHAR}
                 </when>
-                <when test="property == 'loginIp'">
-                    AND `login_ip` = #{value, jdbcType=VARCHAR}
-                </when>
-                <when test="property == 'loginAddress'">
-                    AND `login_address` = #{value, jdbcType=VARCHAR}
-                </when>
                 <when test="property == 'loginBrowser'">
                     AND `login_browser` = #{value, jdbcType=VARCHAR}
                 </when>
@@ -336,12 +304,6 @@
                 <when test="property == 'loginType'">
                     AND `login_type` = #{value, jdbcType=VARCHAR}
                 </when>
-                <when test="property == 'loginIp'">
-                    AND `login_ip` = #{value, jdbcType=VARCHAR}
-                </when>
-                <when test="property == 'loginAddress'">
-                    AND `login_address` = #{value, jdbcType=VARCHAR}
-                </when>
                 <when test="property == 'loginBrowser'">
                     AND `login_browser` = #{value, jdbcType=VARCHAR}
                 </when>
@@ -378,8 +340,6 @@
             ,`token`
             ,`exp_time`
             ,`login_type`
-            ,`login_ip`
-            ,`login_address`
             ,`login_browser`
             ,`login_operating_system`
             ,`login_staus`
@@ -395,8 +355,6 @@
             ,#{token,jdbcType=VARCHAR}
             ,#{expTime,jdbcType=TIMESTAMP}
             ,#{loginType,jdbcType=VARCHAR}
-            ,#{loginIp,jdbcType=VARCHAR}
-            ,#{loginAddress,jdbcType=VARCHAR}
             ,#{loginBrowser,jdbcType=VARCHAR}
             ,#{loginOperatingSystem,jdbcType=VARCHAR}
             ,#{loginStaus,jdbcType=VARCHAR}
@@ -416,8 +374,6 @@
         <if test="updateFields == null or updateFields.contains('token')">`token` = #{bean.token, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('expTime')">`exp_time` = #{bean.expTime, jdbcType= TIMESTAMP},</if>
         <if test="updateFields == null or updateFields.contains('loginType')">`login_type` = #{bean.loginType, jdbcType= VARCHAR},</if>
-        <if test="updateFields == null or updateFields.contains('loginIp')">`login_ip` = #{bean.loginIp, jdbcType= VARCHAR},</if>
-        <if test="updateFields == null or updateFields.contains('loginAddress')">`login_address` = #{bean.loginAddress, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('loginBrowser')">`login_browser` = #{bean.loginBrowser, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('loginOperatingSystem')">`login_operating_system` = #{bean.loginOperatingSystem, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('loginStaus')">`login_staus` = #{bean.loginStaus, jdbcType= VARCHAR},</if>

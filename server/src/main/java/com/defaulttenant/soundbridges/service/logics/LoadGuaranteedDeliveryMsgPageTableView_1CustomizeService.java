@@ -1,19 +1,19 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.GuaranteedDeliveryMsgConfigEntity; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_539C401DA2BBC740D479C29D8290495E; 
+import com.defaulttenant.soundbridges.exception.HttpCodeException; 
+import com.defaulttenant.soundbridges.repository.LoadGuaranteedDeliveryMsgPageTableView_1CustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import java.lang.reflect.Field; 
 import java.util.HashMap; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.exception.HttpCodeException; 
-import com.defaulttenant.soundbridges.domain.entities.GuaranteedDeliveryMsgConfigEntity; 
 import java.util.Map; 
 import org.slf4j.Logger; 
-import java.lang.reflect.Field; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
-import com.defaulttenant.soundbridges.repository.LoadGuaranteedDeliveryMsgPageTableView_1CustomizeServiceMapper; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_EC3E0F01B40FB41D94437C7FD05D7CAE; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LoadGuaranteedDeliveryMsgPageTableView_1CustomizeService {
@@ -23,32 +23,32 @@ public class LoadGuaranteedDeliveryMsgPageTableView_1CustomizeService {
     @Autowired
     private LoadGuaranteedDeliveryMsgPageTableView_1CustomizeServiceMapper loadGuaranteedDeliveryMsgPageTableView_1CustomizeServiceMapper;
 
-    public AnonymousStructure_EC3E0F01B40FB41D94437C7FD05D7CAE loadGuaranteedDeliveryMsgPageTableView_1(Long page, Long size, String sort, String order, GuaranteedDeliveryMsgConfigEntity filter) {
-        AnonymousStructure_EC3E0F01B40FB41D94437C7FD05D7CAE result = new AnonymousStructure_EC3E0F01B40FB41D94437C7FD05D7CAE();
-        result = CommonFunctionUtil.createListPage(loadGuaranteedDeliveryMsgPageTableView_1CustomizeServiceMapper.getAnonymousStructure_6818B345DFAAE4F5A467698E72CBE081(filter, page, size, getTableField("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081", sort), order), loadGuaranteedDeliveryMsgPageTableView_1CustomizeServiceMapper.countAnonymousStructure_6818B345DFAAE4F5A467698E72CBE081(filter, page, size, getTableField("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081", sort), order).intValue(), AnonymousStructure_EC3E0F01B40FB41D94437C7FD05D7CAE.class); 
+    public AnonymousStructure_539C401DA2BBC740D479C29D8290495E loadGuaranteedDeliveryMsgPageTableView_1(Long page, Long size, String sort, String order, GuaranteedDeliveryMsgConfigEntity filter) {
+        AnonymousStructure_539C401DA2BBC740D479C29D8290495E result = new AnonymousStructure_539C401DA2BBC740D479C29D8290495E();
+        result = Buildins.function().createListPage(loadGuaranteedDeliveryMsgPageTableView_1CustomizeServiceMapper.getAnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B(filter, page, size, getTableField("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B", sort), order), loadGuaranteedDeliveryMsgPageTableView_1CustomizeServiceMapper.countAnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B(filter, page, size, getTableField("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B", sort), order).intValue(), AnonymousStructure_539C401DA2BBC740D479C29D8290495E.class); 
         return result;
     } 
 
     private Map<String, Map<String, String>> orderByParamToColumnMap = new HashMap();
 
     public LoadGuaranteedDeliveryMsgPageTableView_1CustomizeService() {
-        orderByParamToColumnMap.put("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081", new HashMap());
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("guaranteedDeliveryMsgConfig.id", "`guaranteed_delivery_msg_config`.`id`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("guaranteedDeliveryMsgConfig.createdTime", "`guaranteed_delivery_msg_config`.`created_time`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("guaranteedDeliveryMsgConfig.updatedTime", "`guaranteed_delivery_msg_config`.`updated_time`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("guaranteedDeliveryMsgConfig.createdBy", "`guaranteed_delivery_msg_config`.`created_by`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("guaranteedDeliveryMsgConfig.updatedBy", "`guaranteed_delivery_msg_config`.`updated_by`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("guaranteedDeliveryMsgConfig.templateId", "`guaranteed_delivery_msg_config`.`template_id`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("guaranteedDeliveryMsgConfig.templateContent", "`guaranteed_delivery_msg_config`.`template_content`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("guaranteedDeliveryMsgConfig.status", "`guaranteed_delivery_msg_config`.`status`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("id", "`guaranteed_delivery_msg_config`.`id`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("createdTime", "`guaranteed_delivery_msg_config`.`created_time`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("updatedTime", "`guaranteed_delivery_msg_config`.`updated_time`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("createdBy", "`guaranteed_delivery_msg_config`.`created_by`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("updatedBy", "`guaranteed_delivery_msg_config`.`updated_by`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("templateId", "`guaranteed_delivery_msg_config`.`template_id`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("templateContent", "`guaranteed_delivery_msg_config`.`template_content`");
-        orderByParamToColumnMap.get("AnonymousStructure_6818B345DFAAE4F5A467698E72CBE081").put("status", "`guaranteed_delivery_msg_config`.`status`");
+        orderByParamToColumnMap.put("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B", new HashMap());
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("guaranteedDeliveryMsgConfig.id", "`guaranteed_delivery_msg_config`.`id`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("guaranteedDeliveryMsgConfig.createdTime", "`guaranteed_delivery_msg_config`.`created_time`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("guaranteedDeliveryMsgConfig.updatedTime", "`guaranteed_delivery_msg_config`.`updated_time`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("guaranteedDeliveryMsgConfig.createdBy", "`guaranteed_delivery_msg_config`.`created_by`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("guaranteedDeliveryMsgConfig.updatedBy", "`guaranteed_delivery_msg_config`.`updated_by`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("guaranteedDeliveryMsgConfig.templateId", "`guaranteed_delivery_msg_config`.`template_id`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("guaranteedDeliveryMsgConfig.templateContent", "`guaranteed_delivery_msg_config`.`template_content`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("guaranteedDeliveryMsgConfig.status", "`guaranteed_delivery_msg_config`.`status`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("id", "`guaranteed_delivery_msg_config`.`id`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("createdTime", "`guaranteed_delivery_msg_config`.`created_time`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("updatedTime", "`guaranteed_delivery_msg_config`.`updated_time`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("createdBy", "`guaranteed_delivery_msg_config`.`created_by`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("updatedBy", "`guaranteed_delivery_msg_config`.`updated_by`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("templateId", "`guaranteed_delivery_msg_config`.`template_id`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("templateContent", "`guaranteed_delivery_msg_config`.`template_content`");
+        orderByParamToColumnMap.get("AnonymousStructure_6103B989FFFCE034D807265DBEBAEC7B").put("status", "`guaranteed_delivery_msg_config`.`status`");
     } 
 
     private String getTableField(String structureName, String propertyName) {
@@ -65,7 +65,7 @@ public class LoadGuaranteedDeliveryMsgPageTableView_1CustomizeService {
 
     private <T> T getObjectTableField(String structureName, T obj, List<String> fieldNames) {
         try {
-            T cloneObj = CommonFunctionUtil.clone(obj); 
+            T cloneObj = Buildins.function().clone(obj); 
             for (String fieldRef : fieldNames) {
                 String[] fieldNameSplit = fieldRef.split("\\."); 
                 Field field = obj.getClass().getDeclaredField(fieldNameSplit[0]); 

@@ -5,6 +5,8 @@ public class LoadAddContentSelect_1ReadingMaterialCategoryCustomizeControllerDto
 
     public Long size;
 
+    public String filterText;
+
     public Long page;
 
     public Long getSize() {
@@ -13,6 +15,14 @@ public class LoadAddContentSelect_1ReadingMaterialCategoryCustomizeControllerDto
 
     public void setSize(Long size) {
         this.size = size; 
+    } 
+
+    public String getFilterText() {
+        return filterText;
+    } 
+
+    public void setFilterText(String filterText) {
+        this.filterText = filterText; 
     } 
 
     public Long getPage() {

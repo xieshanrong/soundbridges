@@ -1,15 +1,15 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C; 
+import com.defaulttenant.soundbridges.repository.LCAPLoadAddRoleUserTableViewCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_47C167E7217746A55100F50A57F637C0; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import com.defaulttenant.soundbridges.repository.LCAPLoadAddRoleUserTableViewCustomizeServiceMapper; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPLoadAddRoleUserTableViewCustomizeService {
@@ -19,10 +19,10 @@ public class LCAPLoadAddRoleUserTableViewCustomizeService {
     @Autowired
     private LCAPLoadAddRoleUserTableViewCustomizeServiceMapper lCAPLoadAddRoleUserTableViewCustomizeServiceMapper;
 
-    public List<AnonymousStructure_47C167E7217746A55100F50A57F637C0> lCAPLoadAddRoleUserTableView(List<String> userIds, Long roleId) {
-        List<AnonymousStructure_47C167E7217746A55100F50A57F637C0> result = new ArrayList<>();
-        userIds = CommonFunctionUtil.listTransform(lCAPLoadAddRoleUserTableViewCustomizeServiceMapper.getAnonymousStructure_99BA20F3093BB3AC3F3CA0BCA6D65EB8(roleId), (item) -> item.lCAPUserRoleMapping.userId); 
-        result = lCAPLoadAddRoleUserTableViewCustomizeServiceMapper.getAnonymousStructure_47C167E7217746A55100F50A57F637C0(userIds); 
+    public List<AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C> lCAPLoadAddRoleUserTableView(List<String> userIds, Long roleId) {
+        List<AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C> result = new ArrayList<>();
+        userIds = Buildins.function().listTransform(lCAPLoadAddRoleUserTableViewCustomizeServiceMapper.getAnonymousStructure_D3C141F14DDB285E013F326A05141913(roleId), (item) -> item.lCAPUserRoleMapping.userId); 
+        result = lCAPLoadAddRoleUserTableViewCustomizeServiceMapper.getAnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C(userIds); 
         return result;
     } 
 

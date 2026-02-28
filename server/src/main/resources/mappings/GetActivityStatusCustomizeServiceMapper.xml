@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetActivityStatusCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetActivityStatusCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_D9DE0BD837DF70EE6F3D0AA9BB053AFA" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_D9DE0BD837DF70EE6F3D0AA9BB053AFA">
+    <id column="T1_C1" property="soundActivity.id"/>
+</resultMap>
+
+<select id="getAnonymousStructure_D9DE0BD837DF70EE6F3D0AA9BB053AFA" resultMap="AnonymousStructure_D9DE0BD837DF70EE6F3D0AA9BB053AFA">
+SELECT `sound_activity`.`id` `T1_C1` FROM `sound_activity` 
+<if test=" 1==1 ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`sound_activity`.`status` = '1' 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`sound_activity`.`created_time` 
+<if test=" 1==1 ">
+DESC 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+
+<select id="getSql1" resultType="java.lang.String">
+SELECT CASE WHEN `status` != '1' THEN '0' WHEN NOW() &lt; `registration_start_time` THEN '0' WHEN NOW() &gt; `end_time` THEN '0' WHEN `whitelist_enabled` = 1 and NOT EXISTS ( SELECT 1 FROM `sound_activity_whitelist` WHERE `phone_number` in ( SELECT `phone` FROM `lcap_user_49dec6` 
+<if test=" userid!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`user_id` = #{userid}
+</trim>
+</if> ) ) THEN '0' ELSE '1' END `canParticipate` FROM `sound_activity`
+</select>
+</mapper>

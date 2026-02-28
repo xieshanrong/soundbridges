@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Arrays;
 import java.math.BigDecimal;
-import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 
 import com.defaulttenant.soundbridges.domain.PageOf;
@@ -33,7 +33,6 @@ import com.defaulttenant.soundbridges.service.dto.filters.FilterWrapper;
 import com.defaulttenant.soundbridges.service.entities.NewCallSubscriptionsEntityService;
 import com.defaulttenant.soundbridges.util.JacksonUtils;
 import com.defaulttenant.soundbridges.web.ApiReturn;
-import com.defaulttenant.soundbridges.web.validation.*;
 
 /**
 * auto generate NewCallSubscriptionsEntity controller
@@ -42,7 +41,7 @@ import com.defaulttenant.soundbridges.web.validation.*;
 */
 @RestController
 public class NewCallSubscriptionsEntityController {
-    @Resource
+    @Autowired
     private NewCallSubscriptionsEntityService service;
 
 
@@ -50,7 +49,6 @@ public class NewCallSubscriptionsEntityController {
     /**
     * auto gen create method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/dashboard/orderOrUnsubscribePage/0",rules = { @ValidationRule(value = "filled",targetName = "body.phoneStr",argvs = "")})})
     @PostMapping("/api/new-call-subscriptions")
     public ApiReturn<NewCallSubscriptionsEntity> create(@RequestBody NewCallSubscriptionsEntity body) {
         return ApiReturn.of(service.create(body));
@@ -59,7 +57,6 @@ public class NewCallSubscriptionsEntityController {
     /**
     * auto gen update method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/dashboard/orderOrUnsubscribePage/1",rules = { }),@ValidationRuleGroup(value = "/dashboard/orderOrUnsubscribePage/2",rules = { @ValidationRule(value = "filled",targetName = "filter.entity.phoneStr",argvs = "")}),@ValidationRuleGroup(value = "/dashboard/orderOrUnsubscribePage/0",rules = { })})
     @PutMapping("/api/new-call-subscriptions")
     public ApiReturn<NewCallSubscriptionsEntity> update(@RequestBody EntityFilter filter) {
         if (filter == null || filter.getEntity() == null) {
@@ -74,7 +71,6 @@ public class NewCallSubscriptionsEntityController {
     /**
     * auto gen delete method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/dashboard/orderOrUnsubscribePage/0",rules = { })})
     @DeleteMapping("/api/new-call-subscriptions")
     public ApiReturn<Long> delete( @RequestParam(required = true) Long id ) { 
         return ApiReturn.of(service.delete( id )); 

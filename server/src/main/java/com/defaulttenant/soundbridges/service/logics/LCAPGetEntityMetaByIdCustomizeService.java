@@ -1,16 +1,16 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import java.util.ArrayList; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPEntityMeta; 
-import java.util.List; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import org.slf4j.Logger; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_7E0E3711C8F04CD2E91C507B336679CC; 
-import com.defaulttenant.soundbridges.repository.LCAPGetEntityMetaByIdCustomizeServiceMapper; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import org.slf4j.LoggerFactory; 
 import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPEntityMeta; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_0695500381F1AB551742491037C6E904; 
+import com.defaulttenant.soundbridges.repository.LCAPGetEntityMetaByIdCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import java.util.ArrayList; 
+import java.util.List; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPGetEntityMetaByIdCustomizeService {
@@ -21,18 +21,18 @@ public class LCAPGetEntityMetaByIdCustomizeService {
     private LCAPGetEntityMetaByIdCustomizeServiceMapper lCAPGetEntityMetaByIdCustomizeServiceMapper;
 
     public LCAPEntityMeta lCAPGetEntityMetaById(Long id) {
-        List<AnonymousStructure_7E0E3711C8F04CD2E91C507B336679CC> search = new ArrayList<>();
+        List<AnonymousStructure_0695500381F1AB551742491037C6E904> search = new ArrayList<>();
         LCAPEntityMeta result = new LCAPEntityMeta();
-        if (CommonFunctionUtil.hasValue(id)) {
-            search = lCAPGetEntityMetaByIdCustomizeServiceMapper.getAnonymousStructure_7E0E3711C8F04CD2E91C507B336679CC(id); 
-            if (CommonFunctionUtil.hasValue(search)) {
-                result = CommonFunctionUtil.listHead(search).lCAPEntityMeta; 
+        if (Buildins.function().hasValue(id)) {
+            search = lCAPGetEntityMetaByIdCustomizeServiceMapper.getAnonymousStructure_0695500381F1AB551742491037C6E904(id); 
+            if (Buildins.function().hasValue(search)) {
+                result = Buildins.function().listHead(search).lCAPEntityMeta; 
             } else {
-                result = CommonFunctionUtil.New(LCAPEntityMeta.class); 
+                result = Buildins.function().New(LCAPEntityMeta.class); 
             } 
 
         } else {
-            result = CommonFunctionUtil.New(LCAPEntityMeta.class); 
+            result = Buildins.function().New(LCAPEntityMeta.class); 
         } 
 
         return result;

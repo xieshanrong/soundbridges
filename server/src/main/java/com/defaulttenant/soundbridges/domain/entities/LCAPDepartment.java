@@ -1,13 +1,13 @@
 package com.defaulttenant.soundbridges.domain.entities; 
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect; 
-import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import com.defaulttenant.soundbridges.annotation.Label; 
 import com.defaulttenant.soundbridges.config.DateTimeFormatConfiguration; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
+import com.fasterxml.jackson.annotation.JsonFormat; 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import java.time.ZonedDateTime; 
 import javax.validation.constraints.NotNull; 
-import com.fasterxml.jackson.annotation.JsonFormat; 
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)

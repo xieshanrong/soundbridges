@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated AccessToken1CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.AccessToken1CustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_B726D2E991D6F47C5FAC99425E9C473A" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_B726D2E991D6F47C5FAC99425E9C473A">
+    <id column="T1_C1" property="cloudDiskRecord.id"/>
+    <result column="T1_C2" property="cloudDiskRecord.createdTime"/>
+    <result column="T1_C3" property="cloudDiskRecord.updatedTime"/>
+    <result column="T1_C4" property="cloudDiskRecord.createdBy"/>
+    <result column="T1_C5" property="cloudDiskRecord.updatedBy"/>
+    <result column="T1_C6" property="cloudDiskRecord.userId"/>
+    <result column="T1_C7" property="cloudDiskRecord.token"/>
+    <result column="T1_C8" property="cloudDiskRecord.startTime"/>
+    <result column="T1_C9" property="cloudDiskRecord.expireTime"/>
+    <result column="T1_C10" property="cloudDiskRecord.uuid"/>
+</resultMap>
+
+<select id="getAnonymousStructure_B726D2E991D6F47C5FAC99425E9C473A" resultMap="AnonymousStructure_B726D2E991D6F47C5FAC99425E9C473A">
+SELECT `cloud_disk_record`.`id` `T1_C1`,`cloud_disk_record`.`created_time` `T1_C2`,`cloud_disk_record`.`updated_time` `T1_C3`,`cloud_disk_record`.`created_by` `T1_C4`,`cloud_disk_record`.`updated_by` `T1_C5`,`cloud_disk_record`.`user_id` `T1_C6`,`cloud_disk_record`.`token` `T1_C7`,`cloud_disk_record`.`start_time` `T1_C8`,`cloud_disk_record`.`expire_time` `T1_C9`,`cloud_disk_record`.`uuid` `T1_C10` FROM `cloud_disk_record` 
+<if test=" 1==1 and userId!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`cloud_disk_record`.`user_id` = #{userId} 
+</trim> 
+</if>
+</select>
+</mapper>

@@ -16,8 +16,6 @@
     <result column="token" property="token"/>
     <result column="exp_time" property="expTime"/>
     <result column="login_type" property="loginType"/>
-    <result column="login_ip" property="loginIp"/>
-    <result column="login_address" property="loginAddress"/>
     <result column="login_browser" property="loginBrowser"/>
     <result column="login_operating_system" property="loginOperatingSystem"/>
     <result column="login_staus" property="loginStaus"/>
@@ -25,7 +23,7 @@
 
 <select id="getSql1" resultMap="defaultDSSoundBridgesTempToken">
 SELECT * FROM `sound_bridges_temp_token` 
-<if test=" ( tempToken!=null and tempToken.userId!=null ) or ( tempToken!=null and tempToken.token!=null ) ">
+<if test=" ( tempToken!=null and tempToken.userId!=null ) or ( tempToken!=null and tempToken.loginStaus!=null ) ">
 	
 <trim prefix = "WHERE" prefixOverrides = "and |or">
 	
@@ -35,22 +33,16 @@ SELECT * FROM `sound_bridges_temp_token`
 	`user_id` = #{tempToken.userId}
 </trim>
 </if> 
-<if test=" ( tempToken!=null and tempToken.token!=null ) ">
+<if test=" ( tempToken!=null and tempToken.loginStaus!=null ) ">
 	
 <trim prefix="and">
 	
 	<trim prefix="(" suffix=")">
-		`token` = #{tempToken.token}
+		#{tempToken.loginStaus} = 1
 	</trim>
 </trim>
 </if>
 </trim>
-</if> 
-<trim prefix = "ORDER BY" suffixOverrides=",">
-	
-<trim suffix=",">
-	`id` DESC
-</trim>
-</trim> LIMIT 1
+</if>
 </select>
 </mapper>

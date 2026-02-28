@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Arrays;
 import java.math.BigDecimal;
-import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 
 import com.defaulttenant.soundbridges.domain.PageOf;
@@ -33,7 +33,6 @@ import com.defaulttenant.soundbridges.service.dto.filters.FilterWrapper;
 import com.defaulttenant.soundbridges.service.entities.LCAPColumnRuleService;
 import com.defaulttenant.soundbridges.util.JacksonUtils;
 import com.defaulttenant.soundbridges.web.ApiReturn;
-import com.defaulttenant.soundbridges.web.validation.*;
 
 /**
 * auto generate LCAPColumnRule controller
@@ -42,7 +41,7 @@ import com.defaulttenant.soundbridges.web.validation.*;
 */
 @RestController
 public class LCAPColumnRuleController {
-    @Resource
+    @Autowired
     private LCAPColumnRuleService service;
 
 
@@ -50,7 +49,6 @@ public class LCAPColumnRuleController {
     /**
     * auto gen batch create method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/permissionCenter/roleManagement/0",rules = { }),@ValidationRuleGroup(value = "/permissionCenter/roleManagement/1",rules = { })})
     @PostMapping("/api/l-c-a-p-column-rule/batch")
     public ApiReturn<List<LCAPColumnRule>> batchCreate(@RequestBody List<LCAPColumnRule> body) {
         return ApiReturn.of(service.batchCreate(body));
@@ -59,7 +57,6 @@ public class LCAPColumnRuleController {
     /**
     * auto gen batch update method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/permissionCenter/roleManagement/0",rules = { })})
     @PutMapping("/api/l-c-a-p-column-rule/batch")
     public ApiReturn<List<LCAPColumnRule>> batchUpdate(@RequestBody EntityFilter filter) {
         if (filter == null || filter.getEntities() == null) {
@@ -85,7 +82,6 @@ public class LCAPColumnRuleController {
     /**
     * auto gen deleteBy method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/permissionCenter/roleManagement/0",rules = { })})
     @DeleteMapping("/api/l-c-a-p-column-rule/by")
     public ApiReturn<Long> deleteBy(@RequestBody FilterWrapper filter) {
         if (filter == null) {

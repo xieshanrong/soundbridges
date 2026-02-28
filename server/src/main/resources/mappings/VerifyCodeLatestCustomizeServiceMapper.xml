@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated VerifyCodeLatestCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.VerifyCodeLatestCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_EDC539E60D8D63E067FE428947E2C700" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_EDC539E60D8D63E067FE428947E2C700">
+    <id column="T1_C1" property="smsVerification.id"/>
+    <result column="T1_C2" property="smsVerification.createdTime"/>
+    <result column="T1_C3" property="smsVerification.updatedTime"/>
+    <result column="T1_C4" property="smsVerification.createdBy"/>
+    <result column="T1_C5" property="smsVerification.updatedBy"/>
+    <result column="T1_C6" property="smsVerification.code"/>
+    <result column="T1_C7" property="smsVerification.userId"/>
+    <result column="T1_C8" property="smsVerification.status"/>
+    <result column="T1_C9" property="smsVerification.sendStatus"/>
+    <result column="T1_C10" property="smsVerification.expireTime"/>
+    <result column="T1_C11" property="smsVerification.verifiedTime"/>
+    <result column="T1_C12" property="smsVerification.sendTime"/>
+    <result column="T1_C13" property="smsVerification.type"/>
+</resultMap>
+
+<select id="getAnonymousStructure_EDC539E60D8D63E067FE428947E2C700" resultMap="AnonymousStructure_EDC539E60D8D63E067FE428947E2C700">
+SELECT `sms_verification`.`id` `T1_C1`,`sms_verification`.`created_time` `T1_C2`,`sms_verification`.`updated_time` `T1_C3`,`sms_verification`.`created_by` `T1_C4`,`sms_verification`.`updated_by` `T1_C5`,`sms_verification`.`code` `T1_C6`,`sms_verification`.`user_id` `T1_C7`,`sms_verification`.`status` `T1_C8`,`sms_verification`.`send_status` `T1_C9`,`sms_verification`.`expire_time` `T1_C10`,`sms_verification`.`verified_time` `T1_C11`,`sms_verification`.`send_time` `T1_C12`,`sms_verification`.`type` `T1_C13` FROM `sms_verification` 
+<if test=" 1==1 or type!=null or userid!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or userid!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and userid!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sms_verification`.`user_id` = #{userid} 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sms_verification`.`status` = '0' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and type!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sms_verification`.`type` = #{type} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`sms_verification`.`created_time` 
+<if test=" 1==1 ">
+DESC 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

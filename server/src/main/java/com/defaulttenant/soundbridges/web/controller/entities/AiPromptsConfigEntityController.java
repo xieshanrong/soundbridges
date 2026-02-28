@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Arrays;
 import java.math.BigDecimal;
-import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 
 import com.defaulttenant.soundbridges.domain.PageOf;
@@ -41,10 +41,40 @@ import com.defaulttenant.soundbridges.web.ApiReturn;
 */
 @RestController
 public class AiPromptsConfigEntityController {
-    @Resource
+    @Autowired
     private AiPromptsConfigEntityService service;
 
 
+
+    /**
+    * auto gen create method
+    **/
+    @PostMapping("/api/ai-prompts-config")
+    public ApiReturn<AiPromptsConfigEntity> create(@RequestBody AiPromptsConfigEntity body) {
+        return ApiReturn.of(service.create(body));
+    }
+
+    /**
+    * auto gen update method
+    **/
+    @PutMapping("/api/ai-prompts-config")
+    public ApiReturn<AiPromptsConfigEntity> update(@RequestBody EntityFilter filter) {
+        if (filter == null || filter.getEntity() == null) {
+            throw new HttpCodeException(400, ErrorCodeEnum.PARAM_REQUIRED.code, "");
+        }
+        Map map = filter.getEntity();
+        AiPromptsConfigEntity entity = JacksonUtils.fromJson(map, AiPromptsConfigEntity.class);
+        List<String> updateFields = filter.getProperties();
+        return ApiReturn.of(service.update(entity, updateFields));
+    }
+
+    /**
+    * auto gen delete method
+    **/
+    @DeleteMapping("/api/ai-prompts-config")
+    public ApiReturn<Long> delete( @RequestParam(required = true) Long id ) { 
+        return ApiReturn.of(service.delete( id )); 
+    }
 
 
     /**

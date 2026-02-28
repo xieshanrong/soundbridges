@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetFunctionIdConfigListCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetFunctionIdConfigListCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_1D3F68CCA8BEC3DD214F9391E9F880A5" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_1D3F68CCA8BEC3DD214F9391E9F880A5">
+    <id column="T1_C1" property="functionIdConfig.id"/>
+    <result column="T1_C2" property="functionIdConfig.functionId"/>
+    <result column="T1_C3" property="functionIdConfig.functionName"/>
+</resultMap>
+
+<select id="getAnonymousStructure_1D3F68CCA8BEC3DD214F9391E9F880A5" resultMap="AnonymousStructure_1D3F68CCA8BEC3DD214F9391E9F880A5">
+SELECT `function_id_config`.`id` `T1_C1`,`function_id_config`.`function_id` `T1_C2`,`function_id_config`.`function_name` `T1_C3` FROM `function_id_config`
+</select>
+</mapper>

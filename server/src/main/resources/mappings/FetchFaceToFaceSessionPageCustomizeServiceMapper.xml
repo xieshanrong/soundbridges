@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated FetchFaceToFaceSessionPageCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.FetchFaceToFaceSessionPageCustomizeServiceMapper">
+
+<resultMap id="defaultDSAnonymousStructure_FF9D6F2E89EF899F6718B00EE5079A12" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_FF9D6F2E89EF899F6718B00EE5079A12">
+    <result column="id" property="id"/>
+    <result column="user_id" property="userId"/>
+    <result column="faceToFaceSessionCreatedDate" property="faceToFaceSessionCreatedDate"/>
+    <result column="chineseWeekDay" property="chineseWeekDay"/>
+    <result column="sessionContentCreatedTime" property="sessionContentCreatedTime"/>
+    <result column="content" property="content"/>
+    <result column="operation_type" property="operationType"/>
+    <result column="session_type" property="sessionType"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSAnonymousStructure_FF9D6F2E89EF899F6718B00EE5079A12">
+SELECT `face_to_face_session`.`id`,`face_to_face_session`.`user_id`,DATE(`face_to_face_session`.`created_time`) `faceToFaceSessionCreatedDate`,ELT( WEEKDAY( `face_to_face_session`.`created_time`) + 1 , '星期一' , '星期二' , '星期三' , '星期四' , '星期五' , '星期六' , '星期日') `chineseWeekDay`,`session_content`.`created_time` `sessionContentCreatedTime`,`session_content`.`content`,`session_content`.`operation_type`,`face_to_face_session`.`session_type` FROM `face_to_face_session` LEFT JOIN `session_content` ON `face_to_face_session`.`id` = `session_content`.`session_id` 
+<if test=" 1==1 or sessionType!=null or userId!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" 1==1 or userId!=null ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" userId!=null ">
+	
+<trim prefix="(" suffix=")">
+	`face_to_face_session`.`user_id` = #{userId}
+</trim>
+</if> and `session_content`.`created_time` = ( SELECT MIN( `created_time`) FROM `session_content` WHERE `session_id` = `face_to_face_session`.`id` )
+</trim>
+</if> 
+<if test=" sessionType!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`face_to_face_session`.`session_type` = #{sessionType}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`face_to_face_session`.`created_time` DESC
+</trim>
+</trim> 
+<if test=" size!=null ">
+	LIMIT ${size} 
+<if test=" offsetSize!=null ">
+	OFFSET ${offsetSize}
+</if>
+</if>
+</select>
+</mapper>

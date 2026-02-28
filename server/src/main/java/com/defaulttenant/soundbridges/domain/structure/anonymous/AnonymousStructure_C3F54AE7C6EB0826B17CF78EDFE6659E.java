@@ -7,28 +7,28 @@ import java.time.ZonedDateTime;
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
 public class AnonymousStructure_C3F54AE7C6EB0826B17CF78EDFE6659E {
 
-    public Long id;
+    public String createdBy;
 
     public ZonedDateTime createdTime;
 
-    public ZonedDateTime updatedTime;
+    public String deptId;
 
-    public String createdBy;
-
-    public String updatedBy;
+    public Long id;
 
     public String name;
 
-    public String deptId;
-
     public String parentDeptId;
 
-    public Long getId() {
-        return id;
+    public String updatedBy;
+
+    public ZonedDateTime updatedTime;
+
+    public String getCreatedBy() {
+        return createdBy;
     } 
 
-    public void setId(Long id) {
-        this.id = id; 
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy; 
     } 
 
     public ZonedDateTime getCreatedTime() {
@@ -39,28 +39,20 @@ public class AnonymousStructure_C3F54AE7C6EB0826B17CF78EDFE6659E {
         this.createdTime = createdTime; 
     } 
 
-    public ZonedDateTime getUpdatedTime() {
-        return updatedTime;
+    public String getDeptId() {
+        return deptId;
     } 
 
-    public void setUpdatedTime(ZonedDateTime updatedTime) {
-        this.updatedTime = updatedTime; 
+    public void setDeptId(String deptId) {
+        this.deptId = deptId; 
     } 
 
-    public String getCreatedBy() {
-        return createdBy;
+    public Long getId() {
+        return id;
     } 
 
-    public void setCreatedBy(String createdBy) {
-        this.createdBy = createdBy; 
-    } 
-
-    public String getUpdatedBy() {
-        return updatedBy;
-    } 
-
-    public void setUpdatedBy(String updatedBy) {
-        this.updatedBy = updatedBy; 
+    public void setId(Long id) {
+        this.id = id; 
     } 
 
     public String getName() {
@@ -71,20 +63,28 @@ public class AnonymousStructure_C3F54AE7C6EB0826B17CF78EDFE6659E {
         this.name = name; 
     } 
 
-    public String getDeptId() {
-        return deptId;
-    } 
-
-    public void setDeptId(String deptId) {
-        this.deptId = deptId; 
-    } 
-
     public String getParentDeptId() {
         return parentDeptId;
     } 
 
     public void setParentDeptId(String parentDeptId) {
         this.parentDeptId = parentDeptId; 
+    } 
+
+    public String getUpdatedBy() {
+        return updatedBy;
+    } 
+
+    public void setUpdatedBy(String updatedBy) {
+        this.updatedBy = updatedBy; 
+    } 
+
+    public ZonedDateTime getUpdatedTime() {
+        return updatedTime;
+    } 
+
+    public void setUpdatedTime(ZonedDateTime updatedTime) {
+        this.updatedTime = updatedTime; 
     } 
 
 }

@@ -10,6 +10,7 @@ import com.defaulttenant.soundbridges.config.DateTimeFormatConfiguration;
 import com.defaulttenant.soundbridges.config.JacksonConfiguration;
 import com.defaulttenant.soundbridges.exception.HttpCodeException;
 import org.springframework.http.converter.json.Jackson2ObjectMapperBuilder;
+import com.netease.codewave.nasl.java.tools.Buildins;
 
 import java.io.IOException;
 import java.sql.Timestamp;
@@ -158,7 +159,7 @@ public class JacksonUtils {
     }
 
     public static ObjectMapper getZoneIdObjectMapper(String zoneIdStr) {
-        ZoneId zoneId = CommonFunctionUtil.getZoneFromGlobalOrDefault(zoneIdStr);
+        ZoneId zoneId = Buildins.function().getZoneFromGlobalOrDefault(zoneIdStr);
         ObjectMapper objectMapper = zoneObjectMapperMap.get(zoneId);
         if (objectMapper == null) {
             Jackson2ObjectMapperBuilder builder = Jackson2ObjectMapperBuilder

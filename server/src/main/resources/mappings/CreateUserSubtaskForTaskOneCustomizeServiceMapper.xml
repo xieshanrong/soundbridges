@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated CreateUserSubtaskForTaskOneCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.CreateUserSubtaskForTaskOneCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_2E83916DE0BEEAFB961C4F36025342F4" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_2E83916DE0BEEAFB961C4F36025342F4">
+    <id column="T1_C1" property="soundUserSubtask.id"/>
+    <result column="T1_C2" property="soundUserSubtask.createdTime"/>
+    <result column="T1_C3" property="soundUserSubtask.updatedTime"/>
+    <result column="T1_C4" property="soundUserSubtask.createdBy"/>
+    <result column="T1_C5" property="soundUserSubtask.updatedBy"/>
+    <result column="T1_C6" property="soundUserSubtask.userId"/>
+    <result column="T1_C7" property="soundUserSubtask.taskId"/>
+    <result column="T1_C8" property="soundUserSubtask.status"/>
+    <result column="T1_C9" property="soundUserSubtask.materialConfigId"/>
+    <result column="T1_C10" property="soundUserSubtask.materialId"/>
+</resultMap>
+
+<select id="getAnonymousStructure_2E83916DE0BEEAFB961C4F36025342F4" resultMap="AnonymousStructure_2E83916DE0BEEAFB961C4F36025342F4">
+SELECT `sound_user_subtask`.`id` `T1_C1`,`sound_user_subtask`.`created_time` `T1_C2`,`sound_user_subtask`.`updated_time` `T1_C3`,`sound_user_subtask`.`created_by` `T1_C4`,`sound_user_subtask`.`updated_by` `T1_C5`,`sound_user_subtask`.`user_id` `T1_C6`,`sound_user_subtask`.`task_id` `T1_C7`,`sound_user_subtask`.`status` `T1_C8`,`sound_user_subtask`.`material_config_id` `T1_C9`,`sound_user_subtask`.`material_id` `T1_C10` FROM `sound_user_subtask` 
+<if test=" 1==1 or taskIdInt!=null or userid!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and taskIdInt!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_user_subtask`.`task_id` = #{taskIdInt} 
+</trim> 
+</if> 
+<if test=" 1==1 and userid!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_user_subtask`.`user_id` = #{userid} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+
+<resultMap id="defaultDSAnonymousStructure_407E7CF4831F155AACBA2FC65827F0DB" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_407E7CF4831F155AACBA2FC65827F0DB">
+    <result column="materialCategoryId" property="materialCategoryId"/>
+    <result column="materialConfigId" property="materialConfigId"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSAnonymousStructure_407E7CF4831F155AACBA2FC65827F0DB">
+select `rmc`.`id` `materialCategoryId`,`smc`.`id` `materialConfigId` from `sound_material_config` `smc` left join `reading_material_category` `rmc` on `rmc`.`material_config_id` = `smc`.`id` 
+<if test=" taskIdInt!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`smc`.`task_id` = #{taskIdInt}
+</trim>
+</if>
+</select>
+
+<select id="getSql2" resultType="com.defaulttenant.soundbridges.domain.enumeration.TaskProgressStatusEnum">
+SELECT CASE WHEN EXISTS ( SELECT 1 FROM `material_record_frequency` `mrf` INNER JOIN `material_detail` `md` ON `md`.`id` = `mrf`.`material_id` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`md`.`category_id` = #{materialCategoryId} and `mrf`.`user_id` = #{userid}
+</trim> ) THEN CASE WHEN EXISTS ( SELECT 1 FROM `material_detail` `md2` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`md2`.`category_id` = #{materialCategoryId} and NOT EXISTS ( SELECT 1 FROM `material_record_frequency` `mrf2` 
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<trim prefix="(" suffix=")">
+	`mrf2`.`material_id` = `md2`.`id` and `mrf2`.`user_id` = #{userid}
+</trim> and `mrf2`.`reread` != '1'
+</trim> )
+</trim> ) THEN '1' ELSE '2' END ELSE '0' END `completeStatus`
+</select>
+</mapper>

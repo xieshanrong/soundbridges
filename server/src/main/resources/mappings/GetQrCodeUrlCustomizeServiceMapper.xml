@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetQrCodeUrlCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetQrCodeUrlCustomizeServiceMapper">
+
+<resultMap id="defaultDSQrCodeShare" type="com.defaulttenant.soundbridges.domain.entities.QrCodeShareEntity">
+    <result column="id" property="id"/>
+    <result column="created_time" property="createdTime"/>
+    <result column="updated_time" property="updatedTime"/>
+    <result column="created_by" property="createdBy"/>
+    <result column="updated_by" property="updatedBy"/>
+    <result column="session_id" property="sessionId"/>
+    <result column="is_share" property="isShare"/>
+    <result column="share_url" property="shareUrl"/>
+    <result column="is_disconnect" property="isDisconnect"/>
+    <result column="is_eexpired" property="isEexpired"/>
+    <result column="uuid" property="uuid"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSQrCodeShare">
+select * FROM `qr_code_share` 
+<if test=" uuid!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`uuid` = #{uuid}
+</trim>
+</if> LIMIT 1
+</select>
+</mapper>

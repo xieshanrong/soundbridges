@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated UserEnrollmentEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.UserEnrollmentEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.UserEnrollmentEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="user_id" jdbcType="VARCHAR" property="userId" />
+        <result column="activity_id" jdbcType="BIGINT" property="activityId" />
+        <result column="user_name" jdbcType="VARCHAR" property="userName" />
+        <result column="user_phone" jdbcType="VARCHAR" property="userPhone" />
+        <result column="user_id_number" jdbcType="VARCHAR" property="userIdNumber" />
+        <result column="img_url" jdbcType="VARCHAR" property="imgUrl" />
+        <result column="registration_status" jdbcType="VARCHAR" property="registrationStatus" />
+        <result column="submission_time" jdbcType="TIMESTAMP" property="submissionTime" />
+        <result column="reason" jdbcType="VARCHAR" property="reason" />
+        <result column="is_read" jdbcType="TINYINT" property="isRead" />
+        <result column="exp_time" jdbcType="TIMESTAMP" property="expTime" />
+        <result column="verify" jdbcType="VARCHAR" property="verify" />
+        <result column="dense_phone" jdbcType="VARCHAR" property="densePhone" />
+        <result column="dense_user_id_number" jdbcType="VARCHAR" property="denseUserIdNumber" />
+        <result column="dense_user_name" jdbcType="VARCHAR" property="denseUserName" />
+        <result column="is_delete" jdbcType="VARCHAR" property="isDelete" />
+        <result column="is_whitelist" jdbcType="VARCHAR" property="isWhitelist" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.UserEnrollmentEntity"  >
+        INSERT INTO `user_enrollment` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`activity_id`
+            ,`user_name`
+            ,`user_phone`
+            ,`user_id_number`
+            ,`img_url`
+            ,`registration_status`
+            ,`submission_time`
+            ,`reason`
+            ,`is_read`
+            ,`exp_time`
+            ,`verify`
+            ,`dense_phone`
+            ,`dense_user_id_number`
+            ,`dense_user_name`
+            ,`is_delete`
+            ,`is_whitelist`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{activityId,jdbcType=BIGINT}
+            ,#{userName,jdbcType=VARCHAR}
+            ,#{userPhone,jdbcType=VARCHAR}
+            ,#{userIdNumber,jdbcType=VARCHAR}
+            ,#{imgUrl,jdbcType=VARCHAR}
+            ,#{registrationStatus,jdbcType=VARCHAR}
+            ,#{submissionTime,jdbcType=TIMESTAMP}
+            ,#{reason,jdbcType=VARCHAR}
+            ,#{isRead,jdbcType=TINYINT}
+            ,#{expTime,jdbcType=TIMESTAMP}
+            ,#{verify,jdbcType=VARCHAR}
+            ,#{densePhone,jdbcType=VARCHAR}
+            ,#{denseUserIdNumber,jdbcType=VARCHAR}
+            ,#{denseUserName,jdbcType=VARCHAR}
+            ,#{isDelete,jdbcType=VARCHAR}
+            ,#{isWhitelist,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `user_enrollment` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`activity_id`
+            ,`user_name`
+            ,`user_phone`
+            ,`user_id_number`
+            ,`img_url`
+            ,`registration_status`
+            ,`submission_time`
+            ,`reason`
+            ,`is_read`
+            ,`exp_time`
+            ,`verify`
+            ,`dense_phone`
+            ,`dense_user_id_number`
+            ,`dense_user_name`
+            ,`is_delete`
+            ,`is_whitelist`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.userId,jdbcType=VARCHAR}
+            ,#{item.activityId,jdbcType=BIGINT}
+            ,#{item.userName,jdbcType=VARCHAR}
+            ,#{item.userPhone,jdbcType=VARCHAR}
+            ,#{item.userIdNumber,jdbcType=VARCHAR}
+            ,#{item.imgUrl,jdbcType=VARCHAR}
+            ,#{item.registrationStatus,jdbcType=VARCHAR}
+            ,#{item.submissionTime,jdbcType=TIMESTAMP}
+            ,#{item.reason,jdbcType=VARCHAR}
+            ,#{item.isRead,jdbcType=TINYINT}
+            ,#{item.expTime,jdbcType=TIMESTAMP}
+            ,#{item.verify,jdbcType=VARCHAR}
+            ,#{item.densePhone,jdbcType=VARCHAR}
+            ,#{item.denseUserIdNumber,jdbcType=VARCHAR}
+            ,#{item.denseUserName,jdbcType=VARCHAR}
+            ,#{item.isDelete,jdbcType=VARCHAR}
+            ,#{item.isWhitelist,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.UserEnrollmentEntity" >
+        UPDATE `user_enrollment`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('activityId')">`activity_id` = #{bean.activityId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('userName')">`user_name` = #{bean.userName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('userPhone')">`user_phone` = #{bean.userPhone, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('userIdNumber')">`user_id_number` = #{bean.userIdNumber, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('imgUrl')">`img_url` = #{bean.imgUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('registrationStatus')">`registration_status` = #{bean.registrationStatus, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('submissionTime')">`submission_time` = #{bean.submissionTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('reason')">`reason` = #{bean.reason, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isRead')">`is_read` = #{bean.isRead, jdbcType= TINYINT},</if>
+            <if test="updateFields == null or updateFields.contains('expTime')">`exp_time` = #{bean.expTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('verify')">`verify` = #{bean.verify, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('densePhone')">`dense_phone` = #{bean.densePhone, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('denseUserIdNumber')">`dense_user_id_number` = #{bean.denseUserIdNumber, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('denseUserName')">`dense_user_name` = #{bean.denseUserName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isDelete')">`is_delete` = #{bean.isDelete, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isWhitelist')">`is_whitelist` = #{bean.isWhitelist, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.UserEnrollmentEntity" >
+        UPDATE `user_enrollment`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userId')">
+                `user_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('activityId')">
+                `activity_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.activityId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userName')">
+                `user_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userPhone')">
+                `user_phone` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userPhone, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userIdNumber')">
+                `user_id_number` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userIdNumber, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('imgUrl')">
+                `img_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.imgUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('registrationStatus')">
+                `registration_status` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.registrationStatus, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('submissionTime')">
+                `submission_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.submissionTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('reason')">
+                `reason` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.reason, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isRead')">
+                `is_read` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isRead, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('expTime')">
+                `exp_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.expTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('verify')">
+                `verify` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.verify, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('densePhone')">
+                `dense_phone` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.densePhone, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('denseUserIdNumber')">
+                `dense_user_id_number` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.denseUserIdNumber, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('denseUserName')">
+                `dense_user_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.denseUserName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isDelete')">
+                `is_delete` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isDelete, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isWhitelist')">
+                `is_whitelist` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isWhitelist, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `user_enrollment` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `user_enrollment` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `user_enrollment`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'activityId'">
+                    AND `activity_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'userName'">
+                    AND `user_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userPhone'">
+                    AND `user_phone` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userIdNumber'">
+                    AND `user_id_number` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'imgUrl'">
+                    AND `img_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'registrationStatus'">
+                    AND `registration_status` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'submissionTime'">
+                    AND `submission_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'reason'">
+                    AND `reason` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isRead'">
+                    AND `is_read` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'expTime'">
+                    AND `exp_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'verify'">
+                    AND `verify` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'densePhone'">
+                    AND `dense_phone` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'denseUserIdNumber'">
+                    AND `dense_user_id_number` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'denseUserName'">
+                    AND `dense_user_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isDelete'">
+                    AND `is_delete` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isWhitelist'">
+                    AND `is_whitelist` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `user_enrollment` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'activityId'">
+                    AND `activity_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'userName'">
+                    AND `user_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userPhone'">
+                    AND `user_phone` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userIdNumber'">
+                    AND `user_id_number` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'imgUrl'">
+                    AND `img_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'registrationStatus'">
+                    AND `registration_status` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'submissionTime'">
+                    AND `submission_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'reason'">
+                    AND `reason` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isRead'">
+                    AND `is_read` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'expTime'">
+                    AND `exp_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'verify'">
+                    AND `verify` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'densePhone'">
+                    AND `dense_phone` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'denseUserIdNumber'">
+                    AND `dense_user_id_number` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'denseUserName'">
+                    AND `dense_user_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isDelete'">
+                    AND `is_delete` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isWhitelist'">
+                    AND `is_whitelist` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `user_enrollment`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.UserEnrollmentEntity">
+        INSERT INTO `user_enrollment` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`activity_id`
+            ,`user_name`
+            ,`user_phone`
+            ,`user_id_number`
+            ,`img_url`
+            ,`registration_status`
+            ,`submission_time`
+            ,`reason`
+            ,`is_read`
+            ,`exp_time`
+            ,`verify`
+            ,`dense_phone`
+            ,`dense_user_id_number`
+            ,`dense_user_name`
+            ,`is_delete`
+            ,`is_whitelist`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{activityId,jdbcType=BIGINT}
+            ,#{userName,jdbcType=VARCHAR}
+            ,#{userPhone,jdbcType=VARCHAR}
+            ,#{userIdNumber,jdbcType=VARCHAR}
+            ,#{imgUrl,jdbcType=VARCHAR}
+            ,#{registrationStatus,jdbcType=VARCHAR}
+            ,#{submissionTime,jdbcType=TIMESTAMP}
+            ,#{reason,jdbcType=VARCHAR}
+            ,#{isRead,jdbcType=TINYINT}
+            ,#{expTime,jdbcType=TIMESTAMP}
+            ,#{verify,jdbcType=VARCHAR}
+            ,#{densePhone,jdbcType=VARCHAR}
+            ,#{denseUserIdNumber,jdbcType=VARCHAR}
+            ,#{denseUserName,jdbcType=VARCHAR}
+            ,#{isDelete,jdbcType=VARCHAR}
+            ,#{isWhitelist,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `user_enrollment`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('activityId')">`activity_id` = #{bean.activityId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('userName')">`user_name` = #{bean.userName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('userPhone')">`user_phone` = #{bean.userPhone, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('userIdNumber')">`user_id_number` = #{bean.userIdNumber, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('imgUrl')">`img_url` = #{bean.imgUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('registrationStatus')">`registration_status` = #{bean.registrationStatus, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('submissionTime')">`submission_time` = #{bean.submissionTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('reason')">`reason` = #{bean.reason, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isRead')">`is_read` = #{bean.isRead, jdbcType= TINYINT},</if>
+        <if test="updateFields == null or updateFields.contains('expTime')">`exp_time` = #{bean.expTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('verify')">`verify` = #{bean.verify, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('densePhone')">`dense_phone` = #{bean.densePhone, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('denseUserIdNumber')">`dense_user_id_number` = #{bean.denseUserIdNumber, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('denseUserName')">`dense_user_name` = #{bean.denseUserName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isDelete')">`is_delete` = #{bean.isDelete, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isWhitelist')">`is_whitelist` = #{bean.isWhitelist, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `user_enrollment`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `user_enrollment`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `user_enrollment`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

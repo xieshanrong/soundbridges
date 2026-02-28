@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetAsrDataCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetAsrDataCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_4AD2A2F8B37232A4A99CFF5EFCF5E8B2" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_4AD2A2F8B37232A4A99CFF5EFCF5E8B2">
+    <id column="T1_C1" property="asrMultiModelData.id"/>
+    <result column="T1_C2" property="asrMultiModelData.createdTime"/>
+    <result column="T1_C3" property="asrMultiModelData.updatedTime"/>
+    <result column="T1_C4" property="asrMultiModelData.createdBy"/>
+    <result column="T1_C5" property="asrMultiModelData.updatedBy"/>
+    <result column="T1_C6" property="asrMultiModelData.userId"/>
+    <result column="T1_C7" property="asrMultiModelData.uuid"/>
+    <result column="T1_C8" property="asrMultiModelData.text"/>
+    <result column="T1_C9" property="asrMultiModelData.status"/>
+</resultMap>
+
+<select id="getAnonymousStructure_4AD2A2F8B37232A4A99CFF5EFCF5E8B2" resultMap="AnonymousStructure_4AD2A2F8B37232A4A99CFF5EFCF5E8B2">
+SELECT `asr_multi_model_data`.`id` `T1_C1`,`asr_multi_model_data`.`created_time` `T1_C2`,`asr_multi_model_data`.`updated_time` `T1_C3`,`asr_multi_model_data`.`created_by` `T1_C4`,`asr_multi_model_data`.`updated_by` `T1_C5`,`asr_multi_model_data`.`user_id` `T1_C6`,`asr_multi_model_data`.`uuid` `T1_C7`,`asr_multi_model_data`.`text` `T1_C8`,`asr_multi_model_data`.`status` `T1_C9` FROM `asr_multi_model_data` 
+<if test=" 1==1 or userId!=null or uuid!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and userId!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`asr_multi_model_data`.`user_id` = #{userId} 
+</trim> 
+</if> 
+<if test=" 1==1 and uuid!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`asr_multi_model_data`.`uuid` = #{uuid} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

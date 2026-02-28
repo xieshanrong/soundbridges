@@ -1,14 +1,14 @@
 package com.defaulttenant.soundbridges.domain.entities; 
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect; 
-import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import com.defaulttenant.soundbridges.annotation.Label; 
 import com.defaulttenant.soundbridges.config.DateTimeFormatConfiguration; 
-import java.time.ZonedDateTime; 
 import com.defaulttenant.soundbridges.domain.enumeration.StatusEnumEnum; 
-import javax.validation.constraints.NotNull; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
 import com.fasterxml.jackson.annotation.JsonFormat; 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
+import java.time.ZonedDateTime; 
+import javax.validation.constraints.NotNull; 
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
@@ -41,6 +41,12 @@ public class NewCallSubscriptionsEntity {
 
     @Label("开通状态")
     public StatusEnumEnum openStatusStr;
+
+    @Label("过期时间")
+    public String expirationDate;
+
+    @Label("方向")
+    public Long direction = 0L;
 
     public Long getId() {
         return id;
@@ -104,6 +110,22 @@ public class NewCallSubscriptionsEntity {
 
     public void setOpenStatusStr(StatusEnumEnum openStatusStr) {
         this.openStatusStr = openStatusStr; 
+    } 
+
+    public String getExpirationDate() {
+        return expirationDate;
+    } 
+
+    public void setExpirationDate(String expirationDate) {
+        this.expirationDate = expirationDate; 
+    } 
+
+    public Long getDirection() {
+        return direction;
+    } 
+
+    public void setDirection(Long direction) {
+        this.direction = direction; 
     } 
 
 }

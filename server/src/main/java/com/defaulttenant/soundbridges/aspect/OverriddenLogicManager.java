@@ -1,20 +1,21 @@
 package com.defaulttenant.soundbridges.aspect; 
 
-import org.springframework.stereotype.Service; 
-import com.defaulttenant.soundbridges.service.logics.ReportEntityOverriddenLcap_annotation_data_permissionCustomizeService; 
-import com.defaulttenant.soundbridges.service.logics.GetUserOverriddenLcap_authCustomizeService; 
 import com.defaulttenant.soundbridges.service.logics.CreateTokenOverriddenLcap_authCustomizeService; 
-import java.util.List; 
 import com.defaulttenant.soundbridges.service.logics.GetEntityDataPermissionsOverriddenLcap_annotation_data_permissionCustomizeService; 
-import com.netease.lowcode.annotation.datapermission.entity.structure.EntityStructure; 
 import com.defaulttenant.soundbridges.service.logics.GetLogicDataPermissionsOverriddenLcap_annotation_data_permissionCustomizeService; 
-import javax.annotation.Resource; 
+import com.defaulttenant.soundbridges.service.logics.GetLogicPhoneNumberOverriddenAuth_library_wechath5CustomizeService; 
+import com.defaulttenant.soundbridges.service.logics.GetUserOverriddenLcap_authCustomizeService; 
+import com.defaulttenant.soundbridges.service.logics.RemoveTokenOverriddenLcap_authCustomizeService; 
+import com.defaulttenant.soundbridges.service.logics.ReportEntityOverriddenLcap_annotation_data_permissionCustomizeService; 
+import com.defaulttenant.soundbridges.service.logics.ReportLogicOverriddenLcap_annotation_data_permissionCustomizeService; 
+import com.netease.lowcode.annotation.datapermission.entity.structure.EntityStructure; 
 import com.netease.lowcode.annotation.datapermission.logic.structure.LogicStructure; 
 import com.netease.lowcode.auth.domain.LCAPUser; 
+import java.util.List; 
+import javax.annotation.Resource; 
 import org.slf4j.Logger; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.service.logics.ReportLogicOverriddenLcap_annotation_data_permissionCustomizeService; 
-import com.defaulttenant.soundbridges.service.logics.RemoveTokenOverriddenLcap_authCustomizeService; 
+import org.springframework.stereotype.Service; 
 
 /**
  * Overridden Help Class
@@ -23,6 +24,9 @@ import com.defaulttenant.soundbridges.service.logics.RemoveTokenOverriddenLcap_a
 public class OverriddenLogicManager {
 
     private final Logger log = LoggerFactory.getLogger(OverriddenLogicManager.class);
+
+    @Resource
+    private GetLogicPhoneNumberOverriddenAuth_library_wechath5CustomizeService getLogicPhoneNumberOverriddenAuth_library_wechath5CustomizeService;
 
     @Resource
     private GetLogicDataPermissionsOverriddenLcap_annotation_data_permissionCustomizeService getLogicDataPermissionsOverriddenLcap_annotation_data_permissionCustomizeService;
@@ -47,6 +51,10 @@ public class OverriddenLogicManager {
 
     public Object execute(String className, String methodName, Object... args) {
         log.info("OverriddenLogicManager execute: className={},methodName={}", className, methodName);
+        if ("getLogicPhoneNumberOverriddenAuth_library_wechath5CustomizeService".equals(className) && "getLogicPhoneNumberOverriddenAuth_library_wechath5".equals(methodName)) {
+            return getLogicPhoneNumberOverriddenAuth_library_wechath5CustomizeService.getLogicPhoneNumberOverriddenAuth_library_wechath5((String) args[0]);
+        } 
+
         if ("getLogicDataPermissionsOverriddenLcap_annotation_data_permissionCustomizeService".equals(className) && "getLogicDataPermissionsOverriddenLcap_annotation_data_permission".equals(methodName)) {
             return getLogicDataPermissionsOverriddenLcap_annotation_data_permissionCustomizeService.getLogicDataPermissionsOverriddenLcap_annotation_data_permission((List<String>) args[0]);
         } 

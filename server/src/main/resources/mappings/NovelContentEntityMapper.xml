@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated NovelContentEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.NovelContentEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.NovelContentEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="content" jdbcType="VARCHAR" property="content" />
+        <result column="content_role" jdbcType="VARCHAR" property="contentRole" />
+        <result column="role_name" jdbcType="VARCHAR" property="roleName" />
+        <result column="is_read" jdbcType="VARCHAR" property="isRead" />
+        <result column="sort" jdbcType="VARCHAR" property="sort" />
+        <result column="chapter_id" jdbcType="BIGINT" property="chapterId" />
+        <result column="pinyin" jdbcType="VARCHAR" property="pinyin" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.NovelContentEntity"  >
+        INSERT INTO `novel_content` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`content`
+            ,`content_role`
+            ,`role_name`
+            ,`is_read`
+            ,`sort`
+            ,`chapter_id`
+            ,`pinyin`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{content,jdbcType=VARCHAR}
+            ,#{contentRole,jdbcType=VARCHAR}
+            ,#{roleName,jdbcType=VARCHAR}
+            ,#{isRead,jdbcType=VARCHAR}
+            ,#{sort,jdbcType=VARCHAR}
+            ,#{chapterId,jdbcType=BIGINT}
+            ,#{pinyin,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `novel_content` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`content`
+            ,`content_role`
+            ,`role_name`
+            ,`is_read`
+            ,`sort`
+            ,`chapter_id`
+            ,`pinyin`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.content,jdbcType=VARCHAR}
+            ,#{item.contentRole,jdbcType=VARCHAR}
+            ,#{item.roleName,jdbcType=VARCHAR}
+            ,#{item.isRead,jdbcType=VARCHAR}
+            ,#{item.sort,jdbcType=VARCHAR}
+            ,#{item.chapterId,jdbcType=BIGINT}
+            ,#{item.pinyin,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.NovelContentEntity" >
+        UPDATE `novel_content`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('content')">`content` = #{bean.content, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('contentRole')">`content_role` = #{bean.contentRole, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('roleName')">`role_name` = #{bean.roleName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isRead')">`is_read` = #{bean.isRead, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('sort')">`sort` = #{bean.sort, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('chapterId')">`chapter_id` = #{bean.chapterId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('pinyin')">`pinyin` = #{bean.pinyin, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.NovelContentEntity" >
+        UPDATE `novel_content`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('content')">
+                `content` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.content, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('contentRole')">
+                `content_role` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.contentRole, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('roleName')">
+                `role_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.roleName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isRead')">
+                `is_read` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isRead, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('sort')">
+                `sort` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.sort, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('chapterId')">
+                `chapter_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.chapterId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('pinyin')">
+                `pinyin` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.pinyin, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `novel_content` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `novel_content` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `novel_content`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'content'">
+                    AND `content` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'contentRole'">
+                    AND `content_role` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'roleName'">
+                    AND `role_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isRead'">
+                    AND `is_read` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sort'">
+                    AND `sort` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'chapterId'">
+                    AND `chapter_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'pinyin'">
+                    AND `pinyin` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `novel_content` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'content'">
+                    AND `content` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'contentRole'">
+                    AND `content_role` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'roleName'">
+                    AND `role_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isRead'">
+                    AND `is_read` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sort'">
+                    AND `sort` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'chapterId'">
+                    AND `chapter_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'pinyin'">
+                    AND `pinyin` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `novel_content`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.NovelContentEntity">
+        INSERT INTO `novel_content` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`content`
+            ,`content_role`
+            ,`role_name`
+            ,`is_read`
+            ,`sort`
+            ,`chapter_id`
+            ,`pinyin`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{content,jdbcType=VARCHAR}
+            ,#{contentRole,jdbcType=VARCHAR}
+            ,#{roleName,jdbcType=VARCHAR}
+            ,#{isRead,jdbcType=VARCHAR}
+            ,#{sort,jdbcType=VARCHAR}
+            ,#{chapterId,jdbcType=BIGINT}
+            ,#{pinyin,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `novel_content`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('content')">`content` = #{bean.content, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('contentRole')">`content_role` = #{bean.contentRole, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('roleName')">`role_name` = #{bean.roleName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isRead')">`is_read` = #{bean.isRead, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('sort')">`sort` = #{bean.sort, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('chapterId')">`chapter_id` = #{bean.chapterId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('pinyin')">`pinyin` = #{bean.pinyin, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `novel_content`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `novel_content`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `novel_content`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

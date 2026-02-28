@@ -1,17 +1,17 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.LCAPDataMetaStructureStructure; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_0695500381F1AB551742491037C6E904; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_AE56CB94A33179D0A9EED126A5544B45; 
+import com.defaulttenant.soundbridges.repository.LCAPLoadDataMetaManagementCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.domain.structure.LCAPDataMetaStructureStructure; 
 import org.slf4j.Logger; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_7E0E3711C8F04CD2E91C507B336679CC; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_F596B746DC08704D55A3AF5333D966BF; 
-import com.defaulttenant.soundbridges.repository.LCAPLoadDataMetaManagementCustomizeServiceMapper; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPLoadDataMetaManagementCustomizeService {
@@ -22,20 +22,20 @@ public class LCAPLoadDataMetaManagementCustomizeService {
     private LCAPLoadDataMetaManagementCustomizeServiceMapper lCAPLoadDataMetaManagementCustomizeServiceMapper;
 
     public List<LCAPDataMetaStructureStructure> lCAPLoadDataMetaManagement(String dataType, String search, Boolean isLogicAll) {
-        List<AnonymousStructure_7E0E3711C8F04CD2E91C507B336679CC> searchEntitys = new ArrayList<>();
-        List<AnonymousStructure_F596B746DC08704D55A3AF5333D966BF> searchLogics = new ArrayList<>();
+        List<AnonymousStructure_0695500381F1AB551742491037C6E904> searchEntitys = new ArrayList<>();
+        List<AnonymousStructure_AE56CB94A33179D0A9EED126A5544B45> searchLogics = new ArrayList<>();
         LCAPDataMetaStructureStructure dataResult = new LCAPDataMetaStructureStructure();
         List<String> nameList = new ArrayList<>();
         List<LCAPDataMetaStructureStructure> result = new ArrayList<>();
-        if ((CommonFunctionUtil.equals(dataType, "entity"))) {
-            searchEntitys = lCAPLoadDataMetaManagementCustomizeServiceMapper.getAnonymousStructure_7E0E3711C8F04CD2E91C507B336679CC(search); 
+        if ((Buildins.function().equals(dataType, "entity"))) {
+            searchEntitys = lCAPLoadDataMetaManagementCustomizeServiceMapper.getAnonymousStructure_0695500381F1AB551742491037C6E904(search); 
             for (Long index = 0L; index < searchEntitys.size(); index++) {
-                AnonymousStructure_7E0E3711C8F04CD2E91C507B336679CC item = searchEntitys.get(index.intValue());
-                CommonFunctionUtil.clear(nameList, "shallow");
-                nameList = CommonFunctionUtil.split(item.lCAPEntityMeta.entityName, ".", false); 
-                if ((CommonFunctionUtil.length(nameList).compareTo(2L) >= 0)) {
-                    dataResult.defaultDataSource = CommonFunctionUtil.get(nameList, 0L); 
-                    dataResult.showDataName = CommonFunctionUtil.get(nameList, 1L); 
+                AnonymousStructure_0695500381F1AB551742491037C6E904 item = searchEntitys.get(index.intValue());
+                Buildins.function().clear(nameList, "shallow");
+                nameList = Buildins.function().split(item.lCAPEntityMeta.entityName, ".", false); 
+                if ((Buildins.function().length(nameList).compareTo(2L) >= 0)) {
+                    dataResult.defaultDataSource = Buildins.function().get(nameList, 0L); 
+                    dataResult.showDataName = Buildins.function().get(nameList, 1L); 
                 } else {
                     dataResult.defaultDataSource = item.lCAPEntityMeta.entityName; 
                     dataResult.showDataName = item.lCAPEntityMeta.entityName; 
@@ -45,26 +45,26 @@ public class LCAPLoadDataMetaManagementCustomizeService {
                 dataResult.dataName = item.lCAPEntityMeta.entityName; 
                 dataResult.entityProperties = item.lCAPEntityMeta.properties; 
                 dataResult.id = item.lCAPEntityMeta.id; 
-                dataResult.logicProperties = CommonFunctionUtil.New(List.class); 
+                dataResult.logicProperties = Buildins.function().New(List.class); 
                 dataResult.dataType = "entity"; 
 
-                CommonFunctionUtil.add(result, CommonFunctionUtil.clone(dataResult));
+                Buildins.function().add(result, Buildins.function().clone(dataResult));
             } 
 
         } else {
             if (isLogicAll) {
-                searchLogics = lCAPLoadDataMetaManagementCustomizeServiceMapper.getAnonymousStructure_F596B746DC08704D55A3AF5333D966BF(search); 
+                searchLogics = lCAPLoadDataMetaManagementCustomizeServiceMapper.getAnonymousStructure_AE56CB94A33179D0A9EED126A5544B45(search); 
             } else {
-                searchLogics = lCAPLoadDataMetaManagementCustomizeServiceMapper.getAnonymousStructure_F596B746DC08704D55A3AF5333D966BF1(search); 
+                searchLogics = lCAPLoadDataMetaManagementCustomizeServiceMapper.getAnonymousStructure_AE56CB94A33179D0A9EED126A5544B451(search); 
             } 
 
             for (Long index = 0L; index < searchLogics.size(); index++) {
-                AnonymousStructure_F596B746DC08704D55A3AF5333D966BF item = searchLogics.get(index.intValue());
-                CommonFunctionUtil.clear(nameList, "shallow");
-                nameList = CommonFunctionUtil.split(item.lCAPLogicMeta.logicName, ".", false); 
-                if ((CommonFunctionUtil.length(nameList).compareTo(2L) >= 0)) {
-                    dataResult.defaultDataSource = CommonFunctionUtil.get(nameList, 0L); 
-                    dataResult.showDataName = CommonFunctionUtil.get(nameList, 1L); 
+                AnonymousStructure_AE56CB94A33179D0A9EED126A5544B45 item = searchLogics.get(index.intValue());
+                Buildins.function().clear(nameList, "shallow");
+                nameList = Buildins.function().split(item.lCAPLogicMeta.logicName, ".", false); 
+                if ((Buildins.function().length(nameList).compareTo(2L) >= 0)) {
+                    dataResult.defaultDataSource = Buildins.function().get(nameList, 0L); 
+                    dataResult.showDataName = Buildins.function().get(nameList, 1L); 
                 } else {
                     dataResult.defaultDataSource = item.lCAPLogicMeta.logicName; 
                     dataResult.showDataName = item.lCAPLogicMeta.logicName; 
@@ -72,12 +72,12 @@ public class LCAPLoadDataMetaManagementCustomizeService {
 
                 dataResult.dataDescription = item.lCAPLogicMeta.logicDescription; 
                 dataResult.dataName = item.lCAPLogicMeta.logicName; 
-                dataResult.entityProperties = CommonFunctionUtil.New(List.class); 
+                dataResult.entityProperties = Buildins.function().New(List.class); 
                 dataResult.id = item.lCAPLogicMeta.id; 
                 dataResult.logicProperties = item.lCAPLogicMeta.properties; 
                 dataResult.dataType = "logic"; 
 
-                CommonFunctionUtil.add(result, CommonFunctionUtil.clone(dataResult));
+                Buildins.function().add(result, Buildins.function().clone(dataResult));
             } 
 
         } 

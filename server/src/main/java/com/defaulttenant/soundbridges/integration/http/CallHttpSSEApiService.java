@@ -181,6 +181,9 @@ public class CallHttpSSEApiService implements RemoteCallApi {
         } else {
             body = HttpApiUtil.toJSONString(DynamicJsonConvert.convertJsonField(httpCallRequest.getBody()));
         }
+        if(body == null){
+            body = "";
+        }
         return body;
     }
 

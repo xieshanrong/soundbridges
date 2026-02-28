@@ -19,6 +19,8 @@
         <result column="direct_leader_id" jdbcType="VARCHAR" property="directLeaderId" />
         <result column="dense_phone" jdbcType="VARCHAR" property="densePhone" />
         <result column="openid" jdbcType="VARCHAR" property="openid" />
+        <result column="pro_picture_url" jdbcType="VARCHAR" property="proPictureUrl" />
+        <result column="inside_user" jdbcType="VARCHAR" property="insideUser" />
     </resultMap>
 
     <!--
@@ -42,6 +44,8 @@
             ,`direct_leader_id`
             ,`dense_phone`
             ,`openid`
+            ,`pro_picture_url`
+            ,`inside_user`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -58,6 +62,8 @@
             ,#{directLeaderId,jdbcType=VARCHAR}
             ,#{densePhone,jdbcType=VARCHAR}
             ,#{openid,jdbcType=VARCHAR}
+            ,#{proPictureUrl,jdbcType=VARCHAR}
+            ,#{insideUser,jdbcType=VARCHAR}
         )
     </insert>
 
@@ -77,6 +83,8 @@
             ,`direct_leader_id`
             ,`dense_phone`
             ,`openid`
+            ,`pro_picture_url`
+            ,`inside_user`
         )
         VALUES
         <foreach collection="list" item="item" index="index" separator=",">
@@ -95,6 +103,8 @@
             ,#{item.directLeaderId,jdbcType=VARCHAR}
             ,#{item.densePhone,jdbcType=VARCHAR}
             ,#{item.openid,jdbcType=VARCHAR}
+            ,#{item.proPictureUrl,jdbcType=VARCHAR}
+            ,#{item.insideUser,jdbcType=VARCHAR}
          )
         </foreach>
     </insert>
@@ -115,6 +125,8 @@
             <if test="updateFields == null or updateFields.contains('directLeaderId')">`direct_leader_id` = #{bean.directLeaderId, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('densePhone')">`dense_phone` = #{bean.densePhone, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('openid')">`openid` = #{bean.openid, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('proPictureUrl')">`pro_picture_url` = #{bean.proPictureUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('insideUser')">`inside_user` = #{bean.insideUser, jdbcType= VARCHAR},</if>
         </set>
         where `id` = #{bean.id}
     </update>
@@ -213,6 +225,20 @@
                 </foreach>
                 END,
             </if>
+            <if test="updateFields == null or updateFields.contains('proPictureUrl')">
+                `pro_picture_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.proPictureUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('insideUser')">
+                `inside_user` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.insideUser, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
         </set>
         where `id` in
         <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
@@ -279,6 +305,12 @@
                 <when test="property == 'openid'">
                     AND `openid` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'proPictureUrl'">
+                    AND `pro_picture_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'insideUser'">
+                    AND `inside_user` = #{value, jdbcType=VARCHAR}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -332,6 +364,12 @@
                 <when test="property == 'openid'">
                     AND `openid` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'proPictureUrl'">
+                    AND `pro_picture_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'insideUser'">
+                    AND `inside_user` = #{value, jdbcType=VARCHAR}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -363,6 +401,8 @@
             ,`direct_leader_id`
             ,`dense_phone`
             ,`openid`
+            ,`pro_picture_url`
+            ,`inside_user`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -379,6 +419,8 @@
             ,#{directLeaderId,jdbcType=VARCHAR}
             ,#{densePhone,jdbcType=VARCHAR}
             ,#{openid,jdbcType=VARCHAR}
+            ,#{proPictureUrl,jdbcType=VARCHAR}
+            ,#{insideUser,jdbcType=VARCHAR}
         )
     </insert>
 
@@ -399,6 +441,8 @@
         <if test="updateFields == null or updateFields.contains('directLeaderId')">`direct_leader_id` = #{bean.directLeaderId, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('densePhone')">`dense_phone` = #{bean.densePhone, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('openid')">`openid` = #{bean.openid, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('proPictureUrl')">`pro_picture_url` = #{bean.proPictureUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('insideUser')">`inside_user` = #{bean.insideUser, jdbcType= VARCHAR},</if>
         </set>
         where ${filter.sql("mysql")} 
 

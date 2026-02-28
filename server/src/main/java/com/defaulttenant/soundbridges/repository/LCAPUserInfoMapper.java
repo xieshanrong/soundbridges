@@ -23,9 +23,11 @@ public interface LCAPUserInfoMapper {
 
     LCAPUser getByUserId(@Param("userId") String userId);
 
-    List<LCAPUser> pageQuery(@Param("size")Integer limit,
-                             @Param("page")Integer offset,
-                             @Param("name") String name);
+    List<LCAPUser> pageQuery(@Param("size") Integer limit,
+                             @Param("page") Integer offset,
+                             @Param("name") String name,
+                             @Param("excludeNameList") List<String> excludeUserNameList
+    );
 
-    Long pageQueryCount(@Param("name") String name);
+    Long pageQueryCount(@Param("name") String name, @Param("excludeNameList") List<String> excludeUserNameList);
 }

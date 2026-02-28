@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetBtnShowCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetBtnShowCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_265FF8617D01A8EAE4AB5E682E3AFB48" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_265FF8617D01A8EAE4AB5E682E3AFB48">
+    <result column="T1_C1" property="agreement.btnVideoOrAudio"/>
+</resultMap>
+
+<select id="getAnonymousStructure_265FF8617D01A8EAE4AB5E682E3AFB48" resultMap="AnonymousStructure_265FF8617D01A8EAE4AB5E682E3AFB48">
+SELECT `agreement`.`btn_video_or_audio` `T1_C1` FROM `agreement`
+</select>
+</mapper>

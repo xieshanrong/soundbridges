@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LoadSessionContentManageTableView_1CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LoadSessionContentManageTableView_1CustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_DD6B32E5553FB1E918BB5DD0B5162F2C" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_DD6B32E5553FB1E918BB5DD0B5162F2C">
+    <id column="T1_C1" property="sessionContent.id"/>
+    <result column="T1_C2" property="sessionContent.createdTime"/>
+    <result column="T1_C3" property="sessionContent.updatedTime"/>
+    <result column="T1_C4" property="sessionContent.createdBy"/>
+    <result column="T1_C5" property="sessionContent.updatedBy"/>
+    <result column="T1_C6" property="sessionContent.content"/>
+    <result column="T1_C7" property="sessionContent.type"/>
+    <result column="T1_C8" property="sessionContent.mediaUrl"/>
+    <result column="T1_C9" property="sessionContent.isUser"/>
+    <result column="T1_C10" property="sessionContent.duration"/>
+    <result column="T1_C11" property="sessionContent.editedText"/>
+    <result column="T1_C12" property="sessionContent.size"/>
+    <result column="T1_C13" property="sessionContent.title"/>
+    <result column="T1_C14" property="sessionContent.audioUUid"/>
+    <result column="T1_C15" property="sessionContent.operationType"/>
+    <result column="T1_C16" property="sessionContent.sessionId"/>
+    <result column="T1_C17" property="sessionContent.userId"/>
+    <result column="T1_C18" property="sessionContent.modalId"/>
+    <result column="T2_C1" property="singleSessionMapping.id"/>
+    <result column="T2_C2" property="singleSessionMapping.createdTime"/>
+    <result column="T2_C3" property="singleSessionMapping.updatedTime"/>
+    <result column="T2_C4" property="singleSessionMapping.createdBy"/>
+    <result column="T2_C5" property="singleSessionMapping.updatedBy"/>
+    <result column="T2_C6" property="singleSessionMapping.userId"/>
+    <result column="T2_C7" property="singleSessionMapping.contentId"/>
+    <result column="T2_C8" property="singleSessionMapping.uuid"/>
+    <result column="T3_C1" property="lCAPUser.id"/>
+    <result column="T3_C2" property="lCAPUser.createdTime"/>
+    <result column="T3_C3" property="lCAPUser.updatedTime"/>
+    <result column="T3_C4" property="lCAPUser.userId"/>
+    <result column="T3_C5" property="lCAPUser.userName"/>
+    <result column="T3_C6" property="lCAPUser.password"/>
+    <result column="T3_C7" property="lCAPUser.phone"/>
+    <result column="T3_C8" property="lCAPUser.email"/>
+    <result column="T3_C9" property="lCAPUser.displayName"/>
+    <result column="T3_C10" property="lCAPUser.status"/>
+    <result column="T3_C11" property="lCAPUser.source"/>
+    <result column="T3_C12" property="lCAPUser.directLeaderId"/>
+    <result column="T3_C13" property="lCAPUser.densePhone"/>
+    <result column="T3_C14" property="lCAPUser.openid"/>
+    <result column="T3_C15" property="lCAPUser.proPictureUrl"/>
+    <result column="T3_C16" property="lCAPUser.insideUser"/>
+</resultMap>
+
+<select id="getAnonymousStructure_DD6B32E5553FB1E918BB5DD0B5162F2C" resultMap="AnonymousStructure_DD6B32E5553FB1E918BB5DD0B5162F2C">
+SELECT `session_content`.`id` `T1_C1`,`session_content`.`created_time` `T1_C2`,`session_content`.`updated_time` `T1_C3`,`session_content`.`created_by` `T1_C4`,`session_content`.`updated_by` `T1_C5`,`session_content`.`content` `T1_C6`,`session_content`.`type` `T1_C7`,`session_content`.`media_url` `T1_C8`,`session_content`.`is_user` `T1_C9`,`session_content`.`duration` `T1_C10`,`session_content`.`edited_text` `T1_C11`,`session_content`.`size` `T1_C12`,`session_content`.`title` `T1_C13`,`session_content`.`audio_u_uid` `T1_C14`,`session_content`.`operation_type` `T1_C15`,`session_content`.`session_id` `T1_C16`,`session_content`.`user_id` `T1_C17`,`session_content`.`modal_id` `T1_C18`,`single_session_mapping`.`id` `T2_C1`,`single_session_mapping`.`created_time` `T2_C2`,`single_session_mapping`.`updated_time` `T2_C3`,`single_session_mapping`.`created_by` `T2_C4`,`single_session_mapping`.`updated_by` `T2_C5`,`single_session_mapping`.`user_id` `T2_C6`,`single_session_mapping`.`content_id` `T2_C7`,`single_session_mapping`.`uuid` `T2_C8`,`lcap_user_49dec6`.`id` `T3_C1`,`lcap_user_49dec6`.`created_time` `T3_C2`,`lcap_user_49dec6`.`updated_time` `T3_C3`,`lcap_user_49dec6`.`user_id` `T3_C4`,`lcap_user_49dec6`.`user_name` `T3_C5`,`lcap_user_49dec6`.`password` `T3_C6`,`lcap_user_49dec6`.`phone` `T3_C7`,`lcap_user_49dec6`.`email` `T3_C8`,`lcap_user_49dec6`.`display_name` `T3_C9`,`lcap_user_49dec6`.`status` `T3_C10`,`lcap_user_49dec6`.`source` `T3_C11`,`lcap_user_49dec6`.`direct_leader_id` `T3_C12`,`lcap_user_49dec6`.`dense_phone` `T3_C13`,`lcap_user_49dec6`.`openid` `T3_C14`,`lcap_user_49dec6`.`pro_picture_url` `T3_C15`,`lcap_user_49dec6`.`inside_user` `T3_C16` FROM `session_content` LEFT JOIN `single_session_mapping` ON `session_content`.`audio_u_uid` = `single_session_mapping`.`uuid` LEFT JOIN `lcap_user_49dec6` ON `single_session_mapping`.`user_id` = `lcap_user_49dec6`.`user_id` 
+<if test=" 1==1 or ( filter!=null and filter.endTime!=null ) or ( filter!=null and filter.isUser!=null ) or ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.startime!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.isUser!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`session_content`.`is_user` = #{filter.isUser} 
+</trim> 
+</if> 
+<if test=" 1==1 or ( filter!=null and filter.endTime!=null ) or ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.startime!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.phone!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`phone` = #{filter.phone} 
+</trim> 
+</if> 
+<if test=" 1==1 or ( filter!=null and filter.endTime!=null ) or ( filter!=null and filter.startime!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.startime!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`created_time` &gt;= #{filter.startime} 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.endTime!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`created_time` &lt;= #{filter.endTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" sort!=null ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" sort!=null ">
+
+<trim  suffix=",">
+${sort} 
+<if test=" order!=null ">
+${@com.defaulttenant.soundbridges.util.SqlInjectCheckUtil@checkAscOrDesc(order)} 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and lcap_71860C77_page!=null and lcap_F7BD60B7_size!=null ">
+ LIMIT ${( lcap_F7BD60B7_size * ( lcap_71860C77_page - 1 ) )}, ${lcap_F7BD60B7_size} 
+</if>
+</select>
+
+<select id="countAnonymousStructure_DD6B32E5553FB1E918BB5DD0B5162F2C" resultType="java.lang.Long">
+SELECT COUNT(*) FROM `session_content` LEFT JOIN `single_session_mapping` ON `session_content`.`audio_u_uid` = `single_session_mapping`.`uuid` LEFT JOIN `lcap_user_49dec6` ON `single_session_mapping`.`user_id` = `lcap_user_49dec6`.`user_id` 
+<if test=" 1==1 or ( filter!=null and filter.endTime!=null ) or ( filter!=null and filter.isUser!=null ) or ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.startime!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.isUser!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`session_content`.`is_user` = #{filter.isUser} 
+</trim> 
+</if> 
+<if test=" 1==1 or ( filter!=null and filter.endTime!=null ) or ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.startime!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.phone!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`phone` = #{filter.phone} 
+</trim> 
+</if> 
+<if test=" 1==1 or ( filter!=null and filter.endTime!=null ) or ( filter!=null and filter.startime!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.startime!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`created_time` &gt;= #{filter.startime} 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.endTime!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`created_time` &lt;= #{filter.endTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

@@ -4,13 +4,13 @@ import com.defaulttenant.soundbridges.domain.entities.LCAPUserDeptMapping;
 import com.defaulttenant.soundbridges.repository.UserDeptMappingMapper;
 import com.defaulttenant.soundbridges.domain.entities.LCAPUser;
 import com.defaulttenant.soundbridges.repository.entities.LCAPUserMapper;
-import com.defaulttenant.soundbridges.repository.LCAPUserInfoMapper;
 import com.defaulttenant.soundbridges.web.dto.DepartmentRes;
 import com.defaulttenant.soundbridges.service.DepartmentService;
 import com.defaulttenant.soundbridges.service.UserDepartmentService;
 import com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter;
 import com.defaulttenant.soundbridges.service.dto.filters.atomic.ColumnQueryFilter;
 import com.defaulttenant.soundbridges.service.dto.filters.atomic.ListLiteralQueryFilter;
+import com.defaulttenant.soundbridges.service.dto.filters.logic.binary.matching.InQueryFilter;
 import com.defaulttenant.soundbridges.service.dto.filters.logic.binary.compare.EqualQueryFilter;
 import com.defaulttenant.soundbridges.web.dto.UserListResDTO;
 import org.apache.commons.lang3.StringUtils;
@@ -22,6 +22,7 @@ import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Stack;
 import java.util.stream.Collectors;
 import java.util.Collections;
@@ -44,8 +45,6 @@ public class UserDepartmentServiceImpl implements UserDepartmentService{
     @Resource
     private UserDeptMappingMapper userDeptMappingMapper;
     @Resource
-    private LCAPUserInfoMapper lcapUserInfoMapper;
-    @Resource
     private LCAPUserMapper lcapUserMapper;
 
     @Override
@@ -56,17 +55,17 @@ public class UserDepartmentServiceImpl implements UserDepartmentService{
         }
         UserListResDTO resDTO = new UserListResDTO();
         UserListResDTO userListResDTO = new UserListResDTO();
-        LCAPUser lcapUser = lcapUserInfoMapper.getByUserId(userId);
+        LCAPUser lcapUser = getByUserId(userId);
         if(lcapUser == null  || StringUtils.isBlank(lcapUser.getUserId())){
                return null;
         }
-        lcapUser = lcapUserInfoMapper.getByUserId(lcapUser.getDirectLeaderId());
+        lcapUser = getByUserId(lcapUser.getDirectLeaderId());
         if(lcapUser == null  || StringUtils.isBlank(lcapUser.getUserId())){
               return null;
         }
         level--;
         while (level >0){
-            lcapUser = lcapUserInfoMapper.getByUserId(lcapUser.getDirectLeaderId());
+            lcapUser = getByUserId(lcapUser.getDirectLeaderId());
         if(lcapUser == null  || StringUtils.isBlank(lcapUser.getUserId())){
             return null;
         }
@@ -75,6 +74,18 @@ public class UserDepartmentServiceImpl implements UserDepartmentService{
         BeanUtils.copyProperties(lcapUser,userListResDTO);
         return userListResDTO;
     }
+    public LCAPUser getByUserId(String userId){
+        List<String> batchUserIdList = new ArrayList<>(1);
+        batchUserIdList.add(userId);
+        List<LCAPUser> lcapUsers = lcapUserMapper.selectList( new InQueryFilter()
+           .left(new ColumnQueryFilter("LCAPUser", "lcap_user_49dec6", "userId", "user_id"))
+           .right(new ListLiteralQueryFilter(batchUserIdList)));
+        if(!CollectionUtils.isEmpty(lcapUsers)){
+            return  lcapUsers.get(0);
+        }
+       return null;
+    }
+
     // TODO 方法名命名
     @Override
     public UserListResDTO getUserLevelNthUpDeptManager(String userId, Long level) {
@@ -105,7 +116,7 @@ public class UserDepartmentServiceImpl implements UserDepartmentService{
             log.info("user department relation not exist {}",department.getDeptId());
             return null;
         }
-        LCAPUser lcapUser = lcapUserInfoMapper.getByUserId(mapping.getUserId());
+        LCAPUser lcapUser = getByUserId(mapping.getUserId());
         if(lcapUser == null  || StringUtils.isBlank(lcapUser.getUserId())){
              return null;
         }
@@ -146,7 +157,7 @@ public class UserDepartmentServiceImpl implements UserDepartmentService{
 
         LCAPUserDeptMapping mapping = userDeptMappingMapper.selectLeaderByDeptId(department.getDeptId());
         if (mapping != null){
-            LCAPUser user = lcapUserInfoMapper.getByUserId(mapping.userId);
+            LCAPUser user = getByUserId(mapping.userId);
             if (user!= null){
                 BeanUtils.copyProperties(user,userListResDTO);
                 return userListResDTO;
@@ -166,6 +177,7 @@ public class UserDepartmentServiceImpl implements UserDepartmentService{
             userListResDTO.setUserId(x.getUserId());
             userListResDTO.setUserName(x.getUserName());
             userListResDTO.setSource(x.getSource().getCode());
+            userListResDTO.setDisplayName(x.getDisplayName());
             return userListResDTO;
         }).collect(Collectors.toList());
     }
@@ -175,8 +187,8 @@ public class UserDepartmentServiceImpl implements UserDepartmentService{
                 if (StringUtils.isBlank(userName)){
                     return Collections.emptyList();
                 }
-            AbstractQueryFilter queryFilter = new EqualQueryFilter()
-                    .left(new ColumnQueryFilter("LCAPUser", "lcap_user", "userName", "user_name"))
+            AbstractQueryFilter queryFilter = new InQueryFilter()
+                    .left(new ColumnQueryFilter("LCAPUser", "lcap_user_49dec6", "userName", "user_name"))
                     .right(new ListLiteralQueryFilter(userName));
             List<LCAPUser> list = lcapUserMapper.selectList(queryFilter);
 
@@ -185,6 +197,7 @@ public class UserDepartmentServiceImpl implements UserDepartmentService{
                 userListResDTO.setUserId(x.getUserId());
                 userListResDTO.setUserName(x.getUserName());
                 userListResDTO.setSource(x.getSource().getCode());
+                userListResDTO.setDisplayName(x.getDisplayName());
                 return userListResDTO;
             }).collect(Collectors.toList());
         }

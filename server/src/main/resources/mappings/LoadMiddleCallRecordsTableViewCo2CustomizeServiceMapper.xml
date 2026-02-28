@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LoadMiddleCallRecordsTableViewCo2CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LoadMiddleCallRecordsTableViewCo2CustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_8B7BECCE34AC94AC5485A894DF6E1546" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_8B7BECCE34AC94AC5485A894DF6E1546">
+    <id column="T1_C1" property="middleCallRecords.id"/>
+    <result column="T1_C2" property="middleCallRecords.createdTime"/>
+    <result column="T1_C3" property="middleCallRecords.updatedTime"/>
+    <result column="T1_C4" property="middleCallRecords.createdBy"/>
+    <result column="T1_C5" property="middleCallRecords.updatedBy"/>
+    <result column="T1_C6" property="middleCallRecords.numA"/>
+    <result column="T1_C7" property="middleCallRecords.numB"/>
+    <result column="T1_C8" property="middleCallRecords.numX"/>
+    <result column="T1_C9" property="middleCallRecords.remarks"/>
+    <result column="T1_C10" property="middleCallRecords.modelId"/>
+    <result column="T1_C11" property="middleCallRecords.callId"/>
+    <result column="T1_C12" property="middleCallRecords.ringingTime"/>
+    <result column="T1_C13" property="middleCallRecords.pickUpTime"/>
+    <result column="T1_C14" property="middleCallRecords.hangUpTime"/>
+    <result column="T1_C15" property="middleCallRecords.callEvent"/>
+</resultMap>
+
+<select id="getAnonymousStructure_8B7BECCE34AC94AC5485A894DF6E1546" resultMap="AnonymousStructure_8B7BECCE34AC94AC5485A894DF6E1546">
+SELECT `middle_call_records`.`id` `T1_C1`,`middle_call_records`.`created_time` `T1_C2`,`middle_call_records`.`updated_time` `T1_C3`,`middle_call_records`.`created_by` `T1_C4`,`middle_call_records`.`updated_by` `T1_C5`,`middle_call_records`.`num_a` `T1_C6`,`middle_call_records`.`num_b` `T1_C7`,`middle_call_records`.`num_x` `T1_C8`,`middle_call_records`.`remarks` `T1_C9`,`middle_call_records`.`model_id` `T1_C10`,`middle_call_records`.`call_id` `T1_C11`,`middle_call_records`.`ringing_time` `T1_C12`,`middle_call_records`.`pick_up_time` `T1_C13`,`middle_call_records`.`hang_up_time` `T1_C14`,`middle_call_records`.`call_event` `T1_C15` FROM `middle_call_records` 
+<if test=" 1==1 or ( filter!=null and filter.numA!=null ) or ( filter!=null and filter.numB!=null ) or ( filter!=null and filter.numX!=null ) or ( filter!=null and filter.remarks!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.numA!=null ) or ( filter!=null and filter.numB!=null ) or ( filter!=null and filter.numX!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.numA!=null ) or ( filter!=null and filter.numB!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.numA!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`middle_call_records`.`num_a` LIKE concat('%', concat(#{filter.numA, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.numB!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`middle_call_records`.`num_b` LIKE concat('%', concat(#{filter.numB, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.numX!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`middle_call_records`.`num_x` LIKE concat('%', concat(#{filter.numX, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.remarks!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`middle_call_records`.`remarks` LIKE concat('%', concat(#{filter.remarks, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 or sort!=null ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" sort!=null ">
+
+<trim  suffix=",">
+${sort} 
+<if test=" order!=null ">
+${@com.defaulttenant.soundbridges.util.SqlInjectCheckUtil@checkAscOrDesc(order)} 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`middle_call_records`.`created_time` 
+<if test=" 1==1 ">
+DESC 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and lcap_71860C77_page!=null and lcap_F7BD60B7_size!=null ">
+ LIMIT ${( lcap_F7BD60B7_size * ( lcap_71860C77_page - 1 ) )}, ${lcap_F7BD60B7_size} 
+</if>
+</select>
+
+<select id="countAnonymousStructure_8B7BECCE34AC94AC5485A894DF6E1546" resultType="java.lang.Long">
+SELECT COUNT(*) FROM `middle_call_records` 
+<if test=" 1==1 or ( filter!=null and filter.numA!=null ) or ( filter!=null and filter.numB!=null ) or ( filter!=null and filter.numX!=null ) or ( filter!=null and filter.remarks!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.numA!=null ) or ( filter!=null and filter.numB!=null ) or ( filter!=null and filter.numX!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.numA!=null ) or ( filter!=null and filter.numB!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.numA!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`middle_call_records`.`num_a` LIKE concat('%', concat(#{filter.numA, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.numB!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`middle_call_records`.`num_b` LIKE concat('%', concat(#{filter.numB, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.numX!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`middle_call_records`.`num_x` LIKE concat('%', concat(#{filter.numX, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.remarks!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`middle_call_records`.`remarks` LIKE concat('%', concat(#{filter.remarks, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

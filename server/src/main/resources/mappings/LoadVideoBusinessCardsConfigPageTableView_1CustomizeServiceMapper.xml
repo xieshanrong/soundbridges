@@ -5,20 +5,19 @@
 -->
 <mapper namespace="com.defaulttenant.soundbridges.repository.LoadVideoBusinessCardsConfigPageTableView_1CustomizeServiceMapper">
 
-<resultMap id="AnonymousStructure_30DC60AF19FD05A52A3719624899EAFE" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_30DC60AF19FD05A52A3719624899EAFE">
+<resultMap id="AnonymousStructure_A6D58BFEB56122AFA7928BE00265FC7E" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A6D58BFEB56122AFA7928BE00265FC7E">
     <id column="T1_C1" property="videoBusinessCardsConfig.id"/>
     <result column="T1_C2" property="videoBusinessCardsConfig.createdTime"/>
     <result column="T1_C3" property="videoBusinessCardsConfig.updatedTime"/>
-    <result column="T1_C4" property="videoBusinessCardsConfig.createdBy"/>
-    <result column="T1_C5" property="videoBusinessCardsConfig.updatedBy"/>
-    <result column="T1_C6" property="videoBusinessCardsConfig.templateId"/>
-    <result column="T1_C7" property="videoBusinessCardsConfig.templateContent"/>
-    <result column="T1_C8" property="videoBusinessCardsConfig.status"/>
-    <result column="T1_C9" property="videoBusinessCardsConfig.templateUrl"/>
+    <result column="T1_C4" property="videoBusinessCardsConfig.templateId"/>
+    <result column="T1_C5" property="videoBusinessCardsConfig.templateContent"/>
+    <result column="T1_C6" property="videoBusinessCardsConfig.status"/>
+    <result column="T1_C7" property="videoBusinessCardsConfig.templateUrl"/>
+    <result column="T1_C8" property="videoBusinessCardsConfig.preTemplateUrl"/>
 </resultMap>
 
-<select id="getAnonymousStructure_30DC60AF19FD05A52A3719624899EAFE" resultMap="AnonymousStructure_30DC60AF19FD05A52A3719624899EAFE">
-SELECT `video_business_cards_config`.`id` `T1_C1`,`video_business_cards_config`.`created_time` `T1_C2`,`video_business_cards_config`.`updated_time` `T1_C3`,`video_business_cards_config`.`created_by` `T1_C4`,`video_business_cards_config`.`updated_by` `T1_C5`,`video_business_cards_config`.`template_id` `T1_C6`,`video_business_cards_config`.`template_content` `T1_C7`,`video_business_cards_config`.`status` `T1_C8`,`video_business_cards_config`.`template_url` `T1_C9` FROM `video_business_cards_config` 
+<select id="getAnonymousStructure_A6D58BFEB56122AFA7928BE00265FC7E" resultMap="AnonymousStructure_A6D58BFEB56122AFA7928BE00265FC7E">
+SELECT `video_business_cards_config`.`id` `T1_C1`,`video_business_cards_config`.`created_time` `T1_C2`,`video_business_cards_config`.`updated_time` `T1_C3`,`video_business_cards_config`.`template_id` `T1_C4`,`video_business_cards_config`.`template_content` `T1_C5`,`video_business_cards_config`.`status` `T1_C6`,`video_business_cards_config`.`template_url` `T1_C7`,`video_business_cards_config`.`pre_template_url` `T1_C8` FROM `video_business_cards_config` 
 <if test=" 1==1 or ( filter!=null and filter.status!=null ) or ( filter!=null and filter.templateContent!=null ) or ( filter!=null and filter.templateId!=null ) or ( filter!=null and filter.templateUrl!=null ) ">
 
 <trim  prefix="WHERE" prefixOverrides="and |or">
@@ -90,7 +89,7 @@ ${@com.defaulttenant.soundbridges.util.SqlInjectCheckUtil@checkAscOrDesc(order)}
 </if>
 </select>
 
-<select id="countAnonymousStructure_30DC60AF19FD05A52A3719624899EAFE" resultType="java.lang.Long">
+<select id="countAnonymousStructure_A6D58BFEB56122AFA7928BE00265FC7E" resultType="java.lang.Long">
 SELECT COUNT(*) FROM `video_business_cards_config` 
 <if test=" 1==1 or ( filter!=null and filter.status!=null ) or ( filter!=null and filter.templateContent!=null ) or ( filter!=null and filter.templateId!=null ) or ( filter!=null and filter.templateUrl!=null ) ">
 

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetCateDetailCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetCateDetailCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_221988E163DF6095C4BDE0FF5C2B875A" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_221988E163DF6095C4BDE0FF5C2B875A">
+    <result column="T1_C1" property="readingMaterialCategory.materialName"/>
+</resultMap>
+
+<select id="getAnonymousStructure_221988E163DF6095C4BDE0FF5C2B875A" resultMap="AnonymousStructure_221988E163DF6095C4BDE0FF5C2B875A">
+SELECT `reading_material_category`.`material_name` `T1_C1` FROM `reading_material_category` 
+<if test=" 1==1 and id!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`reading_material_category`.`id` = #{id} 
+</trim> 
+</if>
+</select>
+</mapper>

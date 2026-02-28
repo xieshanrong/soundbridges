@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated CreateOrUpdateUserEnrollmentFailureListCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.CreateOrUpdateUserEnrollmentFailureListCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_BEBB23DA1F8B8BA390CE7C8980FCA4F3" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_BEBB23DA1F8B8BA390CE7C8980FCA4F3">
+    <id column="T1_C1" property="userEnrollmentFailureList.id"/>
+    <result column="T1_C2" property="userEnrollmentFailureList.createdTime"/>
+    <result column="T1_C3" property="userEnrollmentFailureList.updatedTime"/>
+    <result column="T1_C4" property="userEnrollmentFailureList.createdBy"/>
+    <result column="T1_C5" property="userEnrollmentFailureList.updatedBy"/>
+    <result column="T1_C6" property="userEnrollmentFailureList.activityId"/>
+    <result column="T1_C7" property="userEnrollmentFailureList.userName"/>
+    <result column="T1_C8" property="userEnrollmentFailureList.userPhone"/>
+    <result column="T1_C9" property="userEnrollmentFailureList.userIdNumber"/>
+    <result column="T1_C10" property="userEnrollmentFailureList.denseUserIdNumber"/>
+    <result column="T1_C11" property="userEnrollmentFailureList.denseUserName"/>
+    <result column="T1_C12" property="userEnrollmentFailureList.densePhone"/>
+</resultMap>
+
+<select id="getAnonymousStructure_BEBB23DA1F8B8BA390CE7C8980FCA4F3" resultMap="AnonymousStructure_BEBB23DA1F8B8BA390CE7C8980FCA4F3">
+SELECT `user_enrollment_failure_list`.`id` `T1_C1`,`user_enrollment_failure_list`.`created_time` `T1_C2`,`user_enrollment_failure_list`.`updated_time` `T1_C3`,`user_enrollment_failure_list`.`created_by` `T1_C4`,`user_enrollment_failure_list`.`updated_by` `T1_C5`,`user_enrollment_failure_list`.`activity_id` `T1_C6`,`user_enrollment_failure_list`.`user_name` `T1_C7`,`user_enrollment_failure_list`.`user_phone` `T1_C8`,`user_enrollment_failure_list`.`user_id_number` `T1_C9`,`user_enrollment_failure_list`.`dense_user_id_number` `T1_C10`,`user_enrollment_failure_list`.`dense_user_name` `T1_C11`,`user_enrollment_failure_list`.`dense_phone` `T1_C12` FROM `user_enrollment_failure_list` 
+<if test=" 1==1 or aesPhone!=null or ( userEnrollmentFaulure!=null and userEnrollmentFaulure.activityId!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( userEnrollmentFaulure!=null and userEnrollmentFaulure.activityId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment_failure_list`.`activity_id` = #{userEnrollmentFaulure.activityId} 
+</trim> 
+</if> 
+<if test=" 1==1 and aesPhone!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_enrollment_failure_list`.`user_phone` = #{aesPhone} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

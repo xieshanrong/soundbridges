@@ -1,16 +1,20 @@
 package com.defaulttenant.soundbridges.domain.entities; 
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect; 
-import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import com.defaulttenant.soundbridges.annotation.Label; 
 import com.defaulttenant.soundbridges.config.DateTimeFormatConfiguration; 
-import java.time.ZonedDateTime; 
-import com.defaulttenant.soundbridges.domain.enumeration.SelfDirectedPracticeTypeEnum; 
+import com.defaulttenant.soundbridges.domain.enumeration.ArticleTypeEnum; 
 import com.defaulttenant.soundbridges.domain.enumeration.PhraseTypeEnum; 
-import javax.validation.constraints.NotNull; 
-import com.fasterxml.jackson.annotation.JsonFormat; 
+import com.defaulttenant.soundbridges.domain.enumeration.SelfDirectedPracticeTypeEnum; 
+import com.defaulttenant.soundbridges.domain.enumeration.SentenceTypeEnum; 
 import com.defaulttenant.soundbridges.domain.enumeration.TemplateEnabledEnumEnum; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
+import com.fasterxml.jackson.annotation.JsonFormat; 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
+import java.time.ZonedDateTime; 
+import java.util.ArrayList; 
+import java.util.List; 
+import javax.validation.constraints.NotNull; 
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
@@ -57,6 +61,21 @@ public class SelfDirectedPracticeConfigEntity {
 
     @Label("词组类型")
     public PhraseTypeEnum phraseType;
+
+    @Label("句子类型")
+    public SentenceTypeEnum sentenceType;
+
+    @Label("文章类型")
+    public ArticleTypeEnum articleType;
+
+    @Label("标题")
+    public String title;
+
+    @Label("内容")
+    public String content;
+
+    @Label("古诗内容列表")
+    public List<String> poemContentList = new ArrayList<>();
 
     public Long getId() {
         return id;
@@ -160,6 +179,46 @@ public class SelfDirectedPracticeConfigEntity {
 
     public void setPhraseType(PhraseTypeEnum phraseType) {
         this.phraseType = phraseType; 
+    } 
+
+    public SentenceTypeEnum getSentenceType() {
+        return sentenceType;
+    } 
+
+    public void setSentenceType(SentenceTypeEnum sentenceType) {
+        this.sentenceType = sentenceType; 
+    } 
+
+    public ArticleTypeEnum getArticleType() {
+        return articleType;
+    } 
+
+    public void setArticleType(ArticleTypeEnum articleType) {
+        this.articleType = articleType; 
+    } 
+
+    public String getTitle() {
+        return title;
+    } 
+
+    public void setTitle(String title) {
+        this.title = title; 
+    } 
+
+    public String getContent() {
+        return content;
+    } 
+
+    public void setContent(String content) {
+        this.content = content; 
+    } 
+
+    public List<String> getPoemContentList() {
+        return poemContentList;
+    } 
+
+    public void setPoemContentList(List<String> poemContentList) {
+        this.poemContentList = poemContentList; 
     } 
 
 }

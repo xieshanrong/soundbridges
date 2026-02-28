@@ -1,16 +1,16 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPDepartment; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_F9E505C142A6B2F09987EA516634F5CD; 
+import com.defaulttenant.soundbridges.repository.LCAPGetDeptCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.repository.LCAPGetDeptCustomizeServiceMapper; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
 import org.slf4j.Logger; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPDepartment; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_FF3D47421C85AD91C2FDAE6821984202; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPGetDeptCustomizeService {
@@ -21,12 +21,12 @@ public class LCAPGetDeptCustomizeService {
     private LCAPGetDeptCustomizeServiceMapper lCAPGetDeptCustomizeServiceMapper;
 
     public LCAPDepartment lCAPGetDept(String deptId) {
-        List<AnonymousStructure_FF3D47421C85AD91C2FDAE6821984202> searchList = new ArrayList<>();
+        List<AnonymousStructure_F9E505C142A6B2F09987EA516634F5CD> searchList = new ArrayList<>();
         LCAPDepartment result = new LCAPDepartment();
-        if (CommonFunctionUtil.hasValue(deptId)) {
-            searchList = lCAPGetDeptCustomizeServiceMapper.getAnonymousStructure_FF3D47421C85AD91C2FDAE6821984202(deptId); 
-            if ((CommonFunctionUtil.length(searchList).compareTo(0L) > 0)) {
-                result = CommonFunctionUtil.listHead(searchList).lCAPDepartment; 
+        if (Buildins.function().hasValue(deptId)) {
+            searchList = lCAPGetDeptCustomizeServiceMapper.getAnonymousStructure_F9E505C142A6B2F09987EA516634F5CD(deptId); 
+            if ((Buildins.function().length(searchList).compareTo(0L) > 0)) {
+                result = Buildins.function().listHead(searchList).lCAPDepartment; 
             } else {
             } 
 

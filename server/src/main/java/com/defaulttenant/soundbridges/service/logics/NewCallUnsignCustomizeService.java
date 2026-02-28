@@ -1,29 +1,29 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import com.defaulttenant.soundbridges.domain.structure.apis.AtomicCapabilities.NewCallUnsignBodyStructure; 
-import com.defaulttenant.soundbridges.javalogic.SignService; 
-import com.netease.codewave.nasl.java.definition.error.InterfaceError; 
-import com.defaulttenant.soundbridges.integration.core.ClientContext; 
-import com.defaulttenant.soundbridges.javalogic.GetTraIdService; 
-import javax.annotation.Resource; 
-import com.defaulttenant.soundbridges.util.JacksonUtils; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
 import com.defaulttenant.soundbridges.config.AppAddrProperties; 
-import com.defaulttenant.soundbridges.domain.structure.apis.AtomicCapabilities.NewCallsubscriptOriginalDataStructure; 
-import com.defaulttenant.soundbridges.util.LogicCallUtils; 
-import com.defaulttenant.soundbridges.javalogic.TimestampService; 
-import org.springframework.http.HttpMethod; 
+import com.defaulttenant.soundbridges.config.Constants; 
 import com.defaulttenant.soundbridges.domain.structure.apis.AtomicCapabilities.ApiReturnOfNewCallTokenStructure; 
 import com.defaulttenant.soundbridges.domain.structure.apis.AtomicCapabilities.ApiReturnOfNewCallUnsignStructure; 
-import com.defaulttenant.soundbridges.util.LambdaParamWrapper; 
-import com.defaulttenant.soundbridges.javalogic.AesDecService; 
-import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.service.system.configuration.NaslConfigurationComponent; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.apis.AtomicCapabilities.NewCallUnsignBodyStructure; 
+import com.defaulttenant.soundbridges.domain.structure.apis.AtomicCapabilities.NewCallsubscriptOriginalDataStructure; 
+import com.defaulttenant.soundbridges.integration.core.ClientContext; 
 import com.defaulttenant.soundbridges.integration.http.HttpCallRequest; 
+import com.defaulttenant.soundbridges.javalogic.AesDecService; 
+import com.defaulttenant.soundbridges.javalogic.GetTraIdService; 
+import com.defaulttenant.soundbridges.javalogic.SignService; 
+import com.defaulttenant.soundbridges.javalogic.TimestampService; 
+import com.defaulttenant.soundbridges.service.system.configuration.NaslConfigurationComponent; 
+import com.defaulttenant.soundbridges.util.JacksonUtils; 
+import com.defaulttenant.soundbridges.util.LambdaParamWrapper; 
+import com.defaulttenant.soundbridges.util.LogicCallUtils; 
+import com.netease.codewave.nasl.java.definition.error.InterfaceError; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import javax.annotation.Resource; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.http.HttpMethod; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class NewCallUnsignCustomizeService {
@@ -68,14 +68,14 @@ public class NewCallUnsignCustomizeService {
         ApiReturnOfNewCallUnsignStructure result = new ApiReturnOfNewCallUnsignStructure();
         tokenRes = newCallTokenCustomizeService.newCallToken(); 
         decPh = aesDecService.aesDec(ph); 
-        if (CommonFunctionUtil.hasValue(tokenRes.rspData.data.access_token)) {
+        if (Buildins.function().hasValue(tokenRes.rspData.data.access_token)) {
             apid.param = naslConfigurationComponent.getCustomConfig("newCallApId"); 
             appid.param = naslConfigurationComponent.getCustomConfig("newCallAppId"); 
             appkey = naslConfigurationComponent.getCustomConfig("newCallAppKey"); 
             token = tokenRes.rspData.data.access_token; 
             traceId.param = getTraIdService.getTraId(); 
             timestr.param = timestampService.timestamp(); 
-            originalData.number = new StringBuilder().append(CommonFunctionUtil.toString("86")).append(CommonFunctionUtil.toString(decPh)).toString(); 
+            originalData.number = new StringBuilder().append(Buildins.function().toString("86")).append(Buildins.function().toString(decPh)).toString(); 
             originalData.token = token; 
 
             originalStr = JacksonUtils.toJson(originalData); 
@@ -94,7 +94,7 @@ public class NewCallUnsignCustomizeService {
                 } 
 
             } 
-            LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("手机号为：")).append(CommonFunctionUtil.toString(ph)).append(CommonFunctionUtil.toString("，取消订阅结果：")).append(CommonFunctionUtil.toString(JacksonUtils.toJson(result))).toString()));
+            LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("手机号为：")).append(Buildins.function().toString(ph)).append(Buildins.function().toString("，取消订阅结果：")).append(Buildins.function().toString(JacksonUtils.toJson(result))).toString()));
         } else {
         } 
 

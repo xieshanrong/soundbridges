@@ -1,16 +1,16 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPUser; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C; 
+import com.defaulttenant.soundbridges.repository.LCAPGetUserByUserIdsCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_47C167E7217746A55100F50A57F637C0; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPUser; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.repository.LCAPGetUserByUserIdsCustomizeServiceMapper; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPGetUserByUserIdsCustomizeService {
@@ -21,21 +21,21 @@ public class LCAPGetUserByUserIdsCustomizeService {
     private LCAPGetUserByUserIdsCustomizeServiceMapper lCAPGetUserByUserIdsCustomizeServiceMapper;
 
     public List<LCAPUser> lCAPGetUserByUserIds(List<String> userIds) {
-        List<AnonymousStructure_47C167E7217746A55100F50A57F637C0> search = new ArrayList<>();
+        List<AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C> search = new ArrayList<>();
         List<LCAPUser> result = new ArrayList<>();
-        if (CommonFunctionUtil.hasValue(userIds)) {
-            search = lCAPGetUserByUserIdsCustomizeServiceMapper.getAnonymousStructure_47C167E7217746A55100F50A57F637C0(userIds); 
-            if (CommonFunctionUtil.hasValue(search)) {
-                result = CommonFunctionUtil.listTransform(search, (item) -> item.lCAPUser); 
+        if (Buildins.function().hasValue(userIds)) {
+            search = lCAPGetUserByUserIdsCustomizeServiceMapper.getAnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C(userIds); 
+            if (Buildins.function().hasValue(search)) {
+                result = Buildins.function().listTransform(search, (item) -> item.lCAPUser); 
             } else {
-                result = CommonFunctionUtil.New(List.class); 
+                result = Buildins.function().New(List.class); 
             } 
 
         } else {
-            result = CommonFunctionUtil.New(List.class); 
+            result = Buildins.function().New(List.class); 
         } 
 
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("调用LCAPGetUserByUserIds：")).append(CommonFunctionUtil.toString(result)).toString()));
+        LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("调用LCAPGetUserByUserIds：")).append(Buildins.function().toString(result)).toString()));
         return result;
     } 
 

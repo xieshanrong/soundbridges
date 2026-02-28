@@ -1,19 +1,19 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import java.util.ArrayList; 
-import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPUserDeptMapping; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import java.util.Arrays; 
-import org.slf4j.Logger; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPDepartment; 
-import com.defaulttenant.soundbridges.service.entities.LCAPDepartmentService; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import org.slf4j.LoggerFactory; 
 import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPDepartment; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPUserDeptMapping; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A4435D91E046C17D35D7B07D19FAA844; 
+import com.defaulttenant.soundbridges.service.entities.LCAPDepartmentService; 
 import com.defaulttenant.soundbridges.service.entities.LCAPUserDeptMappingService; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import java.util.ArrayList; 
+import java.util.Arrays; 
+import java.util.List; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPUpdateDepartmentCustomizeService {
@@ -43,26 +43,26 @@ public class LCAPUpdateDepartmentCustomizeService {
 
     public void lCAPUpdateDepartment(LCAPDepartment department, String oldDeptId, String oldParentDeptId) {
         List<LCAPDepartment> childDepts = new ArrayList<>();
-        List<AnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA> mappingList = new ArrayList<>();
+        List<AnonymousStructure_A4435D91E046C17D35D7B07D19FAA844> mappingList = new ArrayList<>();
         List<LCAPUserDeptMapping> updateMapping = new ArrayList<>();
         LCAPDepartment preDept = new LCAPDepartment();
         LCAPDepartment updatePreDept = new LCAPDepartment();
         List<LCAPDepartment> childAllList = new ArrayList<>();
         List<String> childAllDeptId = new ArrayList<>();
-        if (CommonFunctionUtil.hasValue(department.id)) {
-            if ((CommonFunctionUtil.equals(oldDeptId, department.parentDeptId))) {
+        if (Buildins.function().hasValue(department.id)) {
+            if ((Buildins.function().equals(oldDeptId, department.parentDeptId))) {
                 department.parentDeptId = oldParentDeptId; 
             } else {
             } 
 
             preDept = lCAPGetDeptCustomizeService.lCAPGetDept(department.parentDeptId); 
             childAllList = lCAPGetDeptsCustomizeService.lCAPGetDepts(oldDeptId).list; 
-            if (CommonFunctionUtil.hasValue(childAllList)) {
-                childAllDeptId = CommonFunctionUtil.listTransform(childAllList, (item) -> item.deptId); 
+            if (Buildins.function().hasValue(childAllList)) {
+                childAllDeptId = Buildins.function().listTransform(childAllList, (item) -> item.deptId); 
             } else {
             } 
 
-            if (CommonFunctionUtil.contains(childAllDeptId, preDept.deptId)) {
+            if (Buildins.function().contains(childAllDeptId, preDept.deptId)) {
                 updatePreDept = lCAPGetSecondParentDeptCustomizeService.lCAPGetSecondParentDept(preDept.deptId, oldDeptId); 
                 updatePreDept.parentDeptId = oldParentDeptId; 
                 lCAPDepartmentService.update(updatePreDept, Arrays.asList("id", "parentDeptId"));
@@ -70,13 +70,13 @@ public class LCAPUpdateDepartmentCustomizeService {
             } 
 
             lCAPDepartmentService.update(department, null);
-            if ((CommonFunctionUtil.equals(oldDeptId, department.deptId))) {
+            if ((Buildins.function().equals(oldDeptId, department.deptId))) {
                 return ;
             } else {
             } 
 
             childDepts = lCAPGetChildDeptsCustomizeService.lCAPGetChildDepts(oldDeptId).list; 
-            if (CommonFunctionUtil.hasValue(childDepts)) {
+            if (Buildins.function().hasValue(childDepts)) {
                 for (Long index = 0L; index < childDepts.size(); index++) {
                     LCAPDepartment item = childDepts.get(index.intValue());
                     item.parentDeptId = department.deptId; 
@@ -87,8 +87,8 @@ public class LCAPUpdateDepartmentCustomizeService {
             } 
 
             mappingList = lCAPGetDeptUsersCustomizeService.lCAPGetDeptUsers(oldDeptId, 1L, 999999999L).list; 
-            if (CommonFunctionUtil.hasValue(mappingList)) {
-                updateMapping = CommonFunctionUtil.listTransform(mappingList, (item) -> item.lCAPUserDeptMapping); 
+            if (Buildins.function().hasValue(mappingList)) {
+                updateMapping = Buildins.function().listTransform(mappingList, (item) -> item.lCAPUserDeptMapping); 
                 for (Long index = 0L; index < updateMapping.size(); index++) {
                     LCAPUserDeptMapping item = updateMapping.get(index.intValue());
                     item.deptId = department.deptId; 

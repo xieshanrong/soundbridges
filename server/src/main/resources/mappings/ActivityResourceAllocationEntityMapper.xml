@@ -1,0 +1,667 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated ActivityResourceAllocationEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.ActivityResourceAllocationEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.ActivityResourceAllocationEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="channel_code" jdbcType="VARCHAR" property="channelCode" />
+        <result column="sub_channel_code" jdbcType="VARCHAR" property="subChannelCode" />
+        <result column="sales_id" jdbcType="VARCHAR" property="salesId" />
+        <result column="sales_name" jdbcType="VARCHAR" property="salesName" />
+        <result column="amount" jdbcType="VARCHAR" property="amount" />
+        <result column="marketing_code" jdbcType="VARCHAR" property="marketingCode" />
+        <result column="prod_id" jdbcType="VARCHAR" property="prodId" />
+        <result column="prod_name" jdbcType="VARCHAR" property="prodName" />
+        <result column="is_use" jdbcType="VARCHAR" property="isUse" />
+        <result column="start_time" jdbcType="TIMESTAMP" property="startTime" />
+        <result column="end_time" jdbcType="TIMESTAMP" property="endTime" />
+        <result column="resource_type" jdbcType="VARCHAR" property="resourceType" />
+        <result column="resource_name" jdbcType="VARCHAR" property="resourceName" />
+        <result column="quantity" jdbcType="BIGINT" property="quantity" />
+        <result column="s_k_u_name" jdbcType="VARCHAR" property="sKUName" />
+        <result column="s_k_u_id" jdbcType="VARCHAR" property="sKUId" />
+        <result column="event_theme" jdbcType="VARCHAR" property="eventTheme" />
+        <result column="remaining_quantity" jdbcType="BIGINT" property="remainingQuantity" />
+        <result column="issued_quantity" jdbcType="BIGINT" property="issuedQuantity" />
+        <result column="version" jdbcType="BIGINT" property="version" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.ActivityResourceAllocationEntity"  >
+        INSERT INTO `activity_resource_allocation` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`channel_code`
+            ,`sub_channel_code`
+            ,`sales_id`
+            ,`sales_name`
+            ,`amount`
+            ,`marketing_code`
+            ,`prod_id`
+            ,`prod_name`
+            ,`is_use`
+            ,`start_time`
+            ,`end_time`
+            ,`resource_type`
+            ,`resource_name`
+            ,`quantity`
+            ,`s_k_u_name`
+            ,`s_k_u_id`
+            ,`event_theme`
+            ,`remaining_quantity`
+            ,`issued_quantity`
+            ,`version`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{channelCode,jdbcType=VARCHAR}
+            ,#{subChannelCode,jdbcType=VARCHAR}
+            ,#{salesId,jdbcType=VARCHAR}
+            ,#{salesName,jdbcType=VARCHAR}
+            ,#{amount,jdbcType=VARCHAR}
+            ,#{marketingCode,jdbcType=VARCHAR}
+            ,#{prodId,jdbcType=VARCHAR}
+            ,#{prodName,jdbcType=VARCHAR}
+            ,#{isUse,jdbcType=VARCHAR}
+            ,#{startTime,jdbcType=TIMESTAMP}
+            ,#{endTime,jdbcType=TIMESTAMP}
+            ,#{resourceType,jdbcType=VARCHAR}
+            ,#{resourceName,jdbcType=VARCHAR}
+            ,#{quantity,jdbcType=BIGINT}
+            ,#{sKUName,jdbcType=VARCHAR}
+            ,#{sKUId,jdbcType=VARCHAR}
+            ,#{eventTheme,jdbcType=VARCHAR}
+            ,#{remainingQuantity,jdbcType=BIGINT}
+            ,#{issuedQuantity,jdbcType=BIGINT}
+            ,#{version,jdbcType=BIGINT}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `activity_resource_allocation` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`channel_code`
+            ,`sub_channel_code`
+            ,`sales_id`
+            ,`sales_name`
+            ,`amount`
+            ,`marketing_code`
+            ,`prod_id`
+            ,`prod_name`
+            ,`is_use`
+            ,`start_time`
+            ,`end_time`
+            ,`resource_type`
+            ,`resource_name`
+            ,`quantity`
+            ,`s_k_u_name`
+            ,`s_k_u_id`
+            ,`event_theme`
+            ,`remaining_quantity`
+            ,`issued_quantity`
+            ,`version`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.channelCode,jdbcType=VARCHAR}
+            ,#{item.subChannelCode,jdbcType=VARCHAR}
+            ,#{item.salesId,jdbcType=VARCHAR}
+            ,#{item.salesName,jdbcType=VARCHAR}
+            ,#{item.amount,jdbcType=VARCHAR}
+            ,#{item.marketingCode,jdbcType=VARCHAR}
+            ,#{item.prodId,jdbcType=VARCHAR}
+            ,#{item.prodName,jdbcType=VARCHAR}
+            ,#{item.isUse,jdbcType=VARCHAR}
+            ,#{item.startTime,jdbcType=TIMESTAMP}
+            ,#{item.endTime,jdbcType=TIMESTAMP}
+            ,#{item.resourceType,jdbcType=VARCHAR}
+            ,#{item.resourceName,jdbcType=VARCHAR}
+            ,#{item.quantity,jdbcType=BIGINT}
+            ,#{item.sKUName,jdbcType=VARCHAR}
+            ,#{item.sKUId,jdbcType=VARCHAR}
+            ,#{item.eventTheme,jdbcType=VARCHAR}
+            ,#{item.remainingQuantity,jdbcType=BIGINT}
+            ,#{item.issuedQuantity,jdbcType=BIGINT}
+            ,#{item.version,jdbcType=BIGINT}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.ActivityResourceAllocationEntity" >
+        UPDATE `activity_resource_allocation`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('channelCode')">`channel_code` = #{bean.channelCode, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('subChannelCode')">`sub_channel_code` = #{bean.subChannelCode, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('salesId')">`sales_id` = #{bean.salesId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('salesName')">`sales_name` = #{bean.salesName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('amount')">`amount` = #{bean.amount, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('marketingCode')">`marketing_code` = #{bean.marketingCode, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('prodId')">`prod_id` = #{bean.prodId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('prodName')">`prod_name` = #{bean.prodName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isUse')">`is_use` = #{bean.isUse, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('startTime')">`start_time` = #{bean.startTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('endTime')">`end_time` = #{bean.endTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('resourceType')">`resource_type` = #{bean.resourceType, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('resourceName')">`resource_name` = #{bean.resourceName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('quantity')">`quantity` = #{bean.quantity, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('sKUName')">`s_k_u_name` = #{bean.sKUName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('sKUId')">`s_k_u_id` = #{bean.sKUId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('eventTheme')">`event_theme` = #{bean.eventTheme, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('remainingQuantity')">`remaining_quantity` = #{bean.remainingQuantity, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('issuedQuantity')">`issued_quantity` = #{bean.issuedQuantity, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('version')">`version` = #{bean.version, jdbcType= BIGINT},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.ActivityResourceAllocationEntity" >
+        UPDATE `activity_resource_allocation`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('channelCode')">
+                `channel_code` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.channelCode, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('subChannelCode')">
+                `sub_channel_code` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.subChannelCode, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('salesId')">
+                `sales_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.salesId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('salesName')">
+                `sales_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.salesName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('amount')">
+                `amount` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.amount, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('marketingCode')">
+                `marketing_code` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.marketingCode, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('prodId')">
+                `prod_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.prodId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('prodName')">
+                `prod_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.prodName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isUse')">
+                `is_use` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isUse, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('startTime')">
+                `start_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.startTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('endTime')">
+                `end_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.endTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('resourceType')">
+                `resource_type` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.resourceType, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('resourceName')">
+                `resource_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.resourceName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('quantity')">
+                `quantity` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.quantity, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('sKUName')">
+                `s_k_u_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.sKUName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('sKUId')">
+                `s_k_u_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.sKUId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('eventTheme')">
+                `event_theme` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.eventTheme, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('remainingQuantity')">
+                `remaining_quantity` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.remainingQuantity, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('issuedQuantity')">
+                `issued_quantity` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.issuedQuantity, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('version')">
+                `version` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.version, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `activity_resource_allocation` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `activity_resource_allocation` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `activity_resource_allocation`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'channelCode'">
+                    AND `channel_code` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'subChannelCode'">
+                    AND `sub_channel_code` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'salesId'">
+                    AND `sales_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'salesName'">
+                    AND `sales_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'amount'">
+                    AND `amount` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'marketingCode'">
+                    AND `marketing_code` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'prodId'">
+                    AND `prod_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'prodName'">
+                    AND `prod_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isUse'">
+                    AND `is_use` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'startTime'">
+                    AND `start_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'endTime'">
+                    AND `end_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'resourceType'">
+                    AND `resource_type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'resourceName'">
+                    AND `resource_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'quantity'">
+                    AND `quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'sKUName'">
+                    AND `s_k_u_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sKUId'">
+                    AND `s_k_u_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'eventTheme'">
+                    AND `event_theme` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'remainingQuantity'">
+                    AND `remaining_quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'issuedQuantity'">
+                    AND `issued_quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'version'">
+                    AND `version` = #{value, jdbcType=BIGINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `activity_resource_allocation` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'channelCode'">
+                    AND `channel_code` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'subChannelCode'">
+                    AND `sub_channel_code` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'salesId'">
+                    AND `sales_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'salesName'">
+                    AND `sales_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'amount'">
+                    AND `amount` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'marketingCode'">
+                    AND `marketing_code` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'prodId'">
+                    AND `prod_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'prodName'">
+                    AND `prod_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isUse'">
+                    AND `is_use` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'startTime'">
+                    AND `start_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'endTime'">
+                    AND `end_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'resourceType'">
+                    AND `resource_type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'resourceName'">
+                    AND `resource_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'quantity'">
+                    AND `quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'sKUName'">
+                    AND `s_k_u_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sKUId'">
+                    AND `s_k_u_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'eventTheme'">
+                    AND `event_theme` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'remainingQuantity'">
+                    AND `remaining_quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'issuedQuantity'">
+                    AND `issued_quantity` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'version'">
+                    AND `version` = #{value, jdbcType=BIGINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `activity_resource_allocation`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.ActivityResourceAllocationEntity">
+        INSERT INTO `activity_resource_allocation` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`channel_code`
+            ,`sub_channel_code`
+            ,`sales_id`
+            ,`sales_name`
+            ,`amount`
+            ,`marketing_code`
+            ,`prod_id`
+            ,`prod_name`
+            ,`is_use`
+            ,`start_time`
+            ,`end_time`
+            ,`resource_type`
+            ,`resource_name`
+            ,`quantity`
+            ,`s_k_u_name`
+            ,`s_k_u_id`
+            ,`event_theme`
+            ,`remaining_quantity`
+            ,`issued_quantity`
+            ,`version`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{channelCode,jdbcType=VARCHAR}
+            ,#{subChannelCode,jdbcType=VARCHAR}
+            ,#{salesId,jdbcType=VARCHAR}
+            ,#{salesName,jdbcType=VARCHAR}
+            ,#{amount,jdbcType=VARCHAR}
+            ,#{marketingCode,jdbcType=VARCHAR}
+            ,#{prodId,jdbcType=VARCHAR}
+            ,#{prodName,jdbcType=VARCHAR}
+            ,#{isUse,jdbcType=VARCHAR}
+            ,#{startTime,jdbcType=TIMESTAMP}
+            ,#{endTime,jdbcType=TIMESTAMP}
+            ,#{resourceType,jdbcType=VARCHAR}
+            ,#{resourceName,jdbcType=VARCHAR}
+            ,#{quantity,jdbcType=BIGINT}
+            ,#{sKUName,jdbcType=VARCHAR}
+            ,#{sKUId,jdbcType=VARCHAR}
+            ,#{eventTheme,jdbcType=VARCHAR}
+            ,#{remainingQuantity,jdbcType=BIGINT}
+            ,#{issuedQuantity,jdbcType=BIGINT}
+            ,#{version,jdbcType=BIGINT}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `activity_resource_allocation`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('channelCode')">`channel_code` = #{bean.channelCode, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('subChannelCode')">`sub_channel_code` = #{bean.subChannelCode, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('salesId')">`sales_id` = #{bean.salesId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('salesName')">`sales_name` = #{bean.salesName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('amount')">`amount` = #{bean.amount, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('marketingCode')">`marketing_code` = #{bean.marketingCode, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('prodId')">`prod_id` = #{bean.prodId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('prodName')">`prod_name` = #{bean.prodName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isUse')">`is_use` = #{bean.isUse, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('startTime')">`start_time` = #{bean.startTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('endTime')">`end_time` = #{bean.endTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('resourceType')">`resource_type` = #{bean.resourceType, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('resourceName')">`resource_name` = #{bean.resourceName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('quantity')">`quantity` = #{bean.quantity, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('sKUName')">`s_k_u_name` = #{bean.sKUName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('sKUId')">`s_k_u_id` = #{bean.sKUId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('eventTheme')">`event_theme` = #{bean.eventTheme, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('remainingQuantity')">`remaining_quantity` = #{bean.remainingQuantity, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('issuedQuantity')">`issued_quantity` = #{bean.issuedQuantity, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('version')">`version` = #{bean.version, jdbcType= BIGINT},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `activity_resource_allocation`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `activity_resource_allocation`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `activity_resource_allocation`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

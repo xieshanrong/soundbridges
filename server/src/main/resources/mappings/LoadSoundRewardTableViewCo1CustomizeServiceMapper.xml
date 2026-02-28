@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LoadSoundRewardTableViewCo1CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LoadSoundRewardTableViewCo1CustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_E92A14D0F246450D62B05758F4982B75" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_E92A14D0F246450D62B05758F4982B75">
+    <id column="T1_C1" property="soundReward.id"/>
+    <result column="T1_C2" property="soundReward.createdTime"/>
+    <result column="T1_C3" property="soundReward.updatedTime"/>
+    <result column="T1_C4" property="soundReward.createdBy"/>
+    <result column="T1_C5" property="soundReward.updatedBy"/>
+    <result column="T1_C6" property="soundReward.userId"/>
+    <result column="T1_C7" property="soundReward.taskId"/>
+    <result column="T1_C8" property="soundReward.receiveStatus"/>
+    <result column="T1_C9" property="soundReward.rewardTime"/>
+    <result column="T1_C10" property="soundReward.expireTime"/>
+    <result column="T1_C11" property="soundReward.amount"/>
+    <result column="T1_C12" property="soundReward.materialConfigId"/>
+    <result column="T1_C13" property="soundReward.materialId"/>
+</resultMap>
+
+<select id="getAnonymousStructure_E92A14D0F246450D62B05758F4982B75" resultMap="AnonymousStructure_E92A14D0F246450D62B05758F4982B75">
+SELECT `sound_reward`.`id` `T1_C1`,`sound_reward`.`created_time` `T1_C2`,`sound_reward`.`updated_time` `T1_C3`,`sound_reward`.`created_by` `T1_C4`,`sound_reward`.`updated_by` `T1_C5`,`sound_reward`.`user_id` `T1_C6`,`sound_reward`.`task_id` `T1_C7`,`sound_reward`.`receive_status` `T1_C8`,`sound_reward`.`reward_time` `T1_C9`,`sound_reward`.`expire_time` `T1_C10`,`sound_reward`.`amount` `T1_C11`,`sound_reward`.`material_config_id` `T1_C12`,`sound_reward`.`material_id` `T1_C13` FROM `sound_reward` 
+<if test=" 1==1 or EndTime!=null or StartTime!=null or ( filter!=null and filter.amount!=null ) or ( filter!=null and filter.expireTime!=null ) or ( filter!=null and filter.materialConfigId!=null ) or ( filter!=null and filter.materialId!=null ) or ( filter!=null and filter.receiveStatus!=null ) or ( filter!=null and filter.rewardTime!=null ) or ( filter!=null and filter.taskId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.amount!=null ) or ( filter!=null and filter.expireTime!=null ) or ( filter!=null and filter.materialConfigId!=null ) or ( filter!=null and filter.materialId!=null ) or ( filter!=null and filter.rewardTime!=null ) or ( filter!=null and filter.taskId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.amount!=null ) or ( filter!=null and filter.expireTime!=null ) or ( filter!=null and filter.materialConfigId!=null ) or ( filter!=null and filter.rewardTime!=null ) or ( filter!=null and filter.taskId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.amount!=null ) or ( filter!=null and filter.expireTime!=null ) or ( filter!=null and filter.rewardTime!=null ) or ( filter!=null and filter.taskId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.expireTime!=null ) or ( filter!=null and filter.rewardTime!=null ) or ( filter!=null and filter.taskId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.rewardTime!=null ) or ( filter!=null and filter.taskId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.taskId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`user_id` LIKE concat('%', concat(#{filter.userId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.taskId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`task_id` = #{filter.taskId} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.rewardTime!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`reward_time` = #{filter.rewardTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.expireTime!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`expire_time` = #{filter.expireTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.amount!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`amount` = #{filter.amount} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.materialConfigId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`material_config_id` LIKE concat('%', concat(#{filter.materialConfigId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.materialId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`material_id` LIKE concat('%', concat(#{filter.materialId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 or EndTime!=null or StartTime!=null or ( filter!=null and filter.receiveStatus!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or EndTime!=null or StartTime!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and StartTime!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`created_time` &gt;= #{StartTime} 
+</trim> 
+</if> 
+<if test=" 1==1 and EndTime!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`created_time` &lt;= #{EndTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.receiveStatus!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`receive_status` = #{filter.receiveStatus} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" sort!=null ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" sort!=null ">
+
+<trim  suffix=",">
+${sort} 
+<if test=" order!=null ">
+${@com.defaulttenant.soundbridges.util.SqlInjectCheckUtil@checkAscOrDesc(order)} 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and lcap_71860C77_page!=null and lcap_F7BD60B7_size!=null ">
+ LIMIT ${( lcap_F7BD60B7_size * ( lcap_71860C77_page - 1 ) )}, ${lcap_F7BD60B7_size} 
+</if>
+</select>
+
+<select id="countAnonymousStructure_E92A14D0F246450D62B05758F4982B75" resultType="java.lang.Long">
+SELECT COUNT(*) FROM `sound_reward` 
+<if test=" 1==1 or EndTime!=null or StartTime!=null or ( filter!=null and filter.amount!=null ) or ( filter!=null and filter.expireTime!=null ) or ( filter!=null and filter.materialConfigId!=null ) or ( filter!=null and filter.materialId!=null ) or ( filter!=null and filter.receiveStatus!=null ) or ( filter!=null and filter.rewardTime!=null ) or ( filter!=null and filter.taskId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.amount!=null ) or ( filter!=null and filter.expireTime!=null ) or ( filter!=null and filter.materialConfigId!=null ) or ( filter!=null and filter.materialId!=null ) or ( filter!=null and filter.rewardTime!=null ) or ( filter!=null and filter.taskId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.amount!=null ) or ( filter!=null and filter.expireTime!=null ) or ( filter!=null and filter.materialConfigId!=null ) or ( filter!=null and filter.rewardTime!=null ) or ( filter!=null and filter.taskId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.amount!=null ) or ( filter!=null and filter.expireTime!=null ) or ( filter!=null and filter.rewardTime!=null ) or ( filter!=null and filter.taskId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.expireTime!=null ) or ( filter!=null and filter.rewardTime!=null ) or ( filter!=null and filter.taskId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.rewardTime!=null ) or ( filter!=null and filter.taskId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.taskId!=null ) or ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`user_id` LIKE concat('%', concat(#{filter.userId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.taskId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`task_id` = #{filter.taskId} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.rewardTime!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`reward_time` = #{filter.rewardTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.expireTime!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`expire_time` = #{filter.expireTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.amount!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`amount` = #{filter.amount} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.materialConfigId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`material_config_id` LIKE concat('%', concat(#{filter.materialConfigId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.materialId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`material_id` LIKE concat('%', concat(#{filter.materialId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 or EndTime!=null or StartTime!=null or ( filter!=null and filter.receiveStatus!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or EndTime!=null or StartTime!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and StartTime!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`created_time` &gt;= #{StartTime} 
+</trim> 
+</if> 
+<if test=" 1==1 and EndTime!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`created_time` &lt;= #{EndTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.receiveStatus!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_reward`.`receive_status` = #{filter.receiveStatus} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

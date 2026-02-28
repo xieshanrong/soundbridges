@@ -12,21 +12,23 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.ArrayList;
-import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.http.ResponseEntity;
 import org.springframework.core.io.FileUrlResource;
+import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import com.defaulttenant.soundbridges.context.UserContext;
 import com.defaulttenant.soundbridges.domain.entities.LCAPUser;
 import com.defaulttenant.soundbridges.domain.enumeration.*;
+import com.defaulttenant.soundbridges.domain.enumeration.InsideUserTypeEnum;
 import com.defaulttenant.soundbridges.domain.enumeration.UserSourceEnumEnum;
 import com.defaulttenant.soundbridges.domain.enumeration.UserStatusEnumEnum;
 import com.defaulttenant.soundbridges.domain.structure.*;
@@ -39,9 +41,9 @@ import com.defaulttenant.soundbridges.service.dto.filters.logic.binary.matching.
 import com.defaulttenant.soundbridges.service.dto.filters.logic.unary.*;
 import com.defaulttenant.soundbridges.service.entities.AbstractService;
 import com.defaulttenant.soundbridges.service.entities.inner.RelationInnerService;
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil;
 import com.defaulttenant.soundbridges.util.ExcelUtil;
 import com.defaulttenant.soundbridges.util.SnowflakeIdWorker;
+import com.netease.codewave.nasl.java.tools.Buildins;
 import java.time.ZonedDateTime;
 /**
 * auto generate LCAPUserService ServiceImpl
@@ -50,9 +52,9 @@ import java.time.ZonedDateTime;
 */
 @Service
 public class LCAPUserService extends AbstractService {
-    @Resource
+    @Autowired
     private LCAPUserMapper mapper;
-    @Resource
+    @Autowired
     private RelationInnerService relationInnerService;
 
     private Map<String, String> entityFieldNameTitleMap = new LinkedHashMap<String, String>();
@@ -102,6 +104,12 @@ public class LCAPUserService extends AbstractService {
         entityFieldNameTitleMap.put("openid", "微信标识");
         entityFieldTitleNameMap.put("微信标识", "openid");
         entityFiledColumnNameMap.put("openid", "openid");
+        entityFieldNameTitleMap.put("proPictureUrl", "头像地址");
+        entityFieldTitleNameMap.put("头像地址", "proPictureUrl");
+        entityFiledColumnNameMap.put("proPictureUrl", "pro_picture_url");
+        entityFieldNameTitleMap.put("insideUser", "是否是内部用户");
+        entityFieldTitleNameMap.put("是否是内部用户", "insideUser");
+        entityFiledColumnNameMap.put("insideUser", "inside_user");
     }
 
     /**
@@ -111,7 +119,7 @@ public class LCAPUserService extends AbstractService {
         if (null == queryFilter) {
             queryFilter = new UnaryExpressionFilter();
         }
-        CommonFunctionUtil.preHandleQueryExpression(queryFilter, entityFiledColumnNameMap);
+        preHandleQueryExpression(queryFilter);
         return mapper.selectList(queryFilter);
     }
 
@@ -122,14 +130,14 @@ public class LCAPUserService extends AbstractService {
         if (null == queryFilter) {
             queryFilter = new UnaryExpressionFilter();
         }
-        CommonFunctionUtil.preHandleQueryExpression(queryFilter, entityFiledColumnNameMap);
+        preHandleQueryExpression(queryFilter);
         return mapper.count(queryFilter);
     }
 
     /**
     * auto gen export method
     **/
-    public ResponseEntity<org.springframework.core.io.Resource> export(AbstractQueryFilter queryFilter, String fields, HttpServletRequest request) {
+    public ResponseEntity<Resource> export(AbstractQueryFilter queryFilter, String fields, HttpServletRequest request) {
         try {
             Map<String, String> exportFieldMap = entityFieldNameTitleMap;
             if (fields != null && !"".equals(fields.trim())) {
@@ -141,7 +149,7 @@ public class LCAPUserService extends AbstractService {
 
             List<LCAPUser> data = list(queryFilter);
             String storeFilePath = ExcelUtil.write(data, LCAPUser.class, exportFieldMap);
-            org.springframework.core.io.Resource resource = null;
+            Resource resource = null;
             String contentType = null;
             resource = new FileUrlResource(storeFilePath);
             contentType = request.getServletContext().getMimeType(resource.getFile().getAbsolutePath());
@@ -186,6 +194,7 @@ public class LCAPUserService extends AbstractService {
         entity.setUserName(getOrDefault(entity.getUserName(), ""));
         entity.setStatus(getOrDefault(entity.getStatus(), UserStatusEnumEnum.FIELD_Normal));
         entity.setSource(getOrDefault(entity.getSource(), UserSourceEnumEnum.FIELD_Normal));
+        entity.setInsideUser(getOrDefault(entity.getInsideUser(), InsideUserTypeEnum.FIELD_0));
         entityValidate(entity, null);
         try {
             mapper.insert(entity);
@@ -215,6 +224,7 @@ public class LCAPUserService extends AbstractService {
             entity.setUserName(getOrDefault(entity.getUserName(), ""));
             entity.setStatus(getOrDefault(entity.getStatus(), UserStatusEnumEnum.FIELD_Normal));
             entity.setSource(getOrDefault(entity.getSource(), UserSourceEnumEnum.FIELD_Normal));
+            entity.setInsideUser(getOrDefault(entity.getInsideUser(), InsideUserTypeEnum.FIELD_0));
             entityValidate(entity, null);
             if (batchList.size() >= 100) {
                 mapper.batchInsert(batchList);
@@ -337,7 +347,7 @@ public class LCAPUserService extends AbstractService {
         AbstractQueryFilter inQueryFilter = new InQueryFilter()
             .left(new ColumnQueryFilter("LCAPUser", "lcap_user_49dec6", "id", "id"))
             .right(new ListLiteralQueryFilter(ids));
-        CommonFunctionUtil.preHandleQueryExpression(inQueryFilter, entityFiledColumnNameMap);
+        preHandleQueryExpression(inQueryFilter);
         List<LCAPUser>  entities = mapper.selectList(inQueryFilter);
         for (LCAPUser entity : entities) {
             relationInnerService.onDelete(entity);
@@ -392,6 +402,7 @@ public class LCAPUserService extends AbstractService {
                 entity.setUserName(getOrDefault(entity.getUserName(), ""));
                 entity.setStatus(getOrDefault(entity.getStatus(), UserStatusEnumEnum.FIELD_Normal));
                 entity.setSource(getOrDefault(entity.getSource(), UserSourceEnumEnum.FIELD_Normal));
+                entity.setInsideUser(getOrDefault(entity.getInsideUser(), InsideUserTypeEnum.FIELD_0));
                 entityValidate(entity, null);
                 mapper.createOrUpdate(entity);
             } else {
@@ -420,7 +431,7 @@ public class LCAPUserService extends AbstractService {
         if (null != updateFields && updateFields.size() == 1 &&  updateFields.contains("id")) {
             return 0;
         } else {
-            CommonFunctionUtil.preHandleQueryExpression(filter, entityFiledColumnNameMap);
+            preHandleQueryExpression(filter);
             entity.setUpdatedTime(ZonedDateTime.now(ZoneId.of("UTC")));
             entityValidate(entity, updateFields);
             return mapper.updateBy(entity, updateFields, filter);
@@ -436,7 +447,7 @@ public class LCAPUserService extends AbstractService {
             throw new HttpCodeException(400, ErrorCodeEnum.PARAM_REQUIRED.code, AbstractQueryFilter.class);
         }
 
-        CommonFunctionUtil.preHandleQueryExpression(filter, entityFiledColumnNameMap);
+        preHandleQueryExpression(filter);
         return mapper.deleteBy(filter);
     }
 
@@ -450,5 +461,23 @@ public class LCAPUserService extends AbstractService {
         if ((null == updateFields || updateFields.contains("source")) && null == entity.getSource()) {
             throw ErrorManager.ofDatabaseConstraintViolationError("属性source不能为空");
         }
+        if ((null == updateFields || updateFields.contains("proPictureUrl")) && null != entity.getProPictureUrl() && entity.getProPictureUrl().length() > 255L) {
+            throw ErrorManager.ofDatabaseConstraintViolationError("属性proPictureUrl长度不能超过255，当前值'" + entity.getProPictureUrl() + "'");
+        }
+    }
+
+    private void preHandleQueryExpression(AbstractQueryFilter filter) {
+        if (filter == null) {
+            return;
+        }
+        if (filter instanceof ColumnQueryFilter) {
+            String propertyName = ((ColumnQueryFilter) filter).getProperty().getName();
+            String columnName = entityFiledColumnNameMap.get(propertyName);
+            columnName = null == columnName ? propertyName : columnName;
+            ((ColumnQueryFilter) filter).setColumnName(columnName);
+            return;
+        }
+        preHandleQueryExpression(filter.getLeft());
+        preHandleQueryExpression(filter.getRight());
     }
 }

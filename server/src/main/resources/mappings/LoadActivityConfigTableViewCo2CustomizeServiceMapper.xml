@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LoadActivityConfigTableViewCo2CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LoadActivityConfigTableViewCo2CustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_209C26CB6D7D2328C933E2D41C590C32" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_209C26CB6D7D2328C933E2D41C590C32">
+    <id column="T1_C1" property="soundActivity.id"/>
+    <result column="T1_C2" property="soundActivity.createdTime"/>
+    <result column="T1_C3" property="soundActivity.updatedTime"/>
+    <result column="T1_C4" property="soundActivity.createdBy"/>
+    <result column="T1_C5" property="soundActivity.updatedBy"/>
+    <result column="T1_C6" property="soundActivity.title"/>
+    <result column="T1_C7" property="soundActivity.subtitle"/>
+    <result column="T1_C8" property="soundActivity.timeText"/>
+    <result column="T1_C9" property="soundActivity.startTime"/>
+    <result column="T1_C10" property="soundActivity.endTime"/>
+    <result column="T1_C11" property="soundActivity.promptRichText"/>
+    <result column="T1_C12" property="soundActivity.status"/>
+    <result column="T1_C13" property="soundActivity.endTimeText"/>
+    <result column="T1_C14" property="soundActivity.url"/>
+    <result column="T1_C15" property="soundActivity.registrationEndTime"/>
+    <result column="T1_C16" property="soundActivity.registrationStartTime"/>
+    <result column="T1_C17" property="soundActivity.eventPrivacyPolicy"/>
+    <result column="T1_C18" property="soundActivity.whitelistEnabled"/>
+</resultMap>
+
+<select id="getAnonymousStructure_209C26CB6D7D2328C933E2D41C590C32" resultMap="AnonymousStructure_209C26CB6D7D2328C933E2D41C590C32">
+SELECT `sound_activity`.`id` `T1_C1`,`sound_activity`.`created_time` `T1_C2`,`sound_activity`.`updated_time` `T1_C3`,`sound_activity`.`created_by` `T1_C4`,`sound_activity`.`updated_by` `T1_C5`,`sound_activity`.`title` `T1_C6`,`sound_activity`.`subtitle` `T1_C7`,`sound_activity`.`time_text` `T1_C8`,`sound_activity`.`start_time` `T1_C9`,`sound_activity`.`end_time` `T1_C10`,`sound_activity`.`prompt_rich_text` `T1_C11`,`sound_activity`.`status` `T1_C12`,`sound_activity`.`end_time_text` `T1_C13`,`sound_activity`.`url` `T1_C14`,`sound_activity`.`registration_end_time` `T1_C15`,`sound_activity`.`registration_start_time` `T1_C16`,`sound_activity`.`event_privacy_policy` `T1_C17`,`sound_activity`.`whitelist_enabled` `T1_C18` FROM `sound_activity` 
+<if test=" 1==1 or ( filter!=null and filter.endTime!=null ) or ( filter!=null and filter.promptRichText!=null ) or ( filter!=null and filter.startTime!=null ) or ( filter!=null and filter.status!=null ) or ( filter!=null and filter.subtitle!=null ) or ( filter!=null and filter.timeText!=null ) or ( filter!=null and filter.title!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.endTime!=null ) or ( filter!=null and filter.promptRichText!=null ) or ( filter!=null and filter.startTime!=null ) or ( filter!=null and filter.subtitle!=null ) or ( filter!=null and filter.timeText!=null ) or ( filter!=null and filter.title!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.endTime!=null ) or ( filter!=null and filter.startTime!=null ) or ( filter!=null and filter.subtitle!=null ) or ( filter!=null and filter.timeText!=null ) or ( filter!=null and filter.title!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.startTime!=null ) or ( filter!=null and filter.subtitle!=null ) or ( filter!=null and filter.timeText!=null ) or ( filter!=null and filter.title!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.subtitle!=null ) or ( filter!=null and filter.timeText!=null ) or ( filter!=null and filter.title!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.subtitle!=null ) or ( filter!=null and filter.title!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.title!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`title` LIKE concat('%', concat(#{filter.title, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.subtitle!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`subtitle` LIKE concat('%', concat(#{filter.subtitle, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.timeText!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`time_text` LIKE concat('%', concat(#{filter.timeText, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.startTime!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`start_time` = #{filter.startTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.endTime!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`end_time` = #{filter.endTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.promptRichText!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`prompt_rich_text` LIKE concat('%', concat(#{filter.promptRichText, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.status!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`status` = #{filter.status} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" sort!=null ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" sort!=null ">
+
+<trim  suffix=",">
+${sort} 
+<if test=" order!=null ">
+${@com.defaulttenant.soundbridges.util.SqlInjectCheckUtil@checkAscOrDesc(order)} 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and lcap_71860C77_page!=null and lcap_F7BD60B7_size!=null ">
+ LIMIT ${( lcap_F7BD60B7_size * ( lcap_71860C77_page - 1 ) )}, ${lcap_F7BD60B7_size} 
+</if>
+</select>
+
+<select id="countAnonymousStructure_209C26CB6D7D2328C933E2D41C590C32" resultType="java.lang.Long">
+SELECT COUNT(*) FROM `sound_activity` 
+<if test=" 1==1 or ( filter!=null and filter.endTime!=null ) or ( filter!=null and filter.promptRichText!=null ) or ( filter!=null and filter.startTime!=null ) or ( filter!=null and filter.status!=null ) or ( filter!=null and filter.subtitle!=null ) or ( filter!=null and filter.timeText!=null ) or ( filter!=null and filter.title!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.endTime!=null ) or ( filter!=null and filter.promptRichText!=null ) or ( filter!=null and filter.startTime!=null ) or ( filter!=null and filter.subtitle!=null ) or ( filter!=null and filter.timeText!=null ) or ( filter!=null and filter.title!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.endTime!=null ) or ( filter!=null and filter.startTime!=null ) or ( filter!=null and filter.subtitle!=null ) or ( filter!=null and filter.timeText!=null ) or ( filter!=null and filter.title!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.startTime!=null ) or ( filter!=null and filter.subtitle!=null ) or ( filter!=null and filter.timeText!=null ) or ( filter!=null and filter.title!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.subtitle!=null ) or ( filter!=null and filter.timeText!=null ) or ( filter!=null and filter.title!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.subtitle!=null ) or ( filter!=null and filter.title!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.title!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`title` LIKE concat('%', concat(#{filter.title, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.subtitle!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`subtitle` LIKE concat('%', concat(#{filter.subtitle, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.timeText!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`time_text` LIKE concat('%', concat(#{filter.timeText, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.startTime!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`start_time` = #{filter.startTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.endTime!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`end_time` = #{filter.endTime} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.promptRichText!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`prompt_rich_text` LIKE concat('%', concat(#{filter.promptRichText, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.status!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`status` = #{filter.status} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

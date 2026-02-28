@@ -1,17 +1,18 @@
 package com.defaulttenant.soundbridges.domain.enumeration; 
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
 import com.fasterxml.jackson.annotation.JsonValue; 
-import com.fasterxml.jackson.databind.JsonDeserializer; 
-import com.fasterxml.jackson.databind.DeserializationContext; 
 import com.fasterxml.jackson.core.JsonParser; 
+import com.fasterxml.jackson.databind.DeserializationContext; 
+import com.fasterxml.jackson.databind.JsonDeserializer; 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum; 
 
 @JsonDeserialize(using = PinyinTypeEnum.PinyinTypeEnumDeserializer.class)
 public enum PinyinTypeEnum implements BaseEnum<PinyinTypeEnum, String>{
 
     FIELD_0("0", "声母"),
 
-    FIELD_1("1", "韵母"),; 
+    FIELD_1("1", "韵母"); 
 
     public final String code;
 

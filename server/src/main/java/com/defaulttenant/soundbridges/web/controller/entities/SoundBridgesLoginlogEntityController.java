@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Arrays;
 import java.math.BigDecimal;
-import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 
 import com.defaulttenant.soundbridges.domain.PageOf;
@@ -41,10 +41,32 @@ import com.defaulttenant.soundbridges.web.ApiReturn;
 */
 @RestController
 public class SoundBridgesLoginlogEntityController {
-    @Resource
+    @Autowired
     private SoundBridgesLoginlogEntityService service;
 
 
+
+    /**
+    * auto gen create method
+    **/
+    @PostMapping("/api/sound-bridges-loginlog")
+    public ApiReturn<SoundBridgesLoginlogEntity> create(@RequestBody SoundBridgesLoginlogEntity body) {
+        return ApiReturn.of(service.create(body));
+    }
+
+    /**
+    * auto gen update method
+    **/
+    @PutMapping("/api/sound-bridges-loginlog")
+    public ApiReturn<SoundBridgesLoginlogEntity> update(@RequestBody EntityFilter filter) {
+        if (filter == null || filter.getEntity() == null) {
+            throw new HttpCodeException(400, ErrorCodeEnum.PARAM_REQUIRED.code, "");
+        }
+        Map map = filter.getEntity();
+        SoundBridgesLoginlogEntity entity = JacksonUtils.fromJson(map, SoundBridgesLoginlogEntity.class);
+        List<String> updateFields = filter.getProperties();
+        return ApiReturn.of(service.update(entity, updateFields));
+    }
 
 
     /**

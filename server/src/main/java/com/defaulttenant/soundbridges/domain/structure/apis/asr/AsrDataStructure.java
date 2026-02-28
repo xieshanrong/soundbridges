@@ -10,6 +10,8 @@ public class AsrDataStructure {
 
     public String content;
 
+    public String engineId;
+
     public String getFilename() {
         return filename;
     } 
@@ -24,6 +26,14 @@ public class AsrDataStructure {
 
     public void setContent(String content) {
         this.content = content; 
+    } 
+
+    public String getEngineId() {
+        return engineId;
+    } 
+
+    public void setEngineId(String engineId) {
+        this.engineId = engineId; 
     } 
 
 }

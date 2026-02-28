@@ -1,15 +1,16 @@
 package com.defaulttenant.soundbridges.domain.entities; 
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect; 
-import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import com.defaulttenant.soundbridges.annotation.Label; 
 import com.defaulttenant.soundbridges.config.DateTimeFormatConfiguration; 
-import com.defaulttenant.soundbridges.domain.enumeration.UserStatusEnumEnum; 
-import java.time.ZonedDateTime; 
+import com.defaulttenant.soundbridges.domain.enumeration.InsideUserTypeEnum; 
 import com.defaulttenant.soundbridges.domain.enumeration.UserSourceEnumEnum; 
-import javax.validation.constraints.NotNull; 
+import com.defaulttenant.soundbridges.domain.enumeration.UserStatusEnumEnum; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
 import com.fasterxml.jackson.annotation.JsonFormat; 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
+import java.time.ZonedDateTime; 
+import javax.validation.constraints.NotNull; 
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
@@ -62,6 +63,12 @@ public class LCAPUser {
 
     @Label("微信标识")
     public String openid;
+
+    @Label("头像地址")
+    public String proPictureUrl;
+
+    @Label("是否是内部用户")
+    public InsideUserTypeEnum insideUser = InsideUserTypeEnum.FIELD_0;
 
     public Long getId() {
         return id;
@@ -173,6 +180,22 @@ public class LCAPUser {
 
     public void setOpenid(String openid) {
         this.openid = openid; 
+    } 
+
+    public String getProPictureUrl() {
+        return proPictureUrl;
+    } 
+
+    public void setProPictureUrl(String proPictureUrl) {
+        this.proPictureUrl = proPictureUrl; 
+    } 
+
+    public InsideUserTypeEnum getInsideUser() {
+        return insideUser;
+    } 
+
+    public void setInsideUser(InsideUserTypeEnum insideUser) {
+        this.insideUser = insideUser; 
     } 
 
 }

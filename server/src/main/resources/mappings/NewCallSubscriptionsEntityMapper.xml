@@ -13,6 +13,8 @@
         <result column="phone_str" jdbcType="VARCHAR" property="phoneStr" />
         <result column="open_time" jdbcType="TIMESTAMP" property="openTime" />
         <result column="open_status_str" jdbcType="VARCHAR" property="openStatusStr" />
+        <result column="expiration_date" jdbcType="VARCHAR" property="expirationDate" />
+        <result column="direction" jdbcType="BIGINT" property="direction" />
     </resultMap>
 
     <!--
@@ -30,6 +32,8 @@
             ,`phone_str`
             ,`open_time`
             ,`open_status_str`
+            ,`expiration_date`
+            ,`direction`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -40,6 +44,8 @@
             ,#{phoneStr,jdbcType=VARCHAR}
             ,#{openTime,jdbcType=TIMESTAMP}
             ,#{openStatusStr,jdbcType=VARCHAR}
+            ,#{expirationDate,jdbcType=VARCHAR}
+            ,#{direction,jdbcType=BIGINT}
         )
     </insert>
 
@@ -53,6 +59,8 @@
             ,`phone_str`
             ,`open_time`
             ,`open_status_str`
+            ,`expiration_date`
+            ,`direction`
         )
         VALUES
         <foreach collection="list" item="item" index="index" separator=",">
@@ -65,6 +73,8 @@
             ,#{item.phoneStr,jdbcType=VARCHAR}
             ,#{item.openTime,jdbcType=TIMESTAMP}
             ,#{item.openStatusStr,jdbcType=VARCHAR}
+            ,#{item.expirationDate,jdbcType=VARCHAR}
+            ,#{item.direction,jdbcType=BIGINT}
          )
         </foreach>
     </insert>
@@ -79,6 +89,8 @@
             <if test="updateFields == null or updateFields.contains('phoneStr')">`phone_str` = #{bean.phoneStr, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('openTime')">`open_time` = #{bean.openTime, jdbcType= TIMESTAMP},</if>
             <if test="updateFields == null or updateFields.contains('openStatusStr')">`open_status_str` = #{bean.openStatusStr, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('expirationDate')">`expiration_date` = #{bean.expirationDate, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('direction')">`direction` = #{bean.direction, jdbcType= BIGINT},</if>
         </set>
         where `id` = #{bean.id}
     </update>
@@ -135,6 +147,20 @@
                 </foreach>
                 END,
             </if>
+            <if test="updateFields == null or updateFields.contains('expirationDate')">
+                `expiration_date` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.expirationDate, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('direction')">
+                `direction` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.direction, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
         </set>
         where `id` in
         <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
@@ -183,6 +209,12 @@
                 <when test="property == 'openStatusStr'">
                     AND `open_status_str` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'expirationDate'">
+                    AND `expiration_date` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'direction'">
+                    AND `direction` = #{value, jdbcType=BIGINT}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -218,6 +250,12 @@
                 <when test="property == 'openStatusStr'">
                     AND `open_status_str` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'expirationDate'">
+                    AND `expiration_date` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'direction'">
+                    AND `direction` = #{value, jdbcType=BIGINT}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -243,6 +281,8 @@
             ,`phone_str`
             ,`open_time`
             ,`open_status_str`
+            ,`expiration_date`
+            ,`direction`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -253,6 +293,8 @@
             ,#{phoneStr,jdbcType=VARCHAR}
             ,#{openTime,jdbcType=TIMESTAMP}
             ,#{openStatusStr,jdbcType=VARCHAR}
+            ,#{expirationDate,jdbcType=VARCHAR}
+            ,#{direction,jdbcType=BIGINT}
         )
     </insert>
 
@@ -267,6 +309,8 @@
         <if test="updateFields == null or updateFields.contains('phoneStr')">`phone_str` = #{bean.phoneStr, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('openTime')">`open_time` = #{bean.openTime, jdbcType= TIMESTAMP},</if>
         <if test="updateFields == null or updateFields.contains('openStatusStr')">`open_status_str` = #{bean.openStatusStr, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('expirationDate')">`expiration_date` = #{bean.expirationDate, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('direction')">`direction` = #{bean.direction, jdbcType= BIGINT},</if>
         </set>
         where ${filter.sql("mysql")} 
 

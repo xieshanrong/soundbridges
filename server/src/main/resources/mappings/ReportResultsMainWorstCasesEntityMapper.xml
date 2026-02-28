@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated ReportResultsMainWorstCasesEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.ReportResultsMainWorstCasesEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.ReportResultsMainWorstCasesEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="report_results_main_id" jdbcType="BIGINT" property="reportResultsMainId" />
+        <result column="dimension" jdbcType="VARCHAR" property="dimension" />
+        <result column="description" jdbcType="VARCHAR" property="description" />
+        <result column="score" jdbcType="DECIMAL" property="score" />
+        <result column="char1" jdbcType="VARCHAR" property="char1" />
+        <result column="target" jdbcType="VARCHAR" property="target" />
+        <result column="recognized" jdbcType="VARCHAR" property="recognized" />
+        <result column="file1" jdbcType="VARCHAR" property="file1" />
+        <result column="text" jdbcType="VARCHAR" property="text" />
+        <result column="recognized_text" jdbcType="VARCHAR" property="recognized_text" />
+        <result column="char_index" jdbcType="BIGINT" property="char_index" />
+        <result column="voice_evaluation_detailed_id" jdbcType="BIGINT" property="voiceEvaluationDetailedId" />
+        <result column="description_a_i" jdbcType="VARCHAR" property="descriptionAI" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.ReportResultsMainWorstCasesEntity"  >
+        INSERT INTO `report_results_main_worst_cases` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`report_results_main_id`
+            ,`dimension`
+            ,`description`
+            ,`score`
+            ,`char1`
+            ,`target`
+            ,`recognized`
+            ,`file1`
+            ,`text`
+            ,`recognized_text`
+            ,`char_index`
+            ,`voice_evaluation_detailed_id`
+            ,`description_a_i`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{reportResultsMainId,jdbcType=BIGINT}
+            ,#{dimension,jdbcType=VARCHAR}
+            ,#{description,jdbcType=VARCHAR}
+            ,#{score,jdbcType=DECIMAL}
+            ,#{char1,jdbcType=VARCHAR}
+            ,#{target,jdbcType=VARCHAR}
+            ,#{recognized,jdbcType=VARCHAR}
+            ,#{file1,jdbcType=VARCHAR}
+            ,#{text,jdbcType=VARCHAR}
+            ,#{recognized_text,jdbcType=VARCHAR}
+            ,#{char_index,jdbcType=BIGINT}
+            ,#{voiceEvaluationDetailedId,jdbcType=BIGINT}
+            ,#{descriptionAI,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `report_results_main_worst_cases` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`report_results_main_id`
+            ,`dimension`
+            ,`description`
+            ,`score`
+            ,`char1`
+            ,`target`
+            ,`recognized`
+            ,`file1`
+            ,`text`
+            ,`recognized_text`
+            ,`char_index`
+            ,`voice_evaluation_detailed_id`
+            ,`description_a_i`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.reportResultsMainId,jdbcType=BIGINT}
+            ,#{item.dimension,jdbcType=VARCHAR}
+            ,#{item.description,jdbcType=VARCHAR}
+            ,#{item.score,jdbcType=DECIMAL}
+            ,#{item.char1,jdbcType=VARCHAR}
+            ,#{item.target,jdbcType=VARCHAR}
+            ,#{item.recognized,jdbcType=VARCHAR}
+            ,#{item.file1,jdbcType=VARCHAR}
+            ,#{item.text,jdbcType=VARCHAR}
+            ,#{item.recognized_text,jdbcType=VARCHAR}
+            ,#{item.char_index,jdbcType=BIGINT}
+            ,#{item.voiceEvaluationDetailedId,jdbcType=BIGINT}
+            ,#{item.descriptionAI,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.ReportResultsMainWorstCasesEntity" >
+        UPDATE `report_results_main_worst_cases`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('reportResultsMainId')">`report_results_main_id` = #{bean.reportResultsMainId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('dimension')">`dimension` = #{bean.dimension, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('description')">`description` = #{bean.description, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('score')">`score` = #{bean.score, jdbcType= DECIMAL},</if>
+            <if test="updateFields == null or updateFields.contains('char1')">`char1` = #{bean.char1, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('target')">`target` = #{bean.target, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('recognized')">`recognized` = #{bean.recognized, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('file1')">`file1` = #{bean.file1, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('text')">`text` = #{bean.text, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('recognized_text')">`recognized_text` = #{bean.recognized_text, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('char_index')">`char_index` = #{bean.char_index, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('voiceEvaluationDetailedId')">`voice_evaluation_detailed_id` = #{bean.voiceEvaluationDetailedId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('descriptionAI')">`description_a_i` = #{bean.descriptionAI, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.ReportResultsMainWorstCasesEntity" >
+        UPDATE `report_results_main_worst_cases`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('reportResultsMainId')">
+                `report_results_main_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.reportResultsMainId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('dimension')">
+                `dimension` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.dimension, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('description')">
+                `description` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.description, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('score')">
+                `score` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.score, jdbcType=DECIMAL}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('char1')">
+                `char1` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.char1, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('target')">
+                `target` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.target, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('recognized')">
+                `recognized` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.recognized, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('file1')">
+                `file1` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.file1, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('text')">
+                `text` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.text, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('recognized_text')">
+                `recognized_text` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.recognized_text, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('char_index')">
+                `char_index` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.char_index, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('voiceEvaluationDetailedId')">
+                `voice_evaluation_detailed_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.voiceEvaluationDetailedId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('descriptionAI')">
+                `description_a_i` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.descriptionAI, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `report_results_main_worst_cases` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `report_results_main_worst_cases` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `report_results_main_worst_cases`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'reportResultsMainId'">
+                    AND `report_results_main_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'dimension'">
+                    AND `dimension` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'description'">
+                    AND `description` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'score'">
+                    AND `score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'char1'">
+                    AND `char1` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'target'">
+                    AND `target` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'recognized'">
+                    AND `recognized` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'file1'">
+                    AND `file1` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'text'">
+                    AND `text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'recognized_text'">
+                    AND `recognized_text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'char_index'">
+                    AND `char_index` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'voiceEvaluationDetailedId'">
+                    AND `voice_evaluation_detailed_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'descriptionAI'">
+                    AND `description_a_i` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `report_results_main_worst_cases` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'reportResultsMainId'">
+                    AND `report_results_main_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'dimension'">
+                    AND `dimension` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'description'">
+                    AND `description` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'score'">
+                    AND `score` = #{value, jdbcType=DECIMAL}
+                </when>
+                <when test="property == 'char1'">
+                    AND `char1` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'target'">
+                    AND `target` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'recognized'">
+                    AND `recognized` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'file1'">
+                    AND `file1` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'text'">
+                    AND `text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'recognized_text'">
+                    AND `recognized_text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'char_index'">
+                    AND `char_index` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'voiceEvaluationDetailedId'">
+                    AND `voice_evaluation_detailed_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'descriptionAI'">
+                    AND `description_a_i` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `report_results_main_worst_cases`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.ReportResultsMainWorstCasesEntity">
+        INSERT INTO `report_results_main_worst_cases` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`report_results_main_id`
+            ,`dimension`
+            ,`description`
+            ,`score`
+            ,`char1`
+            ,`target`
+            ,`recognized`
+            ,`file1`
+            ,`text`
+            ,`recognized_text`
+            ,`char_index`
+            ,`voice_evaluation_detailed_id`
+            ,`description_a_i`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{reportResultsMainId,jdbcType=BIGINT}
+            ,#{dimension,jdbcType=VARCHAR}
+            ,#{description,jdbcType=VARCHAR}
+            ,#{score,jdbcType=DECIMAL}
+            ,#{char1,jdbcType=VARCHAR}
+            ,#{target,jdbcType=VARCHAR}
+            ,#{recognized,jdbcType=VARCHAR}
+            ,#{file1,jdbcType=VARCHAR}
+            ,#{text,jdbcType=VARCHAR}
+            ,#{recognized_text,jdbcType=VARCHAR}
+            ,#{char_index,jdbcType=BIGINT}
+            ,#{voiceEvaluationDetailedId,jdbcType=BIGINT}
+            ,#{descriptionAI,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `report_results_main_worst_cases`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('reportResultsMainId')">`report_results_main_id` = #{bean.reportResultsMainId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('dimension')">`dimension` = #{bean.dimension, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('description')">`description` = #{bean.description, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('score')">`score` = #{bean.score, jdbcType= DECIMAL},</if>
+        <if test="updateFields == null or updateFields.contains('char1')">`char1` = #{bean.char1, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('target')">`target` = #{bean.target, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('recognized')">`recognized` = #{bean.recognized, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('file1')">`file1` = #{bean.file1, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('text')">`text` = #{bean.text, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('recognized_text')">`recognized_text` = #{bean.recognized_text, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('char_index')">`char_index` = #{bean.char_index, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('voiceEvaluationDetailedId')">`voice_evaluation_detailed_id` = #{bean.voiceEvaluationDetailedId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('descriptionAI')">`description_a_i` = #{bean.descriptionAI, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `report_results_main_worst_cases`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `report_results_main_worst_cases`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `report_results_main_worst_cases`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

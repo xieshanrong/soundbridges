@@ -59,11 +59,7 @@ public class UserContextFilter implements Filter {
                     AuthService authService = matchedAuthServiceList.get(i);
                     authService.getSession(request);
                     if (Objects.nonNull(UserContext.getCurrentUser())) {
-                        if(Objects.nonNull(UserContext.getCurrentUser().extraInfo)){
-                            GlobalContext.fillInCurrentUserInSessionVariable(UserContext.getCurrentUser().userId,UserContext.getCurrentUser().userName,JacksonUtils.fromJson(UserContext.getCurrentUser().extraInfo, Map.class));
-                        }else{
-                            GlobalContext.fillInCurrentUserInSessionVariable(UserContext.getCurrentUser().userId,UserContext.getCurrentUser().userName);
-                        }
+                        GlobalContext.fillInUserInfoInSessionVariable((UserContext.getCurrentUser()));
                         log.info("UserInfo解析成功，解析AuthService=[{}]，type=[{}], userIdValid=[{}]",  authService.getClass().getName(),authService.type(),Objects.nonNull(UserContext.getCurrentUser().userId));
                         break;
                     }

@@ -1,14 +1,14 @@
 package com.defaulttenant.soundbridges.repository; 
 
-import java.util.List; 
 import com.defaulttenant.soundbridges.domain.entities.LCAPUser; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_DB888B8BD7DBFF31665BCA5E50FB8625; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_E6F8194367DD26A5E795A7144D117BE2; 
+import java.util.List; 
 import org.apache.ibatis.annotations.Param; 
 
 public interface AddUserInfoCustomizeServiceMapper {
 
-List<AnonymousStructure_DB888B8BD7DBFF31665BCA5E50FB8625> getAnonymousStructure_DB888B8BD7DBFF31665BCA5E50FB8625(@Param("resutUserInfo") LCAPUser resutUserInfo); 
+List<AnonymousStructure_E6F8194367DD26A5E795A7144D117BE2> getAnonymousStructure_E6F8194367DD26A5E795A7144D117BE2(@Param("resutUserInfo") LCAPUser resutUserInfo); 
 
-List<AnonymousStructure_DB888B8BD7DBFF31665BCA5E50FB8625> getAnonymousStructure_DB888B8BD7DBFF31665BCA5E50FB86251(@Param("resutUserInfo") LCAPUser resutUserInfo); 
+List<AnonymousStructure_E6F8194367DD26A5E795A7144D117BE2> getAnonymousStructure_E6F8194367DD26A5E795A7144D117BE21(@Param("resutUserInfo") LCAPUser resutUserInfo); 
 
 }

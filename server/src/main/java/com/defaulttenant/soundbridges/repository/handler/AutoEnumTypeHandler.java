@@ -1,6 +1,6 @@
 package com.defaulttenant.soundbridges.repository.handler;
 
-import com.defaulttenant.soundbridges.domain.enumeration.BaseEnum;
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum;
 import org.apache.ibatis.type.BaseTypeHandler;
 import org.apache.ibatis.type.JdbcType;
 

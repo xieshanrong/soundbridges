@@ -1,6 +1,6 @@
 package com.defaulttenant.soundbridges.web.validation;
 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil;
+//import com.defaulttenant.soundbridges.util.CommonFunctionUtil;
 import com.googlecode.aviator.AviatorEvaluator;
 import com.googlecode.aviator.Expression;
 import com.googlecode.aviator.runtime.function.AbstractFunction;
@@ -235,12 +235,6 @@ public class Validator {
             }
         });
 
-        // 内置函数
-        try {
-            AviatorEvaluator.addStaticFunctions("CommonFunctionUtil", CommonFunctionUtil.class);
-        } catch (IllegalAccessException | NoSuchMethodException e) {
-            throw new HttpCodeException(500, e);
-        }
 
         // CreditCard
         AviatorEvaluator.addFunction(new AbstractFunction() {

@@ -1,25 +1,25 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import java.util.HashMap; 
-import com.defaulttenant.soundbridges.javalogic.SignService; 
-import com.defaulttenant.soundbridges.integration.core.ClientContext; 
-import com.defaulttenant.soundbridges.javalogic.GetTraIdService; 
-import javax.annotation.Resource; 
-import com.defaulttenant.soundbridges.util.JacksonUtils; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
 import com.defaulttenant.soundbridges.config.AppAddrProperties; 
-import java.util.Map; 
-import com.defaulttenant.soundbridges.javalogic.TimestampService; 
-import org.springframework.http.HttpMethod; 
-import com.defaulttenant.soundbridges.domain.structure.apis.AtomicCapabilities.ApiReturnOfNewCallTokenStructure; 
-import org.slf4j.Logger; 
-import com.defaulttenant.soundbridges.domain.structure.apis.AtomicCapabilities.NewCallTokenBodyStructure; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.service.system.configuration.NaslConfigurationComponent; 
 import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.apis.AtomicCapabilities.ApiReturnOfNewCallTokenStructure; 
+import com.defaulttenant.soundbridges.domain.structure.apis.AtomicCapabilities.NewCallTokenBodyStructure; 
+import com.defaulttenant.soundbridges.integration.core.ClientContext; 
 import com.defaulttenant.soundbridges.integration.http.HttpCallRequest; 
+import com.defaulttenant.soundbridges.javalogic.GetTraIdService; 
+import com.defaulttenant.soundbridges.javalogic.SignService; 
+import com.defaulttenant.soundbridges.javalogic.TimestampService; 
+import com.defaulttenant.soundbridges.service.system.configuration.NaslConfigurationComponent; 
+import com.defaulttenant.soundbridges.util.JacksonUtils; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import java.util.HashMap; 
+import java.util.Map; 
+import javax.annotation.Resource; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.http.HttpMethod; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class NewCallTokenCustomizeService {
@@ -58,7 +58,7 @@ public class NewCallTokenCustomizeService {
         traceId = getTraIdService.getTraId(); 
         timestr = timestampService.timestamp(); 
         bodyStr = JacksonUtils.toJson(map); 
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("看看bodyStr：")).append(CommonFunctionUtil.toString(bodyStr)).toString()));
+        LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("看看bodyStr：")).append(Buildins.function().toString(bodyStr)).toString()));
         sign = signService.sign(traceId, timestr, bodyStr, appid, appkey); 
         body.originalData = map; 
         body.sign = sign; 

@@ -1,17 +1,17 @@
 package com.defaulttenant.soundbridges.connector.config; 
 
-import org.springframework.context.annotation.Configuration; 
+import com.defaulttenant.soundbridges.config.NonUniformCharsetEnv; 
 import com.netease.cloud.DefaultS3FileConnector; 
 import com.netease.cloud.codewave.file.connector.FileConnectionManager; 
-import org.springframework.core.env.Environment; 
-import org.springframework.context.annotation.Bean; 
 import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.context.annotation.Bean; 
+import org.springframework.context.annotation.Configuration; 
 
 @Configuration
 public class ConnectorGenericS3FileConnectorDefaultFileStorageConnectionConfig {
 
     @Autowired
-    private Environment env;
+    private NonUniformCharsetEnv env;
 
     @Bean(name = "connectorGenericS3FileConnectorDefaultFileStorageConnection")
     public DefaultS3FileConnector connectorGenericS3FileConnectorDefaultFileStorageConnection() {

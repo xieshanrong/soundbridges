@@ -14,6 +14,9 @@ public class UserListResDTO {
     @JsonProperty("Env")
     private String env;
 
+    @JsonProperty("DisplayName")
+    private String displayName;
+
     @JsonProperty("Source")
     private String source;
 
@@ -44,6 +47,14 @@ public class UserListResDTO {
 
     public void setEnv(String env) {
         this.env = env;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
+
+    public String getDisplayName() {
+        return displayName;
     }
 
     public String getSource() {

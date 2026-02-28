@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Arrays;
 import java.math.BigDecimal;
-import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 
 import com.defaulttenant.soundbridges.domain.PageOf;
@@ -41,10 +41,40 @@ import com.defaulttenant.soundbridges.web.ApiReturn;
 */
 @RestController
 public class SoundBridgesTempTokenEntityController {
-    @Resource
+    @Autowired
     private SoundBridgesTempTokenEntityService service;
 
 
+
+    /**
+    * auto gen create method
+    **/
+    @PostMapping("/api/sound-bridges-temp-token")
+    public ApiReturn<SoundBridgesTempTokenEntity> create(@RequestBody SoundBridgesTempTokenEntity body) {
+        return ApiReturn.of(service.create(body));
+    }
+
+    /**
+    * auto gen update method
+    **/
+    @PutMapping("/api/sound-bridges-temp-token")
+    public ApiReturn<SoundBridgesTempTokenEntity> update(@RequestBody EntityFilter filter) {
+        if (filter == null || filter.getEntity() == null) {
+            throw new HttpCodeException(400, ErrorCodeEnum.PARAM_REQUIRED.code, "");
+        }
+        Map map = filter.getEntity();
+        SoundBridgesTempTokenEntity entity = JacksonUtils.fromJson(map, SoundBridgesTempTokenEntity.class);
+        List<String> updateFields = filter.getProperties();
+        return ApiReturn.of(service.update(entity, updateFields));
+    }
+
+    /**
+    * auto gen delete method
+    **/
+    @DeleteMapping("/api/sound-bridges-temp-token")
+    public ApiReturn<Long> delete( @RequestParam(required = true) Long id ) { 
+        return ApiReturn.of(service.delete( id )); 
+    }
 
 
     /**

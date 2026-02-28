@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Arrays;
 import java.math.BigDecimal;
-import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 
 import com.defaulttenant.soundbridges.domain.PageOf;
@@ -33,7 +33,6 @@ import com.defaulttenant.soundbridges.service.dto.filters.FilterWrapper;
 import com.defaulttenant.soundbridges.service.entities.VideoBusinessCardsConfigEntityService;
 import com.defaulttenant.soundbridges.util.JacksonUtils;
 import com.defaulttenant.soundbridges.web.ApiReturn;
-import com.defaulttenant.soundbridges.web.validation.*;
 
 /**
 * auto generate VideoBusinessCardsConfigEntity controller
@@ -42,7 +41,7 @@ import com.defaulttenant.soundbridges.web.validation.*;
 */
 @RestController
 public class VideoBusinessCardsConfigEntityController {
-    @Resource
+    @Autowired
     private VideoBusinessCardsConfigEntityService service;
 
 
@@ -50,7 +49,6 @@ public class VideoBusinessCardsConfigEntityController {
     /**
     * auto gen create method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/dashboard/videoBusinessCardsConfigPage/0",rules = { @ValidationRule(value = "maxLength",targetName = "body.templateContent",argvs = "{\"max\":4000}")})})
     @PostMapping("/api/video-business-cards-config")
     public ApiReturn<VideoBusinessCardsConfigEntity> create(@RequestBody VideoBusinessCardsConfigEntity body) {
         return ApiReturn.of(service.create(body));
@@ -59,7 +57,6 @@ public class VideoBusinessCardsConfigEntityController {
     /**
     * auto gen update method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/dashboard/videoBusinessCardsConfigPage/0",rules = { @ValidationRule(value = "maxLength",targetName = "filter.entity.templateContent",argvs = "{\"max\":4000}")})})
     @PutMapping("/api/video-business-cards-config")
     public ApiReturn<VideoBusinessCardsConfigEntity> update(@RequestBody EntityFilter filter) {
         if (filter == null || filter.getEntity() == null) {
@@ -74,7 +71,6 @@ public class VideoBusinessCardsConfigEntityController {
     /**
     * auto gen delete method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/dashboard/videoBusinessCardsConfigPage/0",rules = { })})
     @DeleteMapping("/api/video-business-cards-config")
     public ApiReturn<Long> delete( @RequestParam(required = true) Long id ) { 
         return ApiReturn.of(service.delete( id )); 

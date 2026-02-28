@@ -1,13 +1,13 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.netease.lowcode.annotation.datapermission.common.structure.ResourceDataPermission; 
 import java.util.ArrayList; 
 import java.util.List; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.netease.lowcode.annotation.datapermission.common.structure.ResourceDataPermission; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class GetEntityDataPermissionsOverriddenLcap_annotation_data_permissionCustomizeService {

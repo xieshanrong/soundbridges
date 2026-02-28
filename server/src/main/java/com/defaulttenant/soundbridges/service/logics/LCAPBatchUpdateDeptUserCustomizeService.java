@@ -1,18 +1,18 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import java.util.ArrayList; 
-import java.util.List; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPUserDeptMapping; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.repository.LCAPBatchUpdateDeptUserCustomizeServiceMapper; 
-import java.util.Arrays; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_AEEB828FDE3AE90342EE6479C9466DF2; 
-import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import org.slf4j.LoggerFactory; 
 import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPUserDeptMapping; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_E5994FA37CC5E886496A953F474F4C81; 
+import com.defaulttenant.soundbridges.repository.LCAPBatchUpdateDeptUserCustomizeServiceMapper; 
 import com.defaulttenant.soundbridges.service.entities.LCAPUserDeptMappingService; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import java.util.ArrayList; 
+import java.util.Arrays; 
+import java.util.List; 
+import org.slf4j.Logger; 
+import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPBatchUpdateDeptUserCustomizeService {
@@ -27,46 +27,46 @@ public class LCAPBatchUpdateDeptUserCustomizeService {
 
     public String lCAPBatchUpdateDeptUser(List<String> userIds, String deptId, String oldDeptId) {
         List<LCAPUserDeptMapping> userDeptMapList = new ArrayList<>();
-        List<AnonymousStructure_AEEB828FDE3AE90342EE6479C9466DF2> userDeptMapListTemp = new ArrayList<>();
-        List<AnonymousStructure_AEEB828FDE3AE90342EE6479C9466DF2> newUserDeptMapList = new ArrayList<>();
+        List<AnonymousStructure_E5994FA37CC5E886496A953F474F4C81> userDeptMapListTemp = new ArrayList<>();
+        List<AnonymousStructure_E5994FA37CC5E886496A953F474F4C81> newUserDeptMapList = new ArrayList<>();
         List<LCAPUserDeptMapping> updateMapList = new ArrayList<>();
         List<Long> removeDeptMap = new ArrayList<>();
         List<String> userIdList = new ArrayList<>();
         List<String> userResult = new ArrayList<>();
         String result = "";
-        if (CommonFunctionUtil.hasValue(userIds, deptId, oldDeptId)) {
-            userDeptMapListTemp = lCAPBatchUpdateDeptUserCustomizeServiceMapper.getAnonymousStructure_AEEB828FDE3AE90342EE6479C9466DF2(oldDeptId, userIds); 
-            if (CommonFunctionUtil.hasValue(userDeptMapListTemp)) {
-                userDeptMapList = CommonFunctionUtil.listTransform(userDeptMapListTemp, (item) -> item.lCAPUserDeptMapping); 
-                userIdList = CommonFunctionUtil.listTransform(userDeptMapList, (item) -> item.userId); 
-                newUserDeptMapList = lCAPBatchUpdateDeptUserCustomizeServiceMapper.getAnonymousStructure_AEEB828FDE3AE90342EE6479C9466DF21(userIdList, deptId); 
-                if (CommonFunctionUtil.hasValue(newUserDeptMapList)) {
-                    userResult = CommonFunctionUtil.listTransform(newUserDeptMapList, (item) -> item.lCAPUserDeptMapping.userId); 
+        if (Buildins.function().hasValue(userIds, deptId, oldDeptId)) {
+            userDeptMapListTemp = lCAPBatchUpdateDeptUserCustomizeServiceMapper.getAnonymousStructure_E5994FA37CC5E886496A953F474F4C81(oldDeptId, userIds); 
+            if (Buildins.function().hasValue(userDeptMapListTemp)) {
+                userDeptMapList = Buildins.function().listTransform(userDeptMapListTemp, (item) -> item.lCAPUserDeptMapping); 
+                userIdList = Buildins.function().listTransform(userDeptMapList, (item) -> item.userId); 
+                newUserDeptMapList = lCAPBatchUpdateDeptUserCustomizeServiceMapper.getAnonymousStructure_E5994FA37CC5E886496A953F474F4C811(userIdList, deptId); 
+                if (Buildins.function().hasValue(newUserDeptMapList)) {
+                    userResult = Buildins.function().listTransform(newUserDeptMapList, (item) -> item.lCAPUserDeptMapping.userId); 
                 } else {
                 } 
 
                 for (Long index = 0L; index < userDeptMapList.size(); index++) {
                     LCAPUserDeptMapping item = userDeptMapList.get(index.intValue());
-                    if (CommonFunctionUtil.contains(userResult, item.userId)) {
-                        if ((CommonFunctionUtil.notEquals(deptId, oldDeptId))) {
-                            CommonFunctionUtil.add(removeDeptMap, CommonFunctionUtil.clone(item.id));
+                    if (Buildins.function().contains(userResult, item.userId)) {
+                        if ((Buildins.function().notEquals(deptId, oldDeptId))) {
+                            Buildins.function().add(removeDeptMap, Buildins.function().clone(item.id));
                         } else {
                         } 
 
                     } else {
                         item.deptId = deptId; 
                         item.isDeptLeader = 0L; 
-                        CommonFunctionUtil.add(updateMapList, CommonFunctionUtil.clone(item));
+                        Buildins.function().add(updateMapList, Buildins.function().clone(item));
                     } 
 
                 } 
 
-                if (CommonFunctionUtil.hasValue(updateMapList)) {
+                if (Buildins.function().hasValue(updateMapList)) {
                     lCAPUserDeptMappingService.batchUpdate(updateMapList, Arrays.asList("id", "deptId", "isDeptLeader"));
                 } else {
                 } 
 
-                if (CommonFunctionUtil.hasValue(removeDeptMap)) {
+                if (Buildins.function().hasValue(removeDeptMap)) {
                     lCAPUserDeptMappingService.batchDelete(removeDeptMap);
                 } else {
                 } 

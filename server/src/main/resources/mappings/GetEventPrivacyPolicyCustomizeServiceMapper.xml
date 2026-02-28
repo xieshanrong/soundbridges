@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetEventPrivacyPolicyCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetEventPrivacyPolicyCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_790493349450224CCDCB17CE804AB3B6" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_790493349450224CCDCB17CE804AB3B6">
+    <result column="T1_C1" property="soundActivity.eventPrivacyPolicy"/>
+</resultMap>
+
+<select id="getAnonymousStructure_790493349450224CCDCB17CE804AB3B6" resultMap="AnonymousStructure_790493349450224CCDCB17CE804AB3B6">
+SELECT `sound_activity`.`event_privacy_policy` `T1_C1` FROM `sound_activity` 
+<if test=" 1==1 or id!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and id!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`id` = #{id} 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`status` = '1' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

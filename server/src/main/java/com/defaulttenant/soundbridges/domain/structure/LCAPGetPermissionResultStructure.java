@@ -1,12 +1,12 @@
 package com.defaulttenant.soundbridges.domain.structure; 
 
+import com.defaulttenant.soundbridges.annotation.Label; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPPermission; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPRole; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.defaulttenant.soundbridges.annotation.Label; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPRole; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPPermission; 
 
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
 public class LCAPGetPermissionResultStructure {

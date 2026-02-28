@@ -2,15 +2,13 @@ package com.defaulttenant.soundbridges.domain.structure;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPUser; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPRole; 
 
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
 public class WxLoginParamStructure {
 
-    public LCAPUser userInfo;
+    public UserInfoH5Structure userInfo;
 
-    public LCAPRole userRole;
+    public RoleInfoDataStructure userRole;
 
     public String loginType;
 
@@ -18,19 +16,23 @@ public class WxLoginParamStructure {
 
     public Boolean isFirstTime;
 
-    public LCAPUser getUserInfo() {
+    public String inviteCode;
+
+    public String inviteMsg;
+
+    public UserInfoH5Structure getUserInfo() {
         return userInfo;
     } 
 
-    public void setUserInfo(LCAPUser userInfo) {
+    public void setUserInfo(UserInfoH5Structure userInfo) {
         this.userInfo = userInfo; 
     } 
 
-    public LCAPRole getUserRole() {
+    public RoleInfoDataStructure getUserRole() {
         return userRole;
     } 
 
-    public void setUserRole(LCAPRole userRole) {
+    public void setUserRole(RoleInfoDataStructure userRole) {
         this.userRole = userRole; 
     } 
 
@@ -56,6 +58,22 @@ public class WxLoginParamStructure {
 
     public void setIsFirstTime(Boolean isFirstTime) {
         this.isFirstTime = isFirstTime; 
+    } 
+
+    public String getInviteCode() {
+        return inviteCode;
+    } 
+
+    public void setInviteCode(String inviteCode) {
+        this.inviteCode = inviteCode; 
+    } 
+
+    public String getInviteMsg() {
+        return inviteMsg;
+    } 
+
+    public void setInviteMsg(String inviteMsg) {
+        this.inviteMsg = inviteMsg; 
     } 
 
 }

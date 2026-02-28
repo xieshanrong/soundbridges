@@ -1,5 +1,7 @@
 package com.defaulttenant.soundbridges.aspect;
 
+import com.defaulttenant.soundbridges.context.UserContext;
+import com.defaulttenant.soundbridges.context.UserContext.UserInfo;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -32,8 +34,10 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
+import org.springframework.web.context.request.*;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -409,6 +413,22 @@ public class AnnotationManager implements InitializingBean, ApplicationContextAw
     @Override
     public void setApplicationContext(ApplicationContext applicationContext) {
         OverriddenFrameworkHelper.setTargetBeanLoader(new TargetBeanLoader() {
+
+            /**
+             * 南北向流量
+             */
+            private static final String NETWORK_TRAFFIC_TYPE_NORTH_SOUTH = "northSouthTraffic";
+
+            /**
+             * 东西向流量
+             */
+            private static final String NETWORK_TRAFFIC_TYPE_EAST_WEST = "eastWestTraffic";
+
+            /**
+             * 非web流量
+             */
+            private static final String NETWORK_TRAFFIC_NON_WEB_TRAFFIC = "nonWebTraffic";
+
             @Override
             public Object load(String beanName) {
                 if (applicationContext.containsBean(beanName)) {
@@ -420,6 +440,27 @@ public class AnnotationManager implements InitializingBean, ApplicationContextAw
             @Override
             public Object invoke(String className, String methodName, Object[] args) {
                 return overriddenLogicManager.execute(className, methodName, args);
+            }
+
+            // @Override 为了兼容低版本依赖库中TargetBeanLoader尚未声明getLoginUserId的情况，所以此处不能声明@Override
+            public String getCurrentUserId() {
+                UserInfo currentUser = UserContext.getCurrentUser();
+                if (currentUser == null) {
+                    return null;
+                }
+                return currentUser.getUserId();
+            }
+
+            // @Override 为了兼容低版本依赖库中TargetBeanLoader尚未声明getCurrentNetworkTrafficType的情况，所以此处不能声明@Override
+            public String getCurrentNetworkTrafficType() {
+                RequestAttributes reqAttr = RequestContextHolder.getRequestAttributes();
+                if (reqAttr instanceof ServletRequestAttributes) {
+                    HttpServletRequest req = ((ServletRequestAttributes) reqAttr).getRequest();
+                    String uri = req.getRequestURI();
+                    return uri.startsWith("/rpc") ? NETWORK_TRAFFIC_TYPE_EAST_WEST : NETWORK_TRAFFIC_TYPE_NORTH_SOUTH;
+                }
+                log.debug("Not called in the context of an HTTP request");
+                return NETWORK_TRAFFIC_NON_WEB_TRAFFIC;
             }
         });
     }

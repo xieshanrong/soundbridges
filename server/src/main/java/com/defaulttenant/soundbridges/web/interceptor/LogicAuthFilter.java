@@ -5,8 +5,13 @@ import com.defaulttenant.soundbridges.domain.entities.*;
 import com.defaulttenant.soundbridges.service.UserResourceService;
 import com.defaulttenant.soundbridges.web.ApiReturn;
 import com.defaulttenant.soundbridges.service.logics.*;
+import com.defaulttenant.soundbridges.dataservice.IamLogicAuthMetaDataService;
+import com.defaulttenant.soundbridges.dataservice.ResourceMetaDataService;
 import com.defaulttenant.soundbridges.task.permission.model.DeployLogicAuthMetaData;
 import com.defaulttenant.soundbridges.exception.ErrorManager;
+import com.defaulttenant.soundbridges.task.permission.model.DeployResourceMetaData;
+import com.defaulttenant.soundbridges.util.FileDataUtils;
+import com.defaulttenant.soundbridges.task.permission.AppStartPermissionTask;
 import org.apache.commons.lang3.StringUtils;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.commons.collections4.CollectionUtils;
@@ -51,7 +56,11 @@ public class LogicAuthFilter implements Filter {
     @Resource
     private UserResourceService userResourceService;
 
-    private Map<String, List<List<DeployLogicAuthMetaData>>> logicAuthMetaDataMap;
+    @Resource
+    private IamLogicAuthMetaDataService iamLogicAuthMetaDataService;
+
+    @Resource
+    private ResourceMetaDataService resourceMetaDataService;
 
 
 
@@ -65,7 +74,6 @@ public class LogicAuthFilter implements Filter {
     }
 
     private void loadViewLogicData(){
-        logicAuthMetaDataMap = readFileToCollect("permission/logicAuthMetaData.json", new TypeReference<Map<String, List<List<DeployLogicAuthMetaData>>>>() {});
         log.info("LogicAuthFilter init viewLogicData from permission/logicAuthMetaData.json");
     }
 
@@ -94,12 +102,6 @@ public class LogicAuthFilter implements Filter {
         }
 
         HttpServletResponse httpResponse = (HttpServletResponse) servletResponse;
-
-        //如果initConfig阶段失败，就重新加载一次
-        if(Objects.isNull(logicAuthMetaDataMap)){
-            loadViewLogicData();
-        }
-
         // 3. 查询应用的逻辑和资源绑定关系（优化可放入缓存）
         if (isContainsLogicIdentifier(logicIdentifier)) {
             // 表示这个逻辑创建出来 未与页面资源进行关联
@@ -129,7 +131,7 @@ public class LogicAuthFilter implements Filter {
             handleReturn(httpResponse, "用户关联资源为空，逻辑鉴权不通过");
             return;
         }
-        List<List<DeployLogicAuthMetaData>> viewMappingsInGroupMap =  logicAuthMetaDataMap.get(logicIdentifier);
+        List<List<DeployLogicAuthMetaData>> viewMappingsInGroupMap =  getLogicAuthMetaDataMap().get(logicIdentifier);
         for (int i = 0; i < viewMappingsInGroupMap.size(); i++) {
             // 一个组里的要全部满足才算通过，一个entry.getValue()表示一个组里的内容
             // 不同组之间的有一个组满足就可以通过
@@ -152,23 +154,26 @@ public class LogicAuthFilter implements Filter {
     }
 
     private boolean isContainsLogicIdentifier(String logicIdentifier) {
-        return MapUtils.isEmpty(logicAuthMetaDataMap) || !logicAuthMetaDataMap.containsKey(logicIdentifier);
+        return MapUtils.isEmpty(getLogicAuthMetaDataMap()) || !getLogicAuthMetaDataMap().containsKey(logicIdentifier);
     }
 
     private boolean isShouldNotAuth(String logicIdentifier) {
-        return logicAuthMetaDataMap.containsKey(logicIdentifier) &&
-                !CollectionUtils.isEmpty(logicAuthMetaDataMap.get(logicIdentifier)) &&
-                CollectionUtils.isEmpty(logicAuthMetaDataMap.get(logicIdentifier).get(0));
+        return getLogicAuthMetaDataMap().containsKey(logicIdentifier) &&
+                !CollectionUtils.isEmpty(getLogicAuthMetaDataMap().get(logicIdentifier)) &&
+                CollectionUtils.isEmpty(getLogicAuthMetaDataMap().get(logicIdentifier).get(0));
     }
 
     private boolean isViewMappingMatch(List<String> currentUserResNames, DeployLogicAuthMetaData viewMapping) {
         if (VIEW_COMPONENT.equals(viewMapping.getType())) {
             return currentUserResNames.stream().anyMatch(currentUserRes -> StringUtils.equals(currentUserRes, viewMapping.getUiPath()));
         } else {
-            return currentUserResNames.stream().anyMatch(currentUserRes -> StringUtils.startsWith(viewMapping.getUiPath(), currentUserRes));
+            return currentUserResNames.stream().anyMatch(currentUserRes -> StringUtils.equals(viewMapping.getUiPath(), currentUserRes));
         }
     }
 
+    private Map<String, List<List<DeployLogicAuthMetaData>>> getLogicAuthMetaDataMap(){
+        return iamLogicAuthMetaDataService.getData(10);
+    }
 
     private List<String> getUserResourceList(String userId){
         List<String> list = userResourceService.getUserResourceList(userId);
@@ -180,30 +185,12 @@ public class LogicAuthFilter implements Filter {
         return Arrays.asList("/api/user","/api/system","/api/processV2");
     }
 
-    private <T> T readFileToCollect(String filePath, TypeReference<T> typeReference) {
-        ClassPathResource classPathResource = new ClassPathResource(filePath);
-        InputStream inputStream = null;
-        try {
-            inputStream = classPathResource.getInputStream();
-        } catch (IOException e) {
-            log.error("read permission.json file failed, path={}  when app start ,error= {}", filePath, e);
-            return null;
-        }
-        T readValue = null;
-        try {
-            readValue = objectMapper.readValue(inputStream, typeReference);
-        } catch (IOException e) {
-            log.error("format permission.json file failed , path={}  when app start ,error= {}", filePath, e);
-            return null;
-        }
-        return readValue;
-    }
 
     private void handleReturn(HttpServletResponse response, String returnMessage) throws IOException {
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
         response.setContentType("application/json");
         response.setStatus(HttpStatus.FORBIDDEN.value());
-        ApiReturn<Object> unAuthReturn = ApiReturn.ofError(ErrorManager.ofAuthPermissionDeniedError(returnMessage));
+        ApiReturn<Object> unAuthReturn = ApiReturn.ofError(HttpStatus.FORBIDDEN.value(),ErrorManager.ofAuthPermissionDeniedError(returnMessage),returnMessage);
         response.getWriter().write(objectMapper.writeValueAsString(unAuthReturn));
     }
 }

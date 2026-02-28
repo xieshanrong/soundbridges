@@ -2,7 +2,7 @@ package com.defaulttenant.soundbridges.config;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.defaulttenant.soundbridges.domain.enumeration.BaseEnum;
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;

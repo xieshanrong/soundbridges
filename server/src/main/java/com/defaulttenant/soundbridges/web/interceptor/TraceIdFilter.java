@@ -40,7 +40,7 @@ public class TraceIdFilter implements Filter {
             chain.doFilter(request, response);
         } catch (Exception e) {
             logger.error("error", e);
-            handleReturn((HttpServletResponse) response, ApiReturn.ofError(ErrorManager.ofSystemInternalError(e.getMessage())));
+            handleReturn((HttpServletResponse) response, ApiReturn.ofError(500, ErrorManager.ofSystemInternalError(e.getMessage()),e.getMessage()));
         } finally {
             TraceIdHolder.remove();
         }

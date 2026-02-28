@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LoadUserModelTableView_jC_1CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LoadUserModelTableView_jC_1CustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_08C4792898D9EC41D92EDF668A0D1E7B" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_08C4792898D9EC41D92EDF668A0D1E7B">
+    <id column="T1_C4" property="lCAPUser.id"/>
+    <result column="T1_C1" property="lCAPUser.densePhone"/>
+    <result column="T1_C2" property="lCAPUser.status"/>
+    <result column="T1_C3" property="lCAPUser.userId"/>
+</resultMap>
+
+<select id="getAnonymousStructure_08C4792898D9EC41D92EDF668A0D1E7B" resultMap="AnonymousStructure_08C4792898D9EC41D92EDF668A0D1E7B">
+SELECT `lcap_user_49dec6`.`dense_phone` `T1_C1`,`lcap_user_49dec6`.`status` `T1_C2`,`lcap_user_49dec6`.`user_id` `T1_C3`,`lcap_user_49dec6`.`id` `T1_C4` FROM `lcap_user_49dec6` INNER JOIN `user_model_set` ON `lcap_user_49dec6`.`user_id` = `user_model_set`.`user_id` 
+<if test=" 1==1 or ( filter!=null and filter.phone!=null ) or modelId!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and modelId!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_model_set`.`model_id` LIKE concat('%', concat(#{modelId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phone!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`phone` = #{filter.phone} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" sort!=null ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" sort!=null ">
+
+<trim  suffix=",">
+${sort} 
+<if test=" order!=null ">
+${@com.defaulttenant.soundbridges.util.SqlInjectCheckUtil@checkAscOrDesc(order)} 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and lcap_71860C77_page!=null and lcap_F7BD60B7_size!=null ">
+ LIMIT ${( lcap_F7BD60B7_size * ( lcap_71860C77_page - 1 ) )}, ${lcap_F7BD60B7_size} 
+</if>
+</select>
+
+<select id="countAnonymousStructure_08C4792898D9EC41D92EDF668A0D1E7B" resultType="java.lang.Long">
+SELECT COUNT(*) FROM `lcap_user_49dec6` INNER JOIN `user_model_set` ON `lcap_user_49dec6`.`user_id` = `user_model_set`.`user_id` 
+<if test=" 1==1 or ( filter!=null and filter.phone!=null ) or modelId!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and modelId!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_model_set`.`model_id` LIKE concat('%', concat(#{modelId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phone!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`phone` = #{filter.phone} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+
+<resultMap id="AnonymousStructure_08C4792898D9EC41D92EDF668A0D1E7B1" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_08C4792898D9EC41D92EDF668A0D1E7B">
+    <id column="T1_C4" property="lCAPUser.id"/>
+    <result column="T1_C1" property="lCAPUser.userId"/>
+    <result column="T1_C2" property="lCAPUser.status"/>
+    <result column="T1_C3" property="lCAPUser.densePhone"/>
+</resultMap>
+
+<select id="getAnonymousStructure_08C4792898D9EC41D92EDF668A0D1E7B1" resultMap="AnonymousStructure_08C4792898D9EC41D92EDF668A0D1E7B1">
+SELECT `lcap_user_49dec6`.`user_id` `T1_C1`,`lcap_user_49dec6`.`status` `T1_C2`,`lcap_user_49dec6`.`dense_phone` `T1_C3`,`lcap_user_49dec6`.`id` `T1_C4` FROM `lcap_user_49dec6` 
+<if test=" 1==1 or ( filter!=null and filter.densePhone!=null ) or ( filter!=null and filter.directLeaderId!=null ) or ( filter!=null and filter.displayName!=null ) or ( filter!=null and filter.openid!=null ) or ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.densePhone!=null ) or ( filter!=null and filter.directLeaderId!=null ) or ( filter!=null and filter.displayName!=null ) or ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.directLeaderId!=null ) or ( filter!=null and filter.displayName!=null ) or ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.displayName!=null ) or ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`user_name` LIKE concat('%', concat(#{filter.userName, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phone!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`phone` LIKE concat('%', concat(#{filter.phone, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.displayName!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`display_name` LIKE concat('%', concat(#{filter.displayName, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.directLeaderId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`direct_leader_id` LIKE concat('%', concat(#{filter.directLeaderId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.densePhone!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`dense_phone` = #{filter.densePhone} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.openid!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`openid` LIKE concat('%', concat(#{filter.openid, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" sort!=null ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" sort!=null ">
+
+<trim  suffix=",">
+${sort} 
+<if test=" order!=null ">
+${@com.defaulttenant.soundbridges.util.SqlInjectCheckUtil@checkAscOrDesc(order)} 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and lcap_71860C77_page!=null and lcap_F7BD60B7_size!=null ">
+ LIMIT ${( lcap_F7BD60B7_size * ( lcap_71860C77_page - 1 ) )}, ${lcap_F7BD60B7_size} 
+</if>
+</select>
+
+<select id="countAnonymousStructure_08C4792898D9EC41D92EDF668A0D1E7B1" resultType="java.lang.Long">
+SELECT COUNT(*) FROM `lcap_user_49dec6` 
+<if test=" 1==1 or ( filter!=null and filter.densePhone!=null ) or ( filter!=null and filter.directLeaderId!=null ) or ( filter!=null and filter.displayName!=null ) or ( filter!=null and filter.openid!=null ) or ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.densePhone!=null ) or ( filter!=null and filter.directLeaderId!=null ) or ( filter!=null and filter.displayName!=null ) or ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.directLeaderId!=null ) or ( filter!=null and filter.displayName!=null ) or ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.displayName!=null ) or ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.userName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`user_name` LIKE concat('%', concat(#{filter.userName, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phone!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`phone` LIKE concat('%', concat(#{filter.phone, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.displayName!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`display_name` LIKE concat('%', concat(#{filter.displayName, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.directLeaderId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`direct_leader_id` LIKE concat('%', concat(#{filter.directLeaderId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.densePhone!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`dense_phone` = #{filter.densePhone} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.openid!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_49dec6`.`openid` LIKE concat('%', concat(#{filter.openid, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

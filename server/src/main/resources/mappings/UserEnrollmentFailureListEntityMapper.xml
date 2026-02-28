@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated UserEnrollmentFailureListEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.UserEnrollmentFailureListEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.UserEnrollmentFailureListEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="activity_id" jdbcType="BIGINT" property="activityId" />
+        <result column="user_name" jdbcType="VARCHAR" property="userName" />
+        <result column="user_phone" jdbcType="VARCHAR" property="userPhone" />
+        <result column="user_id_number" jdbcType="VARCHAR" property="userIdNumber" />
+        <result column="dense_user_id_number" jdbcType="VARCHAR" property="denseUserIdNumber" />
+        <result column="dense_user_name" jdbcType="VARCHAR" property="denseUserName" />
+        <result column="dense_phone" jdbcType="VARCHAR" property="densePhone" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.UserEnrollmentFailureListEntity"  >
+        INSERT INTO `user_enrollment_failure_list` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`activity_id`
+            ,`user_name`
+            ,`user_phone`
+            ,`user_id_number`
+            ,`dense_user_id_number`
+            ,`dense_user_name`
+            ,`dense_phone`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{activityId,jdbcType=BIGINT}
+            ,#{userName,jdbcType=VARCHAR}
+            ,#{userPhone,jdbcType=VARCHAR}
+            ,#{userIdNumber,jdbcType=VARCHAR}
+            ,#{denseUserIdNumber,jdbcType=VARCHAR}
+            ,#{denseUserName,jdbcType=VARCHAR}
+            ,#{densePhone,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `user_enrollment_failure_list` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`activity_id`
+            ,`user_name`
+            ,`user_phone`
+            ,`user_id_number`
+            ,`dense_user_id_number`
+            ,`dense_user_name`
+            ,`dense_phone`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.activityId,jdbcType=BIGINT}
+            ,#{item.userName,jdbcType=VARCHAR}
+            ,#{item.userPhone,jdbcType=VARCHAR}
+            ,#{item.userIdNumber,jdbcType=VARCHAR}
+            ,#{item.denseUserIdNumber,jdbcType=VARCHAR}
+            ,#{item.denseUserName,jdbcType=VARCHAR}
+            ,#{item.densePhone,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.UserEnrollmentFailureListEntity" >
+        UPDATE `user_enrollment_failure_list`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('activityId')">`activity_id` = #{bean.activityId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('userName')">`user_name` = #{bean.userName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('userPhone')">`user_phone` = #{bean.userPhone, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('userIdNumber')">`user_id_number` = #{bean.userIdNumber, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('denseUserIdNumber')">`dense_user_id_number` = #{bean.denseUserIdNumber, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('denseUserName')">`dense_user_name` = #{bean.denseUserName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('densePhone')">`dense_phone` = #{bean.densePhone, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.UserEnrollmentFailureListEntity" >
+        UPDATE `user_enrollment_failure_list`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('activityId')">
+                `activity_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.activityId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userName')">
+                `user_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userPhone')">
+                `user_phone` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userPhone, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userIdNumber')">
+                `user_id_number` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userIdNumber, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('denseUserIdNumber')">
+                `dense_user_id_number` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.denseUserIdNumber, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('denseUserName')">
+                `dense_user_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.denseUserName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('densePhone')">
+                `dense_phone` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.densePhone, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `user_enrollment_failure_list` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `user_enrollment_failure_list` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `user_enrollment_failure_list`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'activityId'">
+                    AND `activity_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'userName'">
+                    AND `user_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userPhone'">
+                    AND `user_phone` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userIdNumber'">
+                    AND `user_id_number` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'denseUserIdNumber'">
+                    AND `dense_user_id_number` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'denseUserName'">
+                    AND `dense_user_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'densePhone'">
+                    AND `dense_phone` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `user_enrollment_failure_list` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'activityId'">
+                    AND `activity_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'userName'">
+                    AND `user_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userPhone'">
+                    AND `user_phone` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userIdNumber'">
+                    AND `user_id_number` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'denseUserIdNumber'">
+                    AND `dense_user_id_number` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'denseUserName'">
+                    AND `dense_user_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'densePhone'">
+                    AND `dense_phone` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `user_enrollment_failure_list`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.UserEnrollmentFailureListEntity">
+        INSERT INTO `user_enrollment_failure_list` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`activity_id`
+            ,`user_name`
+            ,`user_phone`
+            ,`user_id_number`
+            ,`dense_user_id_number`
+            ,`dense_user_name`
+            ,`dense_phone`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{activityId,jdbcType=BIGINT}
+            ,#{userName,jdbcType=VARCHAR}
+            ,#{userPhone,jdbcType=VARCHAR}
+            ,#{userIdNumber,jdbcType=VARCHAR}
+            ,#{denseUserIdNumber,jdbcType=VARCHAR}
+            ,#{denseUserName,jdbcType=VARCHAR}
+            ,#{densePhone,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `user_enrollment_failure_list`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('activityId')">`activity_id` = #{bean.activityId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('userName')">`user_name` = #{bean.userName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('userPhone')">`user_phone` = #{bean.userPhone, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('userIdNumber')">`user_id_number` = #{bean.userIdNumber, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('denseUserIdNumber')">`dense_user_id_number` = #{bean.denseUserIdNumber, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('denseUserName')">`dense_user_name` = #{bean.denseUserName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('densePhone')">`dense_phone` = #{bean.densePhone, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `user_enrollment_failure_list`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `user_enrollment_failure_list`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `user_enrollment_failure_list`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated BannerConfigEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.BannerConfigEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.BannerConfigEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="name" jdbcType="VARCHAR" property="name" />
+        <result column="image_url" jdbcType="VARCHAR" property="imageUrl" />
+        <result column="jump_path" jdbcType="VARCHAR" property="jumpPath" />
+        <result column="enable_rule" jdbcType="VARCHAR" property="enableRule" />
+        <result column="rule_content" jdbcType="VARCHAR" property="ruleContent" />
+        <result column="enable_promotion" jdbcType="VARCHAR" property="enablePromotion" />
+        <result column="promotion_content" jdbcType="VARCHAR" property="promotionContent" />
+        <result column="is_active" jdbcType="VARCHAR" property="isActive" />
+        <result column="position" jdbcType="VARCHAR" property="position" />
+        <result column="sort_order" jdbcType="BIGINT" property="sortOrder" />
+        <result column="enable_whitelist" jdbcType="VARCHAR" property="enableWhitelist" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.BannerConfigEntity"  >
+        INSERT INTO `banner_config` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`name`
+            ,`image_url`
+            ,`jump_path`
+            ,`enable_rule`
+            ,`rule_content`
+            ,`enable_promotion`
+            ,`promotion_content`
+            ,`is_active`
+            ,`position`
+            ,`sort_order`
+            ,`enable_whitelist`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{name,jdbcType=VARCHAR}
+            ,#{imageUrl,jdbcType=VARCHAR}
+            ,#{jumpPath,jdbcType=VARCHAR}
+            ,#{enableRule,jdbcType=VARCHAR}
+            ,#{ruleContent,jdbcType=VARCHAR}
+            ,#{enablePromotion,jdbcType=VARCHAR}
+            ,#{promotionContent,jdbcType=VARCHAR}
+            ,#{isActive,jdbcType=VARCHAR}
+            ,#{position,jdbcType=VARCHAR}
+            ,#{sortOrder,jdbcType=BIGINT}
+            ,#{enableWhitelist,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `banner_config` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`name`
+            ,`image_url`
+            ,`jump_path`
+            ,`enable_rule`
+            ,`rule_content`
+            ,`enable_promotion`
+            ,`promotion_content`
+            ,`is_active`
+            ,`position`
+            ,`sort_order`
+            ,`enable_whitelist`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.name,jdbcType=VARCHAR}
+            ,#{item.imageUrl,jdbcType=VARCHAR}
+            ,#{item.jumpPath,jdbcType=VARCHAR}
+            ,#{item.enableRule,jdbcType=VARCHAR}
+            ,#{item.ruleContent,jdbcType=VARCHAR}
+            ,#{item.enablePromotion,jdbcType=VARCHAR}
+            ,#{item.promotionContent,jdbcType=VARCHAR}
+            ,#{item.isActive,jdbcType=VARCHAR}
+            ,#{item.position,jdbcType=VARCHAR}
+            ,#{item.sortOrder,jdbcType=BIGINT}
+            ,#{item.enableWhitelist,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.BannerConfigEntity" >
+        UPDATE `banner_config`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('name')">`name` = #{bean.name, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('imageUrl')">`image_url` = #{bean.imageUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('jumpPath')">`jump_path` = #{bean.jumpPath, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('enableRule')">`enable_rule` = #{bean.enableRule, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('ruleContent')">`rule_content` = #{bean.ruleContent, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('enablePromotion')">`enable_promotion` = #{bean.enablePromotion, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('promotionContent')">`promotion_content` = #{bean.promotionContent, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isActive')">`is_active` = #{bean.isActive, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('position')">`position` = #{bean.position, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('sortOrder')">`sort_order` = #{bean.sortOrder, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('enableWhitelist')">`enable_whitelist` = #{bean.enableWhitelist, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.BannerConfigEntity" >
+        UPDATE `banner_config`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('name')">
+                `name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.name, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('imageUrl')">
+                `image_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.imageUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('jumpPath')">
+                `jump_path` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.jumpPath, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('enableRule')">
+                `enable_rule` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.enableRule, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('ruleContent')">
+                `rule_content` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.ruleContent, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('enablePromotion')">
+                `enable_promotion` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.enablePromotion, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('promotionContent')">
+                `promotion_content` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.promotionContent, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isActive')">
+                `is_active` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isActive, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('position')">
+                `position` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.position, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('sortOrder')">
+                `sort_order` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.sortOrder, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('enableWhitelist')">
+                `enable_whitelist` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.enableWhitelist, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `banner_config` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `banner_config` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `banner_config`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'name'">
+                    AND `name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'imageUrl'">
+                    AND `image_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'jumpPath'">
+                    AND `jump_path` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'enableRule'">
+                    AND `enable_rule` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'ruleContent'">
+                    AND `rule_content` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'enablePromotion'">
+                    AND `enable_promotion` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'promotionContent'">
+                    AND `promotion_content` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isActive'">
+                    AND `is_active` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'position'">
+                    AND `position` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sortOrder'">
+                    AND `sort_order` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'enableWhitelist'">
+                    AND `enable_whitelist` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `banner_config` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'name'">
+                    AND `name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'imageUrl'">
+                    AND `image_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'jumpPath'">
+                    AND `jump_path` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'enableRule'">
+                    AND `enable_rule` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'ruleContent'">
+                    AND `rule_content` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'enablePromotion'">
+                    AND `enable_promotion` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'promotionContent'">
+                    AND `promotion_content` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isActive'">
+                    AND `is_active` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'position'">
+                    AND `position` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sortOrder'">
+                    AND `sort_order` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'enableWhitelist'">
+                    AND `enable_whitelist` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `banner_config`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.BannerConfigEntity">
+        INSERT INTO `banner_config` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`name`
+            ,`image_url`
+            ,`jump_path`
+            ,`enable_rule`
+            ,`rule_content`
+            ,`enable_promotion`
+            ,`promotion_content`
+            ,`is_active`
+            ,`position`
+            ,`sort_order`
+            ,`enable_whitelist`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{name,jdbcType=VARCHAR}
+            ,#{imageUrl,jdbcType=VARCHAR}
+            ,#{jumpPath,jdbcType=VARCHAR}
+            ,#{enableRule,jdbcType=VARCHAR}
+            ,#{ruleContent,jdbcType=VARCHAR}
+            ,#{enablePromotion,jdbcType=VARCHAR}
+            ,#{promotionContent,jdbcType=VARCHAR}
+            ,#{isActive,jdbcType=VARCHAR}
+            ,#{position,jdbcType=VARCHAR}
+            ,#{sortOrder,jdbcType=BIGINT}
+            ,#{enableWhitelist,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `banner_config`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('name')">`name` = #{bean.name, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('imageUrl')">`image_url` = #{bean.imageUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('jumpPath')">`jump_path` = #{bean.jumpPath, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('enableRule')">`enable_rule` = #{bean.enableRule, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('ruleContent')">`rule_content` = #{bean.ruleContent, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('enablePromotion')">`enable_promotion` = #{bean.enablePromotion, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('promotionContent')">`promotion_content` = #{bean.promotionContent, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isActive')">`is_active` = #{bean.isActive, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('position')">`position` = #{bean.position, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('sortOrder')">`sort_order` = #{bean.sortOrder, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('enableWhitelist')">`enable_whitelist` = #{bean.enableWhitelist, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `banner_config`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `banner_config`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `banner_config`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

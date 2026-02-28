@@ -12,6 +12,8 @@ public class UserResDTO {
 
     private String source;
 
+    private String displayName;
+
     private String userId;
 
     @Override
@@ -44,6 +46,13 @@ public class UserResDTO {
         return source;
     }
 
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
     public void setSource(String source) {
         this.source = source;
     }

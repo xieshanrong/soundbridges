@@ -1,10 +1,10 @@
 package com.defaulttenant.soundbridges.repository; 
 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_46AD55010541A3F74DAF15343A168E9E; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_70791B893F53C2EFB9E501591763B020; 
 
 public interface LCAPGetRoleNameListCustomizeServiceMapper {
 
-List<AnonymousStructure_70791B893F53C2EFB9E501591763B020> getAnonymousStructure_70791B893F53C2EFB9E501591763B020(); 
+List<AnonymousStructure_46AD55010541A3F74DAF15343A168E9E> getAnonymousStructure_46AD55010541A3F74DAF15343A168E9E(); 
 
 }

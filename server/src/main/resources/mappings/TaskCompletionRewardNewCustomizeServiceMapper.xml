@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated TaskCompletionRewardNewCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.TaskCompletionRewardNewCustomizeServiceMapper">
+
+<resultMap id="defaultDSInviteSoundReward" type="com.defaulttenant.soundbridges.domain.entities.InviteSoundRewardEntity">
+    <result column="id" property="id"/>
+    <result column="created_time" property="createdTime"/>
+    <result column="updated_time" property="updatedTime"/>
+    <result column="created_by" property="createdBy"/>
+    <result column="updated_by" property="updatedBy"/>
+    <result column="user_id" property="userId"/>
+    <result column="task_id" property="taskId"/>
+    <result column="receive_status" property="receiveStatus"/>
+    <result column="reward_time" property="rewardTime"/>
+    <result column="expire_time" property="expireTime"/>
+    <result column="amount" property="amount"/>
+    <result column="material_config_id" property="materialConfigId"/>
+    <result column="ir_id" property="irId"/>
+    <result column="ra_task_id" property="raTaskId"/>
+    <result column="ra_material_config_id" property="raMaterialConfigId"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSInviteSoundReward">
+select * from `invite_sound_reward` 
+<if test=" ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) or materialConfigId!=null or isrId!=null or taskId!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) or isrId!=null or taskId!=null ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) or isrId!=null ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" isrId!=null ">
+	
+<trim prefix="(" suffix=")">
+	`id` = #{isrId}
+</trim>
+</if> 
+<if test=" ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`user_id` = #{global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" taskId!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ra_task_id` = #{taskId}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" materialConfigId!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ra_material_config_id` = #{materialConfigId}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> LIMIT 1
+</select>
+
+<resultMap id="AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C">
+    <id column="T1_C1" property="lCAPUser.id"/>
+    <result column="T1_C2" property="lCAPUser.createdTime"/>
+    <result column="T1_C3" property="lCAPUser.updatedTime"/>
+    <result column="T1_C4" property="lCAPUser.userId"/>
+    <result column="T1_C5" property="lCAPUser.userName"/>
+    <result column="T1_C6" property="lCAPUser.password"/>
+    <result column="T1_C7" property="lCAPUser.phone"/>
+    <result column="T1_C8" property="lCAPUser.email"/>
+    <result column="T1_C9" property="lCAPUser.displayName"/>
+    <result column="T1_C10" property="lCAPUser.status"/>
+    <result column="T1_C11" property="lCAPUser.source"/>
+    <result column="T1_C12" property="lCAPUser.directLeaderId"/>
+    <result column="T1_C13" property="lCAPUser.densePhone"/>
+    <result column="T1_C14" property="lCAPUser.openid"/>
+    <result column="T1_C15" property="lCAPUser.proPictureUrl"/>
+    <result column="T1_C16" property="lCAPUser.insideUser"/>
+</resultMap>
+
+<select id="getAnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C" resultMap="AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C">
+SELECT `lcap_user_49dec6`.`id` `T1_C1`,`lcap_user_49dec6`.`created_time` `T1_C2`,`lcap_user_49dec6`.`updated_time` `T1_C3`,`lcap_user_49dec6`.`user_id` `T1_C4`,`lcap_user_49dec6`.`user_name` `T1_C5`,`lcap_user_49dec6`.`password` `T1_C6`,`lcap_user_49dec6`.`phone` `T1_C7`,`lcap_user_49dec6`.`email` `T1_C8`,`lcap_user_49dec6`.`display_name` `T1_C9`,`lcap_user_49dec6`.`status` `T1_C10`,`lcap_user_49dec6`.`source` `T1_C11`,`lcap_user_49dec6`.`direct_leader_id` `T1_C12`,`lcap_user_49dec6`.`dense_phone` `T1_C13`,`lcap_user_49dec6`.`openid` `T1_C14`,`lcap_user_49dec6`.`pro_picture_url` `T1_C15`,`lcap_user_49dec6`.`inside_user` `T1_C16` FROM `lcap_user_49dec6` 
+<if test=" 1==1 and userId!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`lcap_user_49dec6`.`user_id` = #{userId} 
+</trim> 
+</if>
+</select>
+
+<resultMap id="AnonymousStructure_67835270F457EE7C5D91A9E0E05035B7" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_67835270F457EE7C5D91A9E0E05035B7">
+    <id column="T1_C1" property="inviteSoundReward.id"/>
+    <result column="T1_C2" property="inviteSoundReward.createdTime"/>
+    <result column="T1_C3" property="inviteSoundReward.updatedTime"/>
+    <result column="T1_C4" property="inviteSoundReward.createdBy"/>
+    <result column="T1_C5" property="inviteSoundReward.updatedBy"/>
+    <result column="T1_C6" property="inviteSoundReward.userId"/>
+    <result column="T1_C7" property="inviteSoundReward.taskId"/>
+    <result column="T1_C8" property="inviteSoundReward.receiveStatus"/>
+    <result column="T1_C9" property="inviteSoundReward.rewardTime"/>
+    <result column="T1_C10" property="inviteSoundReward.expireTime"/>
+    <result column="T1_C11" property="inviteSoundReward.amount"/>
+    <result column="T1_C12" property="inviteSoundReward.materialConfigId"/>
+    <result column="T1_C13" property="inviteSoundReward.irId"/>
+    <result column="T1_C14" property="inviteSoundReward.raTaskId"/>
+    <result column="T1_C15" property="inviteSoundReward.raMaterialConfigId"/>
+    <result column="T2_C1" property="registration.id"/>
+    <result column="T2_C2" property="registration.createdTime"/>
+    <result column="T2_C3" property="registration.updatedTime"/>
+    <result column="T2_C4" property="registration.createdBy"/>
+    <result column="T2_C5" property="registration.updatedBy"/>
+    <result column="T2_C6" property="registration.userid"/>
+    <result column="T2_C7" property="registration.denseNumber"/>
+    <result column="T2_C8" property="registration.userNumber"/>
+</resultMap>
+
+<select id="getAnonymousStructure_67835270F457EE7C5D91A9E0E05035B7" resultMap="AnonymousStructure_67835270F457EE7C5D91A9E0E05035B7">
+SELECT `invite_sound_reward`.`id` `T1_C1`,`invite_sound_reward`.`created_time` `T1_C2`,`invite_sound_reward`.`updated_time` `T1_C3`,`invite_sound_reward`.`created_by` `T1_C4`,`invite_sound_reward`.`updated_by` `T1_C5`,`invite_sound_reward`.`user_id` `T1_C6`,`invite_sound_reward`.`task_id` `T1_C7`,`invite_sound_reward`.`receive_status` `T1_C8`,`invite_sound_reward`.`reward_time` `T1_C9`,`invite_sound_reward`.`expire_time` `T1_C10`,`invite_sound_reward`.`amount` `T1_C11`,`invite_sound_reward`.`material_config_id` `T1_C12`,`invite_sound_reward`.`ir_id` `T1_C13`,`invite_sound_reward`.`ra_task_id` `T1_C14`,`invite_sound_reward`.`ra_material_config_id` `T1_C15`,`registration`.`id` `T2_C1`,`registration`.`created_time` `T2_C2`,`registration`.`updated_time` `T2_C3`,`registration`.`created_by` `T2_C4`,`registration`.`updated_by` `T2_C5`,`registration`.`userid` `T2_C6`,`registration`.`dense_number` `T2_C7`,`registration`.`user_number` `T2_C8` FROM `invite_sound_reward` INNER JOIN `registration` ON `invite_sound_reward`.`user_id` = `registration`.`userid` 
+<if test=" 1==1 or ( LCAPUser!=null and LCAPUser.phone!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`invite_sound_reward`.`receive_status` = '1' 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="or">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`invite_sound_reward`.`receive_status` = '2' 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="or">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`invite_sound_reward`.`receive_status` = '3' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( LCAPUser!=null and LCAPUser.phone!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`registration`.`dense_number` = #{LCAPUser.phone} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`invite_sound_reward`.`created_time` 
+<if test=" 1==1 ">
+ASC 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

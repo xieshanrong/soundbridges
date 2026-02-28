@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Arrays;
 import java.math.BigDecimal;
-import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 
 import com.defaulttenant.soundbridges.domain.PageOf;
@@ -33,7 +33,6 @@ import com.defaulttenant.soundbridges.service.dto.filters.FilterWrapper;
 import com.defaulttenant.soundbridges.service.entities.UserWaringEntityService;
 import com.defaulttenant.soundbridges.util.JacksonUtils;
 import com.defaulttenant.soundbridges.web.ApiReturn;
-import com.defaulttenant.soundbridges.web.validation.*;
 
 /**
 * auto generate UserWaringEntity controller
@@ -42,7 +41,7 @@ import com.defaulttenant.soundbridges.web.validation.*;
 */
 @RestController
 public class UserWaringEntityController {
-    @Resource
+    @Autowired
     private UserWaringEntityService service;
 
 
@@ -50,7 +49,6 @@ public class UserWaringEntityController {
     /**
     * auto gen create method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/m/index/tabList/0",rules = { }),@ValidationRuleGroup(value = "/m/index/tabList/textIndex/0",rules = { }),@ValidationRuleGroup(value = "/m/index/textdetail/0",rules = { })})
     @PostMapping("/api/user-waring")
     public ApiReturn<UserWaringEntity> create(@RequestBody UserWaringEntity body) {
         return ApiReturn.of(service.create(body));

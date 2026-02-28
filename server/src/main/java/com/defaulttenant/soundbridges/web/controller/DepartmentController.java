@@ -68,6 +68,7 @@ public class DepartmentController {
                 userData.setEnv("");
                 userData.setUserName(x.getUserName());
                 userData.setSource(x.getSource());
+                userData.setDisplayName(x.getDisplayName());
                 return userData;
             }).collect(Collectors.toList()));
         }catch (Exception e){

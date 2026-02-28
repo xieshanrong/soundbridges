@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetPracticeByUserIdNewCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetPracticeByUserIdNewCustomizeServiceMapper">
+
+<resultMap id="defaultDSAnonymousStructure_BC42584C072ACDD433CD8CC4DEAA285D" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_BC42584C072ACDD433CD8CC4DEAA285D">
+    <result column="id" property="id"/>
+    <result column="content" property="content"/>
+    <result column="type" property="type"/>
+    <result column="media_url" property="mediaUrl"/>
+    <result column="is_user" property="isUser"/>
+    <result column="duration" property="duration"/>
+    <result column="size" property="size"/>
+    <result column="user_id" property="userId"/>
+    <result column="is_guiding" property="isGuiding"/>
+    <result column="guide" property="guide"/>
+    <result column="answer" property="answer"/>
+    <result column="img" property="img"/>
+    <result column="comment_text" property="commentText"/>
+    <result column="feedback_type" property="feedbackType"/>
+    <result column="hasCommented" property="hasCommented"/>
+    <result column="reaction" property="reaction"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSAnonymousStructure_BC42584C072ACDD433CD8CC4DEAA285D">
+select `sac`.`id`,`sac`.`content`,`sac`.`type`,`sac`.`media_url`,`sac`.`is_user`,`sac`.`duration`,`sac`.`size`,`sac`.`user_id`,`sac`.`is_guiding`,`sac`.`guide`,`sac`.`answer`,`sac`.`img`,`ri`.`comment_text`,`ri`.`feedback_type`,IFNULL(`ri`.`has_commented` ,1) `hasCommented`,IFNULL(`ri`.`reaction` ,3) `reaction` from `session_content_a_i` `sac` left join `review_interactions` `ri` on `ri`.`review_id` = `sac`.`id` 
+<if test=" userid!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`sac`.`user_id` = #{userid}
+</trim>
+</if> 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`sac`.`created_time`
+</trim>
+</trim>
+</select>
+</mapper>

@@ -1,14 +1,14 @@
 package com.defaulttenant.soundbridges.domain.entities; 
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect; 
-import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import com.defaulttenant.soundbridges.annotation.Label; 
 import com.defaulttenant.soundbridges.config.DateTimeFormatConfiguration; 
+import com.defaulttenant.soundbridges.domain.enumeration.TemplateEnabledEnumEnum; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
+import com.fasterxml.jackson.annotation.JsonFormat; 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import java.time.ZonedDateTime; 
 import javax.validation.constraints.NotNull; 
-import com.fasterxml.jackson.annotation.JsonFormat; 
-import com.defaulttenant.soundbridges.domain.enumeration.TemplateEnabledEnumEnum; 
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
@@ -41,8 +41,11 @@ public class VideoBusinessCardsConfigEntity {
     @Label("模板状态")
     public TemplateEnabledEnumEnum status;
 
-    @Label("模板图片url")
+    @Label("列表模板图片url")
     public String templateUrl;
+
+    @Label("预览模板图片url")
+    public String preTemplateUrl;
 
     public Long getId() {
         return id;
@@ -114,6 +117,14 @@ public class VideoBusinessCardsConfigEntity {
 
     public void setTemplateUrl(String templateUrl) {
         this.templateUrl = templateUrl; 
+    } 
+
+    public String getPreTemplateUrl() {
+        return preTemplateUrl;
+    } 
+
+    public void setPreTemplateUrl(String preTemplateUrl) {
+        this.preTemplateUrl = preTemplateUrl; 
     } 
 
 }

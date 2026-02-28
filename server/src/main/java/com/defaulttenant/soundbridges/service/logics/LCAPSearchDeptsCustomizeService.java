@@ -1,16 +1,16 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_3907BED3979E5644F47C01719E0EEE26; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_F9E505C142A6B2F09987EA516634F5CD; 
+import com.defaulttenant.soundbridges.repository.LCAPSearchDeptsCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.repository.LCAPSearchDeptsCustomizeServiceMapper; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_0897AFAA83AFC224C278930E426A5B0C; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_FF3D47421C85AD91C2FDAE6821984202; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPSearchDeptsCustomizeService {
@@ -20,12 +20,12 @@ public class LCAPSearchDeptsCustomizeService {
     @Autowired
     private LCAPSearchDeptsCustomizeServiceMapper lCAPSearchDeptsCustomizeServiceMapper;
 
-    public AnonymousStructure_0897AFAA83AFC224C278930E426A5B0C lCAPSearchDepts(String name) {
-        List<AnonymousStructure_FF3D47421C85AD91C2FDAE6821984202> searchList = new ArrayList<>();
-        AnonymousStructure_0897AFAA83AFC224C278930E426A5B0C result = new AnonymousStructure_0897AFAA83AFC224C278930E426A5B0C();
-        searchList = lCAPSearchDeptsCustomizeServiceMapper.getAnonymousStructure_FF3D47421C85AD91C2FDAE6821984202(name); 
-        if ((CommonFunctionUtil.length(searchList).compareTo(0L) > 0)) {
-            result = CommonFunctionUtil.createListPage(CommonFunctionUtil.listTransform(searchList, (item) -> item.lCAPDepartment), CommonFunctionUtil.length(searchList), AnonymousStructure_0897AFAA83AFC224C278930E426A5B0C.class); 
+    public AnonymousStructure_3907BED3979E5644F47C01719E0EEE26 lCAPSearchDepts(String name) {
+        List<AnonymousStructure_F9E505C142A6B2F09987EA516634F5CD> searchList = new ArrayList<>();
+        AnonymousStructure_3907BED3979E5644F47C01719E0EEE26 result = new AnonymousStructure_3907BED3979E5644F47C01719E0EEE26();
+        searchList = lCAPSearchDeptsCustomizeServiceMapper.getAnonymousStructure_F9E505C142A6B2F09987EA516634F5CD(name); 
+        if ((Buildins.function().length(searchList).compareTo(0L) > 0)) {
+            result = Buildins.function().createListPage(Buildins.function().listTransform(searchList, (item) -> item.lCAPDepartment), Buildins.function().length(searchList), AnonymousStructure_3907BED3979E5644F47C01719E0EEE26.class); 
         } else {
         } 
 

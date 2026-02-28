@@ -1,15 +1,16 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_41E12317B9A3FCF32310C95F53CCD59F; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_837EA50927838D51F141F2946B57332B; 
+import com.defaulttenant.soundbridges.repository.GetTemplateurlByCurTempalteIdCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.repository.GetTemplateurlByCurTempalteIdCustomizeServiceMapper; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_30DC60AF19FD05A52A3719624899EAFE; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class GetTemplateurlByCurTempalteIdCustomizeService {
@@ -19,12 +20,12 @@ public class GetTemplateurlByCurTempalteIdCustomizeService {
     @Autowired
     private GetTemplateurlByCurTempalteIdCustomizeServiceMapper getTemplateurlByCurTempalteIdCustomizeServiceMapper;
 
-    public String getTemplateurlByCurTempalteId(String curTempalteId) {
-        List<AnonymousStructure_30DC60AF19FD05A52A3719624899EAFE> variable1 = new ArrayList<>();
-        String result = "";
-        variable1 = getTemplateurlByCurTempalteIdCustomizeServiceMapper.getAnonymousStructure_30DC60AF19FD05A52A3719624899EAFE(curTempalteId); 
-        if (CommonFunctionUtil.hasValue(variable1)) {
-            result = CommonFunctionUtil.listHead(variable1).videoBusinessCardsConfig.templateUrl; 
+    public AnonymousStructure_41E12317B9A3FCF32310C95F53CCD59F getTemplateurlByCurTempalteId(String curTempalteId) {
+        List<AnonymousStructure_837EA50927838D51F141F2946B57332B> variable1 = new ArrayList<>();
+        AnonymousStructure_41E12317B9A3FCF32310C95F53CCD59F result = new AnonymousStructure_41E12317B9A3FCF32310C95F53CCD59F();
+        variable1 = getTemplateurlByCurTempalteIdCustomizeServiceMapper.getAnonymousStructure_837EA50927838D51F141F2946B57332B(curTempalteId); 
+        if (Buildins.function().hasValue(variable1)) {
+            result = Buildins.function().listHead(variable1).videoBusinessCardsConfig; 
         } else {
         } 
 

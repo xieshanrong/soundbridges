@@ -2,7 +2,7 @@ package com.defaulttenant.soundbridges.service.dto.filters.atomic;
 
 import com.defaulttenant.soundbridges.config.Constants;
 import com.defaulttenant.soundbridges.domain.enumeration.ErrorCodeEnum;
-import com.defaulttenant.soundbridges.domain.enumeration.BaseEnum;
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum;
 import com.defaulttenant.soundbridges.exception.HttpCodeException;
 import com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter;
 import com.defaulttenant.soundbridges.util.JacksonUtils;

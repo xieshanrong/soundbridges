@@ -2,9 +2,9 @@ package com.defaulttenant.soundbridges.domain.structure.apis.chatCompletions;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
+import java.math.BigDecimal; 
 import java.util.ArrayList; 
 import java.util.List; 
-import java.math.BigDecimal; 
 
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
 public class ChatCompletionsBodyStructure {

@@ -1,17 +1,18 @@
 package com.defaulttenant.soundbridges.domain.enumeration; 
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
 import com.fasterxml.jackson.annotation.JsonValue; 
-import com.fasterxml.jackson.databind.JsonDeserializer; 
-import com.fasterxml.jackson.databind.DeserializationContext; 
 import com.fasterxml.jackson.core.JsonParser; 
+import com.fasterxml.jackson.databind.DeserializationContext; 
+import com.fasterxml.jackson.databind.JsonDeserializer; 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum; 
 
 @JsonDeserialize(using = UserStatusEnumEnum.UserStatusEnumEnumDeserializer.class)
 public enum UserStatusEnumEnum implements BaseEnum<UserStatusEnumEnum, String>{
 
     FIELD_Normal("Normal", "正常"),
 
-    FIELD_Forbidden("Forbidden", "禁用"),; 
+    FIELD_Forbidden("Forbidden", "禁用"); 
 
     public final String code;
 

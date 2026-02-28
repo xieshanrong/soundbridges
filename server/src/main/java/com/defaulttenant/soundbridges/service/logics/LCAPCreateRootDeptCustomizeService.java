@@ -1,23 +1,23 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPDepartment; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPUserDeptMapping; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_F9E505C142A6B2F09987EA516634F5CD; 
+import com.defaulttenant.soundbridges.repository.LCAPCreateRootDeptCustomizeServiceMapper; 
+import com.defaulttenant.soundbridges.service.dto.filters.atomic.NumericLiteralQueryFilter; 
+import com.defaulttenant.soundbridges.service.dto.filters.logic.binary.compare.EqualQueryFilter; 
+import com.defaulttenant.soundbridges.service.entities.LCAPDepartmentService; 
+import com.defaulttenant.soundbridges.service.entities.LCAPUserDeptMappingService; 
+import com.defaulttenant.soundbridges.util.LambdaParamWrapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPUserDeptMapping; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_47C167E7217746A55100F50A57F637C0; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.service.dto.filters.logic.binary.compare.EqualQueryFilter; 
-import com.defaulttenant.soundbridges.util.LambdaParamWrapper; 
-import com.defaulttenant.soundbridges.repository.LCAPCreateRootDeptCustomizeServiceMapper; 
 import org.slf4j.Logger; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPDepartment; 
-import com.defaulttenant.soundbridges.service.entities.LCAPDepartmentService; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.service.dto.filters.atomic.NumericLiteralQueryFilter; 
-import com.defaulttenant.soundbridges.config.Constants; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_FF3D47421C85AD91C2FDAE6821984202; 
-import com.defaulttenant.soundbridges.service.entities.LCAPUserDeptMappingService; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPCreateRootDeptCustomizeService {
@@ -35,21 +35,21 @@ public class LCAPCreateRootDeptCustomizeService {
 
     public LCAPDepartment lCAPCreateRootDept() {
         LambdaParamWrapper<LCAPDepartment> createDept = new LambdaParamWrapper<>(new LCAPDepartment());
-        List<AnonymousStructure_FF3D47421C85AD91C2FDAE6821984202> searchList = new ArrayList<>();
-        List<AnonymousStructure_47C167E7217746A55100F50A57F637C0> userList = new ArrayList<>();
+        List<AnonymousStructure_F9E505C142A6B2F09987EA516634F5CD> searchList = new ArrayList<>();
+        List<AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C> userList = new ArrayList<>();
         List<LCAPUserDeptMapping> userDeptList = new ArrayList<>();
         LCAPDepartment result = new LCAPDepartment();
-        searchList = lCAPCreateRootDeptCustomizeServiceMapper.getAnonymousStructure_FF3D47421C85AD91C2FDAE6821984202(); 
-        if (CommonFunctionUtil.hasValue(searchList)) {
+        searchList = lCAPCreateRootDeptCustomizeServiceMapper.getAnonymousStructure_F9E505C142A6B2F09987EA516634F5CD(); 
+        if (Buildins.function().hasValue(searchList)) {
         } else {
             createDept.param.name = "根部门"; 
             createDept.param.deptId = "根部门"; 
 
             createDept.param = lCAPDepartmentService.create(createDept.param); 
-            userList = lCAPCreateRootDeptCustomizeServiceMapper.getAnonymousStructure_47C167E7217746A55100F50A57F637C0(); 
-            if (CommonFunctionUtil.hasValue(userList)) {
+            userList = lCAPCreateRootDeptCustomizeServiceMapper.getAnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C(); 
+            if (Buildins.function().hasValue(userList)) {
                 lCAPUserDeptMappingService.deleteBy(new EqualQueryFilter().left(new NumericLiteralQueryFilter("1")).right(new NumericLiteralQueryFilter("1")));
-                userDeptList = CommonFunctionUtil.listTransform(userList, (item) -> CommonFunctionUtil.newWithInitiation(new LCAPUserDeptMapping(), _bean1 -> {
+                userDeptList = Buildins.function().listTransform(userList, (item) -> Buildins.function().newWithInitiation(new LCAPUserDeptMapping(), _bean1 -> {
     _bean1.deptId = createDept.param.deptId; 
     _bean1.isDeptLeader = 0L; 
     _bean1.userId = item.lCAPUser.userId; 

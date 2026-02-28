@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetReportResultsMainCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetReportResultsMainCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_EF54AFB596DC040FB9C1E3658EC463C1" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_EF54AFB596DC040FB9C1E3658EC463C1">
+    <id column="T1_C1" property="reportResultsMain.id"/>
+    <result column="T1_C2" property="reportResultsMain.createdTime"/>
+    <result column="T1_C3" property="reportResultsMain.updatedTime"/>
+    <result column="T1_C4" property="reportResultsMain.createdBy"/>
+    <result column="T1_C5" property="reportResultsMain.updatedBy"/>
+    <result column="T1_C6" property="reportResultsMain.status"/>
+    <result column="T1_C7" property="reportResultsMain.total_chars"/>
+    <result column="T1_C8" property="reportResultsMain.type"/>
+    <result column="T1_C9" property="reportResultsMain.user_id"/>
+    <result column="T1_C10" property="reportResultsMain.readingMaterialCategoryId"/>
+    <result column="T1_C11" property="reportResultsMain.name"/>
+    <result column="T1_C12" property="reportResultsMain.reportScore"/>
+</resultMap>
+
+<select id="getAnonymousStructure_EF54AFB596DC040FB9C1E3658EC463C1" resultMap="AnonymousStructure_EF54AFB596DC040FB9C1E3658EC463C1">
+SELECT `report_results_main`.`id` `T1_C1`,`report_results_main`.`created_time` `T1_C2`,`report_results_main`.`updated_time` `T1_C3`,`report_results_main`.`created_by` `T1_C4`,`report_results_main`.`updated_by` `T1_C5`,`report_results_main`.`status` `T1_C6`,`report_results_main`.`total_chars` `T1_C7`,`report_results_main`.`type` `T1_C8`,`report_results_main`.`user_id` `T1_C9`,`report_results_main`.`reading_material_category_id` `T1_C10`,`report_results_main`.`name` `T1_C11`,`report_results_main`.`report_score` `T1_C12` FROM `report_results_main` 
+<if test=" 1==1 or ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) or readingMaterialCategoryId!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`report_results_main`.`user_id` = #{global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId} 
+</trim> 
+</if> 
+<if test=" 1==1 and readingMaterialCategoryId!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`report_results_main`.`reading_material_category_id` = #{readingMaterialCategoryId} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`report_results_main`.`created_time` 
+<if test=" 1==1 ">
+DESC 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

@@ -1,16 +1,19 @@
 package com.defaulttenant.soundbridges.iam.permission;
 
 import com.defaulttenant.soundbridges.config.Constants;
-import com.defaulttenant.soundbridges.repository.entities.*;
-import com.defaulttenant.soundbridges.service.entities.*;
 import com.defaulttenant.soundbridges.task.permission.model.*;
 import com.defaulttenant.soundbridges.domain.entities.*;
+import com.defaulttenant.soundbridges.service.entities.*;
+import com.defaulttenant.soundbridges.repository.entities.*;
+import com.defaulttenant.soundbridges.service.dto.filters.atomic.*;
+import com.defaulttenant.soundbridges.service.dto.filters.logic.binary.matching.InQueryFilter;
 import com.defaulttenant.soundbridges.service.logics.*;
 import com.defaulttenant.soundbridges.domain.enumeration.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.InitializingBean;
@@ -78,6 +81,7 @@ public class AppStartPermissionDataService  implements InitializingBean {
     private List<String> allClientTypeList =  new ArrayList<>();
     private List<String> targetClientTypeList = new ArrayList<>();
 
+    @Transactional(rollbackFor = Exception.class)
     public void permissionDataProcess(DeployPermissionPack permissionPack) throws Exception {
             handleDeleteEnds();
         // 2. 执行默认权限数据上报逻辑
@@ -152,12 +156,14 @@ public class AppStartPermissionDataService  implements InitializingBean {
             return;
         }
         LCAPRole defaultRole = defaultRoleOpt.get();
-        List<LCAPUser> allUserInDB = userService.list(null);
+        List<String> userIds = userMetaData.stream().map(DeployUserMetaData::getUserId).collect(Collectors.toList());
+        List<LCAPUser> allUserInDB = userService.list( new InQueryFilter()
+                .left(new ColumnQueryFilter("LCAPUser", "lcap_user_49dec6", "userId", "user_id"))
+                .right(new ListLiteralQueryFilter(userIds)));
         if (CollectionUtils.isEmpty(allUserInDB)) {
             log.warn("应用启动时绑定用户和角色关系查询用户数据为空");
             return;
         }
-        Map<String, String> userIdentifierIdMap = allUserInDB.stream().filter(x -> userMetaData.stream().anyMatch(y -> y.getUserName().equals(x.getUserName()))).collect(Collectors.toMap(x -> x.getUserName() + x.getSource(), LCAPUser::getUserId, (v1, v2) -> v1));
         List<LCAPUserRoleMapping> userRoleMappingToSave = userMetaData.stream().map(x -> {
             LCAPUserRoleMapping userRoleMapping = new LCAPUserRoleMapping();
             userRoleMapping.setRoleId(defaultRole.getId());
@@ -353,7 +359,10 @@ public class AppStartPermissionDataService  implements InitializingBean {
         }
 
         List<LCAPUser> userDataToSave = userMetaData.stream().map(buildUserEntityFunc(nowZonedDateTime)).collect(Collectors.toList());
-        List<LCAPUser> allUserInDb = userService.list(null);
+        List<String> userIds = userMetaData.stream().map(DeployUserMetaData::getUserId).collect(Collectors.toList());
+        List<LCAPUser> allUserInDb = userService.list( new InQueryFilter()
+            .left(new ColumnQueryFilter("LCAPUser", "lcap_user_49dec6", "userId", "user_id"))
+            .right(new ListLiteralQueryFilter(userIds)));
         if (CollectionUtils.isEmpty(allUserInDb)) {
             userService.batchCreate(userDataToSave);
             return;

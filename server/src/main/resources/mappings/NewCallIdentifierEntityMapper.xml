@@ -13,6 +13,16 @@
         <result column="ph" jdbcType="VARCHAR" property="ph" />
         <result column="call_identifier" jdbcType="VARCHAR" property="callIdentifier" />
         <result column="party" jdbcType="VARCHAR" property="party" />
+        <result column="audio_atream_url" jdbcType="VARCHAR" property="audioAtreamUrl" />
+        <result column="other_ph" jdbcType="VARCHAR" property="otherPh" />
+        <result column="translate_id" jdbcType="VARCHAR" property="translateId" />
+        <result column="other_translate_id" jdbcType="VARCHAR" property="otherTranslateId" />
+        <result column="video_app_stream_url" jdbcType="VARCHAR" property="videoAppStreamUrl" />
+        <result column="audio_app_stream_url" jdbcType="VARCHAR" property="audioAppStreamUrl" />
+        <result column="other_video_app_stream_url" jdbcType="VARCHAR" property="otherVideoAppStreamUrl" />
+        <result column="other_audio_app_stream_url" jdbcType="VARCHAR" property="otherAudioAppStreamUrl" />
+        <result column="control_application_url" jdbcType="VARCHAR" property="controlApplicationUrl" />
+        <result column="other_control_application_url" jdbcType="VARCHAR" property="otherControlApplicationUrl" />
     </resultMap>
 
     <!--
@@ -30,6 +40,16 @@
             ,`ph`
             ,`call_identifier`
             ,`party`
+            ,`audio_atream_url`
+            ,`other_ph`
+            ,`translate_id`
+            ,`other_translate_id`
+            ,`video_app_stream_url`
+            ,`audio_app_stream_url`
+            ,`other_video_app_stream_url`
+            ,`other_audio_app_stream_url`
+            ,`control_application_url`
+            ,`other_control_application_url`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -40,6 +60,16 @@
             ,#{ph,jdbcType=VARCHAR}
             ,#{callIdentifier,jdbcType=VARCHAR}
             ,#{party,jdbcType=VARCHAR}
+            ,#{audioAtreamUrl,jdbcType=VARCHAR}
+            ,#{otherPh,jdbcType=VARCHAR}
+            ,#{translateId,jdbcType=VARCHAR}
+            ,#{otherTranslateId,jdbcType=VARCHAR}
+            ,#{videoAppStreamUrl,jdbcType=VARCHAR}
+            ,#{audioAppStreamUrl,jdbcType=VARCHAR}
+            ,#{otherVideoAppStreamUrl,jdbcType=VARCHAR}
+            ,#{otherAudioAppStreamUrl,jdbcType=VARCHAR}
+            ,#{controlApplicationUrl,jdbcType=VARCHAR}
+            ,#{otherControlApplicationUrl,jdbcType=VARCHAR}
         )
     </insert>
 
@@ -53,6 +83,16 @@
             ,`ph`
             ,`call_identifier`
             ,`party`
+            ,`audio_atream_url`
+            ,`other_ph`
+            ,`translate_id`
+            ,`other_translate_id`
+            ,`video_app_stream_url`
+            ,`audio_app_stream_url`
+            ,`other_video_app_stream_url`
+            ,`other_audio_app_stream_url`
+            ,`control_application_url`
+            ,`other_control_application_url`
         )
         VALUES
         <foreach collection="list" item="item" index="index" separator=",">
@@ -65,6 +105,16 @@
             ,#{item.ph,jdbcType=VARCHAR}
             ,#{item.callIdentifier,jdbcType=VARCHAR}
             ,#{item.party,jdbcType=VARCHAR}
+            ,#{item.audioAtreamUrl,jdbcType=VARCHAR}
+            ,#{item.otherPh,jdbcType=VARCHAR}
+            ,#{item.translateId,jdbcType=VARCHAR}
+            ,#{item.otherTranslateId,jdbcType=VARCHAR}
+            ,#{item.videoAppStreamUrl,jdbcType=VARCHAR}
+            ,#{item.audioAppStreamUrl,jdbcType=VARCHAR}
+            ,#{item.otherVideoAppStreamUrl,jdbcType=VARCHAR}
+            ,#{item.otherAudioAppStreamUrl,jdbcType=VARCHAR}
+            ,#{item.controlApplicationUrl,jdbcType=VARCHAR}
+            ,#{item.otherControlApplicationUrl,jdbcType=VARCHAR}
          )
         </foreach>
     </insert>
@@ -79,6 +129,16 @@
             <if test="updateFields == null or updateFields.contains('ph')">`ph` = #{bean.ph, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('callIdentifier')">`call_identifier` = #{bean.callIdentifier, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('party')">`party` = #{bean.party, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('audioAtreamUrl')">`audio_atream_url` = #{bean.audioAtreamUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('otherPh')">`other_ph` = #{bean.otherPh, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('translateId')">`translate_id` = #{bean.translateId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('otherTranslateId')">`other_translate_id` = #{bean.otherTranslateId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('videoAppStreamUrl')">`video_app_stream_url` = #{bean.videoAppStreamUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('audioAppStreamUrl')">`audio_app_stream_url` = #{bean.audioAppStreamUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('otherVideoAppStreamUrl')">`other_video_app_stream_url` = #{bean.otherVideoAppStreamUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('otherAudioAppStreamUrl')">`other_audio_app_stream_url` = #{bean.otherAudioAppStreamUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('controlApplicationUrl')">`control_application_url` = #{bean.controlApplicationUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('otherControlApplicationUrl')">`other_control_application_url` = #{bean.otherControlApplicationUrl, jdbcType= VARCHAR},</if>
         </set>
         where `id` = #{bean.id}
     </update>
@@ -135,6 +195,76 @@
                 </foreach>
                 END,
             </if>
+            <if test="updateFields == null or updateFields.contains('audioAtreamUrl')">
+                `audio_atream_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.audioAtreamUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('otherPh')">
+                `other_ph` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.otherPh, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('translateId')">
+                `translate_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.translateId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('otherTranslateId')">
+                `other_translate_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.otherTranslateId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('videoAppStreamUrl')">
+                `video_app_stream_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.videoAppStreamUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('audioAppStreamUrl')">
+                `audio_app_stream_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.audioAppStreamUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('otherVideoAppStreamUrl')">
+                `other_video_app_stream_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.otherVideoAppStreamUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('otherAudioAppStreamUrl')">
+                `other_audio_app_stream_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.otherAudioAppStreamUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('controlApplicationUrl')">
+                `control_application_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.controlApplicationUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('otherControlApplicationUrl')">
+                `other_control_application_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.otherControlApplicationUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
         </set>
         where `id` in
         <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
@@ -183,6 +313,36 @@
                 <when test="property == 'party'">
                     AND `party` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'audioAtreamUrl'">
+                    AND `audio_atream_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'otherPh'">
+                    AND `other_ph` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'translateId'">
+                    AND `translate_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'otherTranslateId'">
+                    AND `other_translate_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'videoAppStreamUrl'">
+                    AND `video_app_stream_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'audioAppStreamUrl'">
+                    AND `audio_app_stream_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'otherVideoAppStreamUrl'">
+                    AND `other_video_app_stream_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'otherAudioAppStreamUrl'">
+                    AND `other_audio_app_stream_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'controlApplicationUrl'">
+                    AND `control_application_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'otherControlApplicationUrl'">
+                    AND `other_control_application_url` = #{value, jdbcType=VARCHAR}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -218,6 +378,36 @@
                 <when test="property == 'party'">
                     AND `party` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'audioAtreamUrl'">
+                    AND `audio_atream_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'otherPh'">
+                    AND `other_ph` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'translateId'">
+                    AND `translate_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'otherTranslateId'">
+                    AND `other_translate_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'videoAppStreamUrl'">
+                    AND `video_app_stream_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'audioAppStreamUrl'">
+                    AND `audio_app_stream_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'otherVideoAppStreamUrl'">
+                    AND `other_video_app_stream_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'otherAudioAppStreamUrl'">
+                    AND `other_audio_app_stream_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'controlApplicationUrl'">
+                    AND `control_application_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'otherControlApplicationUrl'">
+                    AND `other_control_application_url` = #{value, jdbcType=VARCHAR}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -243,6 +433,16 @@
             ,`ph`
             ,`call_identifier`
             ,`party`
+            ,`audio_atream_url`
+            ,`other_ph`
+            ,`translate_id`
+            ,`other_translate_id`
+            ,`video_app_stream_url`
+            ,`audio_app_stream_url`
+            ,`other_video_app_stream_url`
+            ,`other_audio_app_stream_url`
+            ,`control_application_url`
+            ,`other_control_application_url`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -253,6 +453,16 @@
             ,#{ph,jdbcType=VARCHAR}
             ,#{callIdentifier,jdbcType=VARCHAR}
             ,#{party,jdbcType=VARCHAR}
+            ,#{audioAtreamUrl,jdbcType=VARCHAR}
+            ,#{otherPh,jdbcType=VARCHAR}
+            ,#{translateId,jdbcType=VARCHAR}
+            ,#{otherTranslateId,jdbcType=VARCHAR}
+            ,#{videoAppStreamUrl,jdbcType=VARCHAR}
+            ,#{audioAppStreamUrl,jdbcType=VARCHAR}
+            ,#{otherVideoAppStreamUrl,jdbcType=VARCHAR}
+            ,#{otherAudioAppStreamUrl,jdbcType=VARCHAR}
+            ,#{controlApplicationUrl,jdbcType=VARCHAR}
+            ,#{otherControlApplicationUrl,jdbcType=VARCHAR}
         )
     </insert>
 
@@ -267,6 +477,16 @@
         <if test="updateFields == null or updateFields.contains('ph')">`ph` = #{bean.ph, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('callIdentifier')">`call_identifier` = #{bean.callIdentifier, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('party')">`party` = #{bean.party, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('audioAtreamUrl')">`audio_atream_url` = #{bean.audioAtreamUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('otherPh')">`other_ph` = #{bean.otherPh, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('translateId')">`translate_id` = #{bean.translateId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('otherTranslateId')">`other_translate_id` = #{bean.otherTranslateId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('videoAppStreamUrl')">`video_app_stream_url` = #{bean.videoAppStreamUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('audioAppStreamUrl')">`audio_app_stream_url` = #{bean.audioAppStreamUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('otherVideoAppStreamUrl')">`other_video_app_stream_url` = #{bean.otherVideoAppStreamUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('otherAudioAppStreamUrl')">`other_audio_app_stream_url` = #{bean.otherAudioAppStreamUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('controlApplicationUrl')">`control_application_url` = #{bean.controlApplicationUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('otherControlApplicationUrl')">`other_control_application_url` = #{bean.otherControlApplicationUrl, jdbcType= VARCHAR},</if>
         </set>
         where ${filter.sql("mysql")} 
 

@@ -54,6 +54,6 @@ public class SseEventSourceListener extends EventSourceListener {
             log.warn("客户端连接已断开", e);
             return;
         }
-        log.error("sse failure", e);
+        log.error("sse failure, response:{}", response, e);
     }
 }

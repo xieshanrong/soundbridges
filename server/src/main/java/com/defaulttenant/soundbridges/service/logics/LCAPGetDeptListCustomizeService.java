@@ -1,14 +1,14 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_F9E505C142A6B2F09987EA516634F5CD; 
+import com.defaulttenant.soundbridges.repository.LCAPGetDeptListCustomizeServiceMapper; 
 import java.util.ArrayList; 
 import java.util.List; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.repository.LCAPGetDeptListCustomizeServiceMapper; 
-import com.defaulttenant.soundbridges.config.Constants; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_FF3D47421C85AD91C2FDAE6821984202; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPGetDeptListCustomizeService {
@@ -18,9 +18,9 @@ public class LCAPGetDeptListCustomizeService {
     @Autowired
     private LCAPGetDeptListCustomizeServiceMapper lCAPGetDeptListCustomizeServiceMapper;
 
-    public List<AnonymousStructure_FF3D47421C85AD91C2FDAE6821984202> lCAPGetDeptList() {
-        List<AnonymousStructure_FF3D47421C85AD91C2FDAE6821984202> result = new ArrayList<>();
-        result = lCAPGetDeptListCustomizeServiceMapper.getAnonymousStructure_FF3D47421C85AD91C2FDAE6821984202(); 
+    public List<AnonymousStructure_F9E505C142A6B2F09987EA516634F5CD> lCAPGetDeptList() {
+        List<AnonymousStructure_F9E505C142A6B2F09987EA516634F5CD> result = new ArrayList<>();
+        result = lCAPGetDeptListCustomizeServiceMapper.getAnonymousStructure_F9E505C142A6B2F09987EA516634F5CD(); 
         return result;
     } 
 

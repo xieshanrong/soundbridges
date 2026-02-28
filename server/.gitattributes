@@ -1,0 +1,27 @@
+# 核心：让Git自动处理所有文本文件的换行符
+* text=auto
+
+# 可选：明确指定一批常见文本文件类型，加强效果
+*.txt text
+*.java text
+*.kt text
+*.js text
+*.ts text
+*.jsx text
+*.tsx text
+*.json text
+*.xml text
+*.yml text
+*.yaml text
+*.md text
+*.gradle text
+*.properties text
+
+
+*.zip binary
+*.jar binary
+*.war binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.pdf binary

@@ -1,0 +1,1173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated ActivityStatisticsEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.ActivityStatisticsEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.ActivityStatisticsEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="statistic_date" jdbcType="DATE" property="statisticDate" />
+        <result column="statistics_begin_time" jdbcType="TIMESTAMP" property="statisticsBeginTime" />
+        <result column="statistics_end_time" jdbcType="TIMESTAMP" property="statisticsEndTime" />
+        <result column="activity_participant_num" jdbcType="BIGINT" property="activityParticipantNum" />
+        <result column="completed_num20" jdbcType="BIGINT" property="completedNum20" />
+        <result column="rewards_issued_count8" jdbcType="BIGINT" property="rewardsIssuedCount8" />
+        <result column="completed_num70" jdbcType="BIGINT" property="completedNum70" />
+        <result column="rewards_issued_count20" jdbcType="BIGINT" property="rewardsIssuedCount20" />
+        <result column="completed_num170" jdbcType="BIGINT" property="completedNum170" />
+        <result column="rewards_issued_count40" jdbcType="BIGINT" property="rewardsIssuedCount40" />
+        <result column="model_training_start_num" jdbcType="BIGINT" property="modelTrainingStartNum" />
+        <result column="model_training_completed_num" jdbcType="BIGINT" property="modelTrainingCompletedNum" />
+        <result column="task_onlock_num2" jdbcType="BIGINT" property="taskOnlockNum2" />
+        <result column="task_completed_num2" jdbcType="BIGINT" property="taskCompletedNum2" />
+        <result column="task_reward_issued_count2" jdbcType="BIGINT" property="taskRewardIssuedCount2" />
+        <result column="blessing_generation_user_num" jdbcType="BIGINT" property="blessingGenerationUserNum" />
+        <result column="blessing_generation_count" jdbcType="BIGINT" property="blessingGenerationCount" />
+        <result column="blessing_share_user_num" jdbcType="BIGINT" property="blessingShareUserNum" />
+        <result column="blessing_share_count" jdbcType="BIGINT" property="blessingShareCount" />
+        <result column="blessing_check_count" jdbcType="BIGINT" property="blessingCheckCount" />
+        <result column="inviter_user_num" jdbcType="BIGINT" property="inviterUserNum" />
+        <result column="invitation_sent_count" jdbcType="BIGINT" property="invitationSentCount" />
+        <result column="inviter_registered_num" jdbcType="BIGINT" property="inviterRegisteredNum" />
+        <result column="inviter_unfinished_num" jdbcType="BIGINT" property="inviterUnfinishedNum" />
+        <result column="inviter_finished_num" jdbcType="BIGINT" property="inviterFinishedNum" />
+        <result column="inviter_reward_count10" jdbcType="BIGINT" property="inviterRewardCount10" />
+        <result column="activity_statistics_type" jdbcType="VARCHAR" property="activityStatisticsType" />
+        <result column="blessing_temp_generate_count1" jdbcType="BIGINT" property="blessingTempGenerateCount1" />
+        <result column="blessing_temp_share_count1" jdbcType="BIGINT" property="blessingTempShareCount1" />
+        <result column="blessing_temp_generate_count2" jdbcType="BIGINT" property="blessingTempGenerateCount2" />
+        <result column="blessing_temp_share_count2" jdbcType="BIGINT" property="blessingTempShareCount2" />
+        <result column="blessing_temp_generate_count3" jdbcType="BIGINT" property="blessingTempGenerateCount3" />
+        <result column="blessing_temp_share_count3" jdbcType="BIGINT" property="blessingTempShareCount3" />
+        <result column="blessing_temp_generate_coun4" jdbcType="BIGINT" property="blessingTempGenerateCoun4" />
+        <result column="blessing_temp_share_count4" jdbcType="BIGINT" property="blessingTempShareCount4" />
+        <result column="blessing_temp_generate_count5" jdbcType="BIGINT" property="blessingTempGenerateCount5" />
+        <result column="blessing_temp_share_count5" jdbcType="BIGINT" property="blessingTempShareCount5" />
+        <result column="blessing_temp_generate_count6" jdbcType="BIGINT" property="blessingTempGenerateCount6" />
+        <result column="blessing_temp_share_count6" jdbcType="BIGINT" property="blessingTempShareCount6" />
+        <result column="blessing_temp_generate_count7" jdbcType="BIGINT" property="blessingTempGenerateCount7" />
+        <result column="blessing_temp_share_count7" jdbcType="BIGINT" property="blessingTempShareCount7" />
+        <result column="blessing_temp_generate_count8" jdbcType="BIGINT" property="blessingTempGenerateCount8" />
+        <result column="blessing_temp_share_count8" jdbcType="BIGINT" property="blessingTempShareCount8" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.ActivityStatisticsEntity"  >
+        INSERT INTO `activity_statistics` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`statistic_date`
+            ,`statistics_begin_time`
+            ,`statistics_end_time`
+            ,`activity_participant_num`
+            ,`completed_num20`
+            ,`rewards_issued_count8`
+            ,`completed_num70`
+            ,`rewards_issued_count20`
+            ,`completed_num170`
+            ,`rewards_issued_count40`
+            ,`model_training_start_num`
+            ,`model_training_completed_num`
+            ,`task_onlock_num2`
+            ,`task_completed_num2`
+            ,`task_reward_issued_count2`
+            ,`blessing_generation_user_num`
+            ,`blessing_generation_count`
+            ,`blessing_share_user_num`
+            ,`blessing_share_count`
+            ,`blessing_check_count`
+            ,`inviter_user_num`
+            ,`invitation_sent_count`
+            ,`inviter_registered_num`
+            ,`inviter_unfinished_num`
+            ,`inviter_finished_num`
+            ,`inviter_reward_count10`
+            ,`activity_statistics_type`
+            ,`blessing_temp_generate_count1`
+            ,`blessing_temp_share_count1`
+            ,`blessing_temp_generate_count2`
+            ,`blessing_temp_share_count2`
+            ,`blessing_temp_generate_count3`
+            ,`blessing_temp_share_count3`
+            ,`blessing_temp_generate_coun4`
+            ,`blessing_temp_share_count4`
+            ,`blessing_temp_generate_count5`
+            ,`blessing_temp_share_count5`
+            ,`blessing_temp_generate_count6`
+            ,`blessing_temp_share_count6`
+            ,`blessing_temp_generate_count7`
+            ,`blessing_temp_share_count7`
+            ,`blessing_temp_generate_count8`
+            ,`blessing_temp_share_count8`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{statisticDate,jdbcType=DATE}
+            ,#{statisticsBeginTime,jdbcType=TIMESTAMP}
+            ,#{statisticsEndTime,jdbcType=TIMESTAMP}
+            ,#{activityParticipantNum,jdbcType=BIGINT}
+            ,#{completedNum20,jdbcType=BIGINT}
+            ,#{rewardsIssuedCount8,jdbcType=BIGINT}
+            ,#{completedNum70,jdbcType=BIGINT}
+            ,#{rewardsIssuedCount20,jdbcType=BIGINT}
+            ,#{completedNum170,jdbcType=BIGINT}
+            ,#{rewardsIssuedCount40,jdbcType=BIGINT}
+            ,#{modelTrainingStartNum,jdbcType=BIGINT}
+            ,#{modelTrainingCompletedNum,jdbcType=BIGINT}
+            ,#{taskOnlockNum2,jdbcType=BIGINT}
+            ,#{taskCompletedNum2,jdbcType=BIGINT}
+            ,#{taskRewardIssuedCount2,jdbcType=BIGINT}
+            ,#{blessingGenerationUserNum,jdbcType=BIGINT}
+            ,#{blessingGenerationCount,jdbcType=BIGINT}
+            ,#{blessingShareUserNum,jdbcType=BIGINT}
+            ,#{blessingShareCount,jdbcType=BIGINT}
+            ,#{blessingCheckCount,jdbcType=BIGINT}
+            ,#{inviterUserNum,jdbcType=BIGINT}
+            ,#{invitationSentCount,jdbcType=BIGINT}
+            ,#{inviterRegisteredNum,jdbcType=BIGINT}
+            ,#{inviterUnfinishedNum,jdbcType=BIGINT}
+            ,#{inviterFinishedNum,jdbcType=BIGINT}
+            ,#{inviterRewardCount10,jdbcType=BIGINT}
+            ,#{activityStatisticsType,jdbcType=VARCHAR}
+            ,#{blessingTempGenerateCount1,jdbcType=BIGINT}
+            ,#{blessingTempShareCount1,jdbcType=BIGINT}
+            ,#{blessingTempGenerateCount2,jdbcType=BIGINT}
+            ,#{blessingTempShareCount2,jdbcType=BIGINT}
+            ,#{blessingTempGenerateCount3,jdbcType=BIGINT}
+            ,#{blessingTempShareCount3,jdbcType=BIGINT}
+            ,#{blessingTempGenerateCoun4,jdbcType=BIGINT}
+            ,#{blessingTempShareCount4,jdbcType=BIGINT}
+            ,#{blessingTempGenerateCount5,jdbcType=BIGINT}
+            ,#{blessingTempShareCount5,jdbcType=BIGINT}
+            ,#{blessingTempGenerateCount6,jdbcType=BIGINT}
+            ,#{blessingTempShareCount6,jdbcType=BIGINT}
+            ,#{blessingTempGenerateCount7,jdbcType=BIGINT}
+            ,#{blessingTempShareCount7,jdbcType=BIGINT}
+            ,#{blessingTempGenerateCount8,jdbcType=BIGINT}
+            ,#{blessingTempShareCount8,jdbcType=BIGINT}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `activity_statistics` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`statistic_date`
+            ,`statistics_begin_time`
+            ,`statistics_end_time`
+            ,`activity_participant_num`
+            ,`completed_num20`
+            ,`rewards_issued_count8`
+            ,`completed_num70`
+            ,`rewards_issued_count20`
+            ,`completed_num170`
+            ,`rewards_issued_count40`
+            ,`model_training_start_num`
+            ,`model_training_completed_num`
+            ,`task_onlock_num2`
+            ,`task_completed_num2`
+            ,`task_reward_issued_count2`
+            ,`blessing_generation_user_num`
+            ,`blessing_generation_count`
+            ,`blessing_share_user_num`
+            ,`blessing_share_count`
+            ,`blessing_check_count`
+            ,`inviter_user_num`
+            ,`invitation_sent_count`
+            ,`inviter_registered_num`
+            ,`inviter_unfinished_num`
+            ,`inviter_finished_num`
+            ,`inviter_reward_count10`
+            ,`activity_statistics_type`
+            ,`blessing_temp_generate_count1`
+            ,`blessing_temp_share_count1`
+            ,`blessing_temp_generate_count2`
+            ,`blessing_temp_share_count2`
+            ,`blessing_temp_generate_count3`
+            ,`blessing_temp_share_count3`
+            ,`blessing_temp_generate_coun4`
+            ,`blessing_temp_share_count4`
+            ,`blessing_temp_generate_count5`
+            ,`blessing_temp_share_count5`
+            ,`blessing_temp_generate_count6`
+            ,`blessing_temp_share_count6`
+            ,`blessing_temp_generate_count7`
+            ,`blessing_temp_share_count7`
+            ,`blessing_temp_generate_count8`
+            ,`blessing_temp_share_count8`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.statisticDate,jdbcType=DATE}
+            ,#{item.statisticsBeginTime,jdbcType=TIMESTAMP}
+            ,#{item.statisticsEndTime,jdbcType=TIMESTAMP}
+            ,#{item.activityParticipantNum,jdbcType=BIGINT}
+            ,#{item.completedNum20,jdbcType=BIGINT}
+            ,#{item.rewardsIssuedCount8,jdbcType=BIGINT}
+            ,#{item.completedNum70,jdbcType=BIGINT}
+            ,#{item.rewardsIssuedCount20,jdbcType=BIGINT}
+            ,#{item.completedNum170,jdbcType=BIGINT}
+            ,#{item.rewardsIssuedCount40,jdbcType=BIGINT}
+            ,#{item.modelTrainingStartNum,jdbcType=BIGINT}
+            ,#{item.modelTrainingCompletedNum,jdbcType=BIGINT}
+            ,#{item.taskOnlockNum2,jdbcType=BIGINT}
+            ,#{item.taskCompletedNum2,jdbcType=BIGINT}
+            ,#{item.taskRewardIssuedCount2,jdbcType=BIGINT}
+            ,#{item.blessingGenerationUserNum,jdbcType=BIGINT}
+            ,#{item.blessingGenerationCount,jdbcType=BIGINT}
+            ,#{item.blessingShareUserNum,jdbcType=BIGINT}
+            ,#{item.blessingShareCount,jdbcType=BIGINT}
+            ,#{item.blessingCheckCount,jdbcType=BIGINT}
+            ,#{item.inviterUserNum,jdbcType=BIGINT}
+            ,#{item.invitationSentCount,jdbcType=BIGINT}
+            ,#{item.inviterRegisteredNum,jdbcType=BIGINT}
+            ,#{item.inviterUnfinishedNum,jdbcType=BIGINT}
+            ,#{item.inviterFinishedNum,jdbcType=BIGINT}
+            ,#{item.inviterRewardCount10,jdbcType=BIGINT}
+            ,#{item.activityStatisticsType,jdbcType=VARCHAR}
+            ,#{item.blessingTempGenerateCount1,jdbcType=BIGINT}
+            ,#{item.blessingTempShareCount1,jdbcType=BIGINT}
+            ,#{item.blessingTempGenerateCount2,jdbcType=BIGINT}
+            ,#{item.blessingTempShareCount2,jdbcType=BIGINT}
+            ,#{item.blessingTempGenerateCount3,jdbcType=BIGINT}
+            ,#{item.blessingTempShareCount3,jdbcType=BIGINT}
+            ,#{item.blessingTempGenerateCoun4,jdbcType=BIGINT}
+            ,#{item.blessingTempShareCount4,jdbcType=BIGINT}
+            ,#{item.blessingTempGenerateCount5,jdbcType=BIGINT}
+            ,#{item.blessingTempShareCount5,jdbcType=BIGINT}
+            ,#{item.blessingTempGenerateCount6,jdbcType=BIGINT}
+            ,#{item.blessingTempShareCount6,jdbcType=BIGINT}
+            ,#{item.blessingTempGenerateCount7,jdbcType=BIGINT}
+            ,#{item.blessingTempShareCount7,jdbcType=BIGINT}
+            ,#{item.blessingTempGenerateCount8,jdbcType=BIGINT}
+            ,#{item.blessingTempShareCount8,jdbcType=BIGINT}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.ActivityStatisticsEntity" >
+        UPDATE `activity_statistics`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('statisticDate')">`statistic_date` = #{bean.statisticDate, jdbcType= DATE},</if>
+            <if test="updateFields == null or updateFields.contains('statisticsBeginTime')">`statistics_begin_time` = #{bean.statisticsBeginTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('statisticsEndTime')">`statistics_end_time` = #{bean.statisticsEndTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('activityParticipantNum')">`activity_participant_num` = #{bean.activityParticipantNum, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('completedNum20')">`completed_num20` = #{bean.completedNum20, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('rewardsIssuedCount8')">`rewards_issued_count8` = #{bean.rewardsIssuedCount8, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('completedNum70')">`completed_num70` = #{bean.completedNum70, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('rewardsIssuedCount20')">`rewards_issued_count20` = #{bean.rewardsIssuedCount20, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('completedNum170')">`completed_num170` = #{bean.completedNum170, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('rewardsIssuedCount40')">`rewards_issued_count40` = #{bean.rewardsIssuedCount40, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('modelTrainingStartNum')">`model_training_start_num` = #{bean.modelTrainingStartNum, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('modelTrainingCompletedNum')">`model_training_completed_num` = #{bean.modelTrainingCompletedNum, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('taskOnlockNum2')">`task_onlock_num2` = #{bean.taskOnlockNum2, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('taskCompletedNum2')">`task_completed_num2` = #{bean.taskCompletedNum2, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('taskRewardIssuedCount2')">`task_reward_issued_count2` = #{bean.taskRewardIssuedCount2, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingGenerationUserNum')">`blessing_generation_user_num` = #{bean.blessingGenerationUserNum, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingGenerationCount')">`blessing_generation_count` = #{bean.blessingGenerationCount, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingShareUserNum')">`blessing_share_user_num` = #{bean.blessingShareUserNum, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingShareCount')">`blessing_share_count` = #{bean.blessingShareCount, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingCheckCount')">`blessing_check_count` = #{bean.blessingCheckCount, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('inviterUserNum')">`inviter_user_num` = #{bean.inviterUserNum, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('invitationSentCount')">`invitation_sent_count` = #{bean.invitationSentCount, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('inviterRegisteredNum')">`inviter_registered_num` = #{bean.inviterRegisteredNum, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('inviterUnfinishedNum')">`inviter_unfinished_num` = #{bean.inviterUnfinishedNum, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('inviterFinishedNum')">`inviter_finished_num` = #{bean.inviterFinishedNum, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('inviterRewardCount10')">`inviter_reward_count10` = #{bean.inviterRewardCount10, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('activityStatisticsType')">`activity_statistics_type` = #{bean.activityStatisticsType, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount1')">`blessing_temp_generate_count1` = #{bean.blessingTempGenerateCount1, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount1')">`blessing_temp_share_count1` = #{bean.blessingTempShareCount1, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount2')">`blessing_temp_generate_count2` = #{bean.blessingTempGenerateCount2, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount2')">`blessing_temp_share_count2` = #{bean.blessingTempShareCount2, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount3')">`blessing_temp_generate_count3` = #{bean.blessingTempGenerateCount3, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount3')">`blessing_temp_share_count3` = #{bean.blessingTempShareCount3, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCoun4')">`blessing_temp_generate_coun4` = #{bean.blessingTempGenerateCoun4, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount4')">`blessing_temp_share_count4` = #{bean.blessingTempShareCount4, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount5')">`blessing_temp_generate_count5` = #{bean.blessingTempGenerateCount5, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount5')">`blessing_temp_share_count5` = #{bean.blessingTempShareCount5, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount6')">`blessing_temp_generate_count6` = #{bean.blessingTempGenerateCount6, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount6')">`blessing_temp_share_count6` = #{bean.blessingTempShareCount6, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount7')">`blessing_temp_generate_count7` = #{bean.blessingTempGenerateCount7, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount7')">`blessing_temp_share_count7` = #{bean.blessingTempShareCount7, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount8')">`blessing_temp_generate_count8` = #{bean.blessingTempGenerateCount8, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount8')">`blessing_temp_share_count8` = #{bean.blessingTempShareCount8, jdbcType= BIGINT},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.ActivityStatisticsEntity" >
+        UPDATE `activity_statistics`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('statisticDate')">
+                `statistic_date` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.statisticDate, jdbcType=DATE}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('statisticsBeginTime')">
+                `statistics_begin_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.statisticsBeginTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('statisticsEndTime')">
+                `statistics_end_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.statisticsEndTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('activityParticipantNum')">
+                `activity_participant_num` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.activityParticipantNum, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('completedNum20')">
+                `completed_num20` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.completedNum20, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('rewardsIssuedCount8')">
+                `rewards_issued_count8` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.rewardsIssuedCount8, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('completedNum70')">
+                `completed_num70` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.completedNum70, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('rewardsIssuedCount20')">
+                `rewards_issued_count20` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.rewardsIssuedCount20, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('completedNum170')">
+                `completed_num170` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.completedNum170, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('rewardsIssuedCount40')">
+                `rewards_issued_count40` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.rewardsIssuedCount40, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('modelTrainingStartNum')">
+                `model_training_start_num` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.modelTrainingStartNum, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('modelTrainingCompletedNum')">
+                `model_training_completed_num` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.modelTrainingCompletedNum, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('taskOnlockNum2')">
+                `task_onlock_num2` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.taskOnlockNum2, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('taskCompletedNum2')">
+                `task_completed_num2` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.taskCompletedNum2, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('taskRewardIssuedCount2')">
+                `task_reward_issued_count2` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.taskRewardIssuedCount2, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingGenerationUserNum')">
+                `blessing_generation_user_num` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingGenerationUserNum, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingGenerationCount')">
+                `blessing_generation_count` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingGenerationCount, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingShareUserNum')">
+                `blessing_share_user_num` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingShareUserNum, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingShareCount')">
+                `blessing_share_count` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingShareCount, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingCheckCount')">
+                `blessing_check_count` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingCheckCount, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('inviterUserNum')">
+                `inviter_user_num` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.inviterUserNum, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('invitationSentCount')">
+                `invitation_sent_count` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.invitationSentCount, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('inviterRegisteredNum')">
+                `inviter_registered_num` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.inviterRegisteredNum, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('inviterUnfinishedNum')">
+                `inviter_unfinished_num` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.inviterUnfinishedNum, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('inviterFinishedNum')">
+                `inviter_finished_num` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.inviterFinishedNum, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('inviterRewardCount10')">
+                `inviter_reward_count10` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.inviterRewardCount10, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('activityStatisticsType')">
+                `activity_statistics_type` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.activityStatisticsType, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount1')">
+                `blessing_temp_generate_count1` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempGenerateCount1, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount1')">
+                `blessing_temp_share_count1` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempShareCount1, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount2')">
+                `blessing_temp_generate_count2` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempGenerateCount2, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount2')">
+                `blessing_temp_share_count2` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempShareCount2, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount3')">
+                `blessing_temp_generate_count3` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempGenerateCount3, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount3')">
+                `blessing_temp_share_count3` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempShareCount3, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCoun4')">
+                `blessing_temp_generate_coun4` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempGenerateCoun4, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount4')">
+                `blessing_temp_share_count4` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempShareCount4, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount5')">
+                `blessing_temp_generate_count5` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempGenerateCount5, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount5')">
+                `blessing_temp_share_count5` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempShareCount5, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount6')">
+                `blessing_temp_generate_count6` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempGenerateCount6, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount6')">
+                `blessing_temp_share_count6` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempShareCount6, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount7')">
+                `blessing_temp_generate_count7` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempGenerateCount7, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount7')">
+                `blessing_temp_share_count7` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempShareCount7, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount8')">
+                `blessing_temp_generate_count8` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempGenerateCount8, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('blessingTempShareCount8')">
+                `blessing_temp_share_count8` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.blessingTempShareCount8, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `activity_statistics` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `activity_statistics` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `activity_statistics`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'statisticDate'">
+                    AND `statistic_date` = #{value, jdbcType=DATE}
+                </when>
+                <when test="property == 'statisticsBeginTime'">
+                    AND `statistics_begin_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'statisticsEndTime'">
+                    AND `statistics_end_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'activityParticipantNum'">
+                    AND `activity_participant_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'completedNum20'">
+                    AND `completed_num20` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'rewardsIssuedCount8'">
+                    AND `rewards_issued_count8` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'completedNum70'">
+                    AND `completed_num70` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'rewardsIssuedCount20'">
+                    AND `rewards_issued_count20` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'completedNum170'">
+                    AND `completed_num170` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'rewardsIssuedCount40'">
+                    AND `rewards_issued_count40` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'modelTrainingStartNum'">
+                    AND `model_training_start_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'modelTrainingCompletedNum'">
+                    AND `model_training_completed_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'taskOnlockNum2'">
+                    AND `task_onlock_num2` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'taskCompletedNum2'">
+                    AND `task_completed_num2` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'taskRewardIssuedCount2'">
+                    AND `task_reward_issued_count2` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingGenerationUserNum'">
+                    AND `blessing_generation_user_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingGenerationCount'">
+                    AND `blessing_generation_count` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingShareUserNum'">
+                    AND `blessing_share_user_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingShareCount'">
+                    AND `blessing_share_count` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingCheckCount'">
+                    AND `blessing_check_count` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'inviterUserNum'">
+                    AND `inviter_user_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'invitationSentCount'">
+                    AND `invitation_sent_count` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'inviterRegisteredNum'">
+                    AND `inviter_registered_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'inviterUnfinishedNum'">
+                    AND `inviter_unfinished_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'inviterFinishedNum'">
+                    AND `inviter_finished_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'inviterRewardCount10'">
+                    AND `inviter_reward_count10` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'activityStatisticsType'">
+                    AND `activity_statistics_type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'blessingTempGenerateCount1'">
+                    AND `blessing_temp_generate_count1` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount1'">
+                    AND `blessing_temp_share_count1` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempGenerateCount2'">
+                    AND `blessing_temp_generate_count2` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount2'">
+                    AND `blessing_temp_share_count2` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempGenerateCount3'">
+                    AND `blessing_temp_generate_count3` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount3'">
+                    AND `blessing_temp_share_count3` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempGenerateCoun4'">
+                    AND `blessing_temp_generate_coun4` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount4'">
+                    AND `blessing_temp_share_count4` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempGenerateCount5'">
+                    AND `blessing_temp_generate_count5` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount5'">
+                    AND `blessing_temp_share_count5` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempGenerateCount6'">
+                    AND `blessing_temp_generate_count6` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount6'">
+                    AND `blessing_temp_share_count6` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempGenerateCount7'">
+                    AND `blessing_temp_generate_count7` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount7'">
+                    AND `blessing_temp_share_count7` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempGenerateCount8'">
+                    AND `blessing_temp_generate_count8` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount8'">
+                    AND `blessing_temp_share_count8` = #{value, jdbcType=BIGINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `activity_statistics` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'statisticDate'">
+                    AND `statistic_date` = #{value, jdbcType=DATE}
+                </when>
+                <when test="property == 'statisticsBeginTime'">
+                    AND `statistics_begin_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'statisticsEndTime'">
+                    AND `statistics_end_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'activityParticipantNum'">
+                    AND `activity_participant_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'completedNum20'">
+                    AND `completed_num20` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'rewardsIssuedCount8'">
+                    AND `rewards_issued_count8` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'completedNum70'">
+                    AND `completed_num70` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'rewardsIssuedCount20'">
+                    AND `rewards_issued_count20` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'completedNum170'">
+                    AND `completed_num170` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'rewardsIssuedCount40'">
+                    AND `rewards_issued_count40` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'modelTrainingStartNum'">
+                    AND `model_training_start_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'modelTrainingCompletedNum'">
+                    AND `model_training_completed_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'taskOnlockNum2'">
+                    AND `task_onlock_num2` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'taskCompletedNum2'">
+                    AND `task_completed_num2` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'taskRewardIssuedCount2'">
+                    AND `task_reward_issued_count2` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingGenerationUserNum'">
+                    AND `blessing_generation_user_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingGenerationCount'">
+                    AND `blessing_generation_count` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingShareUserNum'">
+                    AND `blessing_share_user_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingShareCount'">
+                    AND `blessing_share_count` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingCheckCount'">
+                    AND `blessing_check_count` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'inviterUserNum'">
+                    AND `inviter_user_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'invitationSentCount'">
+                    AND `invitation_sent_count` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'inviterRegisteredNum'">
+                    AND `inviter_registered_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'inviterUnfinishedNum'">
+                    AND `inviter_unfinished_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'inviterFinishedNum'">
+                    AND `inviter_finished_num` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'inviterRewardCount10'">
+                    AND `inviter_reward_count10` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'activityStatisticsType'">
+                    AND `activity_statistics_type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'blessingTempGenerateCount1'">
+                    AND `blessing_temp_generate_count1` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount1'">
+                    AND `blessing_temp_share_count1` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempGenerateCount2'">
+                    AND `blessing_temp_generate_count2` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount2'">
+                    AND `blessing_temp_share_count2` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempGenerateCount3'">
+                    AND `blessing_temp_generate_count3` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount3'">
+                    AND `blessing_temp_share_count3` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempGenerateCoun4'">
+                    AND `blessing_temp_generate_coun4` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount4'">
+                    AND `blessing_temp_share_count4` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempGenerateCount5'">
+                    AND `blessing_temp_generate_count5` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount5'">
+                    AND `blessing_temp_share_count5` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempGenerateCount6'">
+                    AND `blessing_temp_generate_count6` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount6'">
+                    AND `blessing_temp_share_count6` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempGenerateCount7'">
+                    AND `blessing_temp_generate_count7` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount7'">
+                    AND `blessing_temp_share_count7` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempGenerateCount8'">
+                    AND `blessing_temp_generate_count8` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'blessingTempShareCount8'">
+                    AND `blessing_temp_share_count8` = #{value, jdbcType=BIGINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `activity_statistics`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.ActivityStatisticsEntity">
+        INSERT INTO `activity_statistics` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`statistic_date`
+            ,`statistics_begin_time`
+            ,`statistics_end_time`
+            ,`activity_participant_num`
+            ,`completed_num20`
+            ,`rewards_issued_count8`
+            ,`completed_num70`
+            ,`rewards_issued_count20`
+            ,`completed_num170`
+            ,`rewards_issued_count40`
+            ,`model_training_start_num`
+            ,`model_training_completed_num`
+            ,`task_onlock_num2`
+            ,`task_completed_num2`
+            ,`task_reward_issued_count2`
+            ,`blessing_generation_user_num`
+            ,`blessing_generation_count`
+            ,`blessing_share_user_num`
+            ,`blessing_share_count`
+            ,`blessing_check_count`
+            ,`inviter_user_num`
+            ,`invitation_sent_count`
+            ,`inviter_registered_num`
+            ,`inviter_unfinished_num`
+            ,`inviter_finished_num`
+            ,`inviter_reward_count10`
+            ,`activity_statistics_type`
+            ,`blessing_temp_generate_count1`
+            ,`blessing_temp_share_count1`
+            ,`blessing_temp_generate_count2`
+            ,`blessing_temp_share_count2`
+            ,`blessing_temp_generate_count3`
+            ,`blessing_temp_share_count3`
+            ,`blessing_temp_generate_coun4`
+            ,`blessing_temp_share_count4`
+            ,`blessing_temp_generate_count5`
+            ,`blessing_temp_share_count5`
+            ,`blessing_temp_generate_count6`
+            ,`blessing_temp_share_count6`
+            ,`blessing_temp_generate_count7`
+            ,`blessing_temp_share_count7`
+            ,`blessing_temp_generate_count8`
+            ,`blessing_temp_share_count8`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{statisticDate,jdbcType=DATE}
+            ,#{statisticsBeginTime,jdbcType=TIMESTAMP}
+            ,#{statisticsEndTime,jdbcType=TIMESTAMP}
+            ,#{activityParticipantNum,jdbcType=BIGINT}
+            ,#{completedNum20,jdbcType=BIGINT}
+            ,#{rewardsIssuedCount8,jdbcType=BIGINT}
+            ,#{completedNum70,jdbcType=BIGINT}
+            ,#{rewardsIssuedCount20,jdbcType=BIGINT}
+            ,#{completedNum170,jdbcType=BIGINT}
+            ,#{rewardsIssuedCount40,jdbcType=BIGINT}
+            ,#{modelTrainingStartNum,jdbcType=BIGINT}
+            ,#{modelTrainingCompletedNum,jdbcType=BIGINT}
+            ,#{taskOnlockNum2,jdbcType=BIGINT}
+            ,#{taskCompletedNum2,jdbcType=BIGINT}
+            ,#{taskRewardIssuedCount2,jdbcType=BIGINT}
+            ,#{blessingGenerationUserNum,jdbcType=BIGINT}
+            ,#{blessingGenerationCount,jdbcType=BIGINT}
+            ,#{blessingShareUserNum,jdbcType=BIGINT}
+            ,#{blessingShareCount,jdbcType=BIGINT}
+            ,#{blessingCheckCount,jdbcType=BIGINT}
+            ,#{inviterUserNum,jdbcType=BIGINT}
+            ,#{invitationSentCount,jdbcType=BIGINT}
+            ,#{inviterRegisteredNum,jdbcType=BIGINT}
+            ,#{inviterUnfinishedNum,jdbcType=BIGINT}
+            ,#{inviterFinishedNum,jdbcType=BIGINT}
+            ,#{inviterRewardCount10,jdbcType=BIGINT}
+            ,#{activityStatisticsType,jdbcType=VARCHAR}
+            ,#{blessingTempGenerateCount1,jdbcType=BIGINT}
+            ,#{blessingTempShareCount1,jdbcType=BIGINT}
+            ,#{blessingTempGenerateCount2,jdbcType=BIGINT}
+            ,#{blessingTempShareCount2,jdbcType=BIGINT}
+            ,#{blessingTempGenerateCount3,jdbcType=BIGINT}
+            ,#{blessingTempShareCount3,jdbcType=BIGINT}
+            ,#{blessingTempGenerateCoun4,jdbcType=BIGINT}
+            ,#{blessingTempShareCount4,jdbcType=BIGINT}
+            ,#{blessingTempGenerateCount5,jdbcType=BIGINT}
+            ,#{blessingTempShareCount5,jdbcType=BIGINT}
+            ,#{blessingTempGenerateCount6,jdbcType=BIGINT}
+            ,#{blessingTempShareCount6,jdbcType=BIGINT}
+            ,#{blessingTempGenerateCount7,jdbcType=BIGINT}
+            ,#{blessingTempShareCount7,jdbcType=BIGINT}
+            ,#{blessingTempGenerateCount8,jdbcType=BIGINT}
+            ,#{blessingTempShareCount8,jdbcType=BIGINT}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `activity_statistics`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('statisticDate')">`statistic_date` = #{bean.statisticDate, jdbcType= DATE},</if>
+        <if test="updateFields == null or updateFields.contains('statisticsBeginTime')">`statistics_begin_time` = #{bean.statisticsBeginTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('statisticsEndTime')">`statistics_end_time` = #{bean.statisticsEndTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('activityParticipantNum')">`activity_participant_num` = #{bean.activityParticipantNum, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('completedNum20')">`completed_num20` = #{bean.completedNum20, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('rewardsIssuedCount8')">`rewards_issued_count8` = #{bean.rewardsIssuedCount8, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('completedNum70')">`completed_num70` = #{bean.completedNum70, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('rewardsIssuedCount20')">`rewards_issued_count20` = #{bean.rewardsIssuedCount20, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('completedNum170')">`completed_num170` = #{bean.completedNum170, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('rewardsIssuedCount40')">`rewards_issued_count40` = #{bean.rewardsIssuedCount40, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('modelTrainingStartNum')">`model_training_start_num` = #{bean.modelTrainingStartNum, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('modelTrainingCompletedNum')">`model_training_completed_num` = #{bean.modelTrainingCompletedNum, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('taskOnlockNum2')">`task_onlock_num2` = #{bean.taskOnlockNum2, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('taskCompletedNum2')">`task_completed_num2` = #{bean.taskCompletedNum2, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('taskRewardIssuedCount2')">`task_reward_issued_count2` = #{bean.taskRewardIssuedCount2, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingGenerationUserNum')">`blessing_generation_user_num` = #{bean.blessingGenerationUserNum, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingGenerationCount')">`blessing_generation_count` = #{bean.blessingGenerationCount, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingShareUserNum')">`blessing_share_user_num` = #{bean.blessingShareUserNum, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingShareCount')">`blessing_share_count` = #{bean.blessingShareCount, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingCheckCount')">`blessing_check_count` = #{bean.blessingCheckCount, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('inviterUserNum')">`inviter_user_num` = #{bean.inviterUserNum, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('invitationSentCount')">`invitation_sent_count` = #{bean.invitationSentCount, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('inviterRegisteredNum')">`inviter_registered_num` = #{bean.inviterRegisteredNum, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('inviterUnfinishedNum')">`inviter_unfinished_num` = #{bean.inviterUnfinishedNum, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('inviterFinishedNum')">`inviter_finished_num` = #{bean.inviterFinishedNum, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('inviterRewardCount10')">`inviter_reward_count10` = #{bean.inviterRewardCount10, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('activityStatisticsType')">`activity_statistics_type` = #{bean.activityStatisticsType, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount1')">`blessing_temp_generate_count1` = #{bean.blessingTempGenerateCount1, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempShareCount1')">`blessing_temp_share_count1` = #{bean.blessingTempShareCount1, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount2')">`blessing_temp_generate_count2` = #{bean.blessingTempGenerateCount2, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempShareCount2')">`blessing_temp_share_count2` = #{bean.blessingTempShareCount2, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount3')">`blessing_temp_generate_count3` = #{bean.blessingTempGenerateCount3, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempShareCount3')">`blessing_temp_share_count3` = #{bean.blessingTempShareCount3, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempGenerateCoun4')">`blessing_temp_generate_coun4` = #{bean.blessingTempGenerateCoun4, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempShareCount4')">`blessing_temp_share_count4` = #{bean.blessingTempShareCount4, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount5')">`blessing_temp_generate_count5` = #{bean.blessingTempGenerateCount5, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempShareCount5')">`blessing_temp_share_count5` = #{bean.blessingTempShareCount5, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount6')">`blessing_temp_generate_count6` = #{bean.blessingTempGenerateCount6, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempShareCount6')">`blessing_temp_share_count6` = #{bean.blessingTempShareCount6, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount7')">`blessing_temp_generate_count7` = #{bean.blessingTempGenerateCount7, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempShareCount7')">`blessing_temp_share_count7` = #{bean.blessingTempShareCount7, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempGenerateCount8')">`blessing_temp_generate_count8` = #{bean.blessingTempGenerateCount8, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('blessingTempShareCount8')">`blessing_temp_share_count8` = #{bean.blessingTempShareCount8, jdbcType= BIGINT},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `activity_statistics`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `activity_statistics`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `activity_statistics`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

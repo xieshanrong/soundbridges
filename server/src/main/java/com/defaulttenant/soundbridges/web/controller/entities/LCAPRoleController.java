@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Arrays;
 import java.math.BigDecimal;
-import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 
 import com.defaulttenant.soundbridges.domain.PageOf;
@@ -33,7 +33,6 @@ import com.defaulttenant.soundbridges.service.dto.filters.FilterWrapper;
 import com.defaulttenant.soundbridges.service.entities.LCAPRoleService;
 import com.defaulttenant.soundbridges.util.JacksonUtils;
 import com.defaulttenant.soundbridges.web.ApiReturn;
-import com.defaulttenant.soundbridges.web.validation.*;
 
 /**
 * auto generate LCAPRole controller
@@ -42,14 +41,13 @@ import com.defaulttenant.soundbridges.web.validation.*;
 */
 @RestController
 public class LCAPRoleController {
-    @Resource
+    @Autowired
     private LCAPRoleService service;
 
 
     /**
     * auto gen get method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/permissionCenter/roleManagement/0",rules = { })})
     @GetMapping("/api/l-c-a-p-role")
     public ApiReturn<LCAPRole> get( @RequestParam(required = true) Long id ) { 
         return ApiReturn.of(service.get( id )); 
@@ -59,7 +57,6 @@ public class LCAPRoleController {
     /**
     * auto gen create method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/permissionCenter/roleManagement/0",rules = { @ValidationRule(value = "maxLength",targetName = "body.name",argvs = "{\"max\":50}"),@ValidationRule(value = "maxLength",targetName = "body.description",argvs = "{\"max\":150}")})})
     @PostMapping("/api/l-c-a-p-role")
     public ApiReturn<LCAPRole> create(@RequestBody LCAPRole body) {
         return ApiReturn.of(service.create(body));
@@ -68,7 +65,6 @@ public class LCAPRoleController {
     /**
     * auto gen update method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/permissionCenter/roleManagement/0",rules = { @ValidationRule(value = "maxLength",targetName = "filter.entity.name",argvs = "{\"max\":50}"),@ValidationRule(value = "maxLength",targetName = "filter.entity.description",argvs = "{\"max\":150}")})})
     @PutMapping("/api/l-c-a-p-role")
     public ApiReturn<LCAPRole> update(@RequestBody EntityFilter filter) {
         if (filter == null || filter.getEntity() == null) {
@@ -83,7 +79,6 @@ public class LCAPRoleController {
     /**
     * auto gen delete method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/permissionCenter/roleManagement/0",rules = { })})
     @DeleteMapping("/api/l-c-a-p-role")
     public ApiReturn<Long> delete( @RequestParam(required = true) Long id ) { 
         return ApiReturn.of(service.delete( id )); 

@@ -1,16 +1,16 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_77958136444F8791AC740F17B78E0844; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A4435D91E046C17D35D7B07D19FAA844; 
+import com.defaulttenant.soundbridges.repository.LCAPGetDeptUsersCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_C477D5E68C0A882A877BCEEA4EA2DE1E; 
-import com.defaulttenant.soundbridges.config.Constants; 
-import com.defaulttenant.soundbridges.repository.LCAPGetDeptUsersCustomizeServiceMapper; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPGetDeptUsersCustomizeService {
@@ -20,13 +20,13 @@ public class LCAPGetDeptUsersCustomizeService {
     @Autowired
     private LCAPGetDeptUsersCustomizeServiceMapper lCAPGetDeptUsersCustomizeServiceMapper;
 
-    public AnonymousStructure_C477D5E68C0A882A877BCEEA4EA2DE1E lCAPGetDeptUsers(String deptId, Long page, Long size) {
-        List<AnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA> searchList = new ArrayList<>();
-        AnonymousStructure_C477D5E68C0A882A877BCEEA4EA2DE1E result = new AnonymousStructure_C477D5E68C0A882A877BCEEA4EA2DE1E();
-        if (CommonFunctionUtil.hasValue(deptId)) {
-            searchList = lCAPGetDeptUsersCustomizeServiceMapper.getAnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA(deptId); 
-            if ((CommonFunctionUtil.length(searchList).compareTo(0L) > 0)) {
-                result = CommonFunctionUtil.paginateList(searchList, page, size, AnonymousStructure_C477D5E68C0A882A877BCEEA4EA2DE1E.class); 
+    public AnonymousStructure_77958136444F8791AC740F17B78E0844 lCAPGetDeptUsers(String deptId, Long page, Long size) {
+        List<AnonymousStructure_A4435D91E046C17D35D7B07D19FAA844> searchList = new ArrayList<>();
+        AnonymousStructure_77958136444F8791AC740F17B78E0844 result = new AnonymousStructure_77958136444F8791AC740F17B78E0844();
+        if (Buildins.function().hasValue(deptId)) {
+            searchList = lCAPGetDeptUsersCustomizeServiceMapper.getAnonymousStructure_A4435D91E046C17D35D7B07D19FAA844(deptId); 
+            if ((Buildins.function().length(searchList).compareTo(0L) > 0)) {
+                result = Buildins.function().paginateList(searchList, page, size, AnonymousStructure_77958136444F8791AC740F17B78E0844.class); 
             } else {
             } 
 

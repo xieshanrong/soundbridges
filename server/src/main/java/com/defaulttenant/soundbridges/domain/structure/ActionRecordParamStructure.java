@@ -1,17 +1,21 @@
 package com.defaulttenant.soundbridges.domain.structure; 
 
+import com.defaulttenant.soundbridges.annotation.Label; 
+import com.defaulttenant.soundbridges.domain.enumeration.ActionRecordTypeEnumEnum; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.defaulttenant.soundbridges.domain.enumeration.ActionRecordTypeEnumEnum; 
 
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
 public class ActionRecordParamStructure {
 
+    @Label("操作类型")
     public ActionRecordTypeEnumEnum type;
 
+    @Label("用户id")
     public String userId;
 
-    public String displayName;
+    @Label("操作内容")
+    public String logContent;
 
     public ActionRecordTypeEnumEnum getType() {
         return type;
@@ -29,12 +33,12 @@ public class ActionRecordParamStructure {
         this.userId = userId; 
     } 
 
-    public String getDisplayName() {
-        return displayName;
+    public String getLogContent() {
+        return logContent;
     } 
 
-    public void setDisplayName(String displayName) {
-        this.displayName = displayName; 
+    public void setLogContent(String logContent) {
+        this.logContent = logContent; 
     } 
 
 }

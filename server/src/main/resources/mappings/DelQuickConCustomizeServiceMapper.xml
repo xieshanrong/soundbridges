@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated DelQuickConCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.DelQuickConCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_6610419D2DD86CE1DEEA300F43788C6D" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_6610419D2DD86CE1DEEA300F43788C6D">
+    <id column="T1_C1" property="quickCate.id"/>
+    <result column="T1_C2" property="quickCate.createdTime"/>
+    <result column="T1_C3" property="quickCate.updatedTime"/>
+    <result column="T1_C4" property="quickCate.createdBy"/>
+    <result column="T1_C5" property="quickCate.updatedBy"/>
+    <result column="T1_C6" property="quickCate.cateName"/>
+    <result column="T1_C7" property="quickCate.createUId"/>
+</resultMap>
+
+<select id="getAnonymousStructure_6610419D2DD86CE1DEEA300F43788C6D" resultMap="AnonymousStructure_6610419D2DD86CE1DEEA300F43788C6D">
+SELECT `quick_cate`.`id` `T1_C1`,`quick_cate`.`created_time` `T1_C2`,`quick_cate`.`updated_time` `T1_C3`,`quick_cate`.`created_by` `T1_C4`,`quick_cate`.`updated_by` `T1_C5`,`quick_cate`.`cate_name` `T1_C6`,`quick_cate`.`create_u_id` `T1_C7` FROM `quick_cate` 
+<if test=" 1==1 or cId!=null or ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`quick_cate`.`create_u_id` = #{global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId} 
+</trim> 
+</if> 
+<if test=" 1==1 and cId!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`quick_cate`.`id` = #{cId} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+
+<resultMap id="AnonymousStructure_AE1EDA9E7CC929734F800CA9DAB4E5FF" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_AE1EDA9E7CC929734F800CA9DAB4E5FF">
+    <id column="T1_C1" property="quickCateContent.id"/>
+    <result column="T1_C2" property="quickCateContent.createdTime"/>
+    <result column="T1_C3" property="quickCateContent.updatedTime"/>
+    <result column="T1_C4" property="quickCateContent.createdBy"/>
+    <result column="T1_C5" property="quickCateContent.updatedBy"/>
+    <result column="T1_C6" property="quickCateContent.content"/>
+    <result column="T1_C7" property="quickCateContent.cateId"/>
+</resultMap>
+
+<select id="getAnonymousStructure_AE1EDA9E7CC929734F800CA9DAB4E5FF" resultMap="AnonymousStructure_AE1EDA9E7CC929734F800CA9DAB4E5FF">
+SELECT `quick_cate_content`.`id` `T1_C1`,`quick_cate_content`.`created_time` `T1_C2`,`quick_cate_content`.`updated_time` `T1_C3`,`quick_cate_content`.`created_by` `T1_C4`,`quick_cate_content`.`updated_by` `T1_C5`,`quick_cate_content`.`content` `T1_C6`,`quick_cate_content`.`cate_id` `T1_C7` FROM `quick_cate_content` 
+<if test=" 1==1 and cId!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`quick_cate_content`.`cate_id` = #{cId} 
+</trim> 
+</if>
+</select>
+</mapper>

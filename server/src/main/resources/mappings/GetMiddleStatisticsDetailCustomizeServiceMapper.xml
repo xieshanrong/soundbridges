@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetMiddleStatisticsDetailCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetMiddleStatisticsDetailCustomizeServiceMapper">
+
+<resultMap id="defaultDSAnonymousStructure_76D2D2958D52C0F5889F3B1DA4790750" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_76D2D2958D52C0F5889F3B1DA4790750">
+    <result column="numA" property="numA"/>
+    <result column="numB" property="numB"/>
+    <result column="numX" property="numX"/>
+    <result column="callId" property="callId"/>
+    <result column="callStatus" property="callStatus"/>
+    <result column="totalTime" property="totalTime"/>
+    <result column="ringingTime" property="ringingTime"/>
+    <result column="hangUpTime" property="hangUpTime"/>
+    <result column="created_time" property="createdTime"/>
+    <result column="updated_time" property="updatedTime"/>
+    <result column="model_id" property="modelId"/>
+    <result column="remarks" property="remarks"/>
+    <result column="id" property="id"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSAnonymousStructure_76D2D2958D52C0F5889F3B1DA4790750">
+SELECT `num_a` `numA`,`num_b` `numB`,`num_x` `numX`,`call_id` `callId`,IF(`hang_up_time` IS NOT NULL ,'已接通' ,'未接通') `callStatus`,IF(`hang_up_time` IS NOT NULL and `ringing_time` IS NOT NULL ,TIMESTAMPDIFF(SECOND ,STR_TO_DATE(`ringing_time` ,'%Y-%m-%d %H:%i:%s') ,STR_TO_DATE(`hang_up_time` ,'%Y-%m-%d %H:%i:%s')) ,NULL) `totalTime`,`ringing_time` `ringingTime`,`hang_up_time` `hangUpTime`,`created_time`,`updated_time`,`model_id`,`remarks`,`id` FROM `middle_call_records` 
+<if test=" 1==1 or ( fiter!=null and fiter.numA!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	1 = 1 
+<if test=" ( fiter!=null and fiter.numA!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")" prefixOverrides="and |or">
+		
+	<if test="hasNumA==true">
+	     `num_a` = #{fiter.numA}
+	</if>
+	
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`created_time` DESC
+</trim>
+</trim>
+</select>
+</mapper>

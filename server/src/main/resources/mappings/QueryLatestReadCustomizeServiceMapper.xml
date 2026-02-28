@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated QueryLatestReadCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.QueryLatestReadCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_E567A3002B3B9002ECDB45BA330722AB" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_E567A3002B3B9002ECDB45BA330722AB">
+    <id column="T1_C1" property="materialRecordFrequency.id"/>
+    <result column="T1_C2" property="materialRecordFrequency.materialId"/>
+    <result column="T1_C3" property="materialRecordFrequency.updatedTime"/>
+</resultMap>
+
+<select id="getAnonymousStructure_E567A3002B3B9002ECDB45BA330722AB" resultMap="AnonymousStructure_E567A3002B3B9002ECDB45BA330722AB">
+SELECT `material_record_frequency`.`id` `T1_C1`,`material_record_frequency`.`material_id` `T1_C2`,`material_record_frequency`.`updated_time` `T1_C3` FROM `material_record_frequency` 
+<if test=" 1==1 or id!=null or userid!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and id!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`material_record_frequency`.`target_id` = #{id} 
+</trim> 
+</if> 
+<if test=" 1==1 and userid!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`material_record_frequency`.`user_id` = #{userid} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`material_record_frequency`.`updated_time` 
+<if test=" 1==1 ">
+DESC 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

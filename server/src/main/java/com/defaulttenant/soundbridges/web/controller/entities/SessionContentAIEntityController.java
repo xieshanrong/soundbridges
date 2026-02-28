@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Arrays;
 import java.math.BigDecimal;
-import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 
 import com.defaulttenant.soundbridges.domain.PageOf;
@@ -33,7 +33,6 @@ import com.defaulttenant.soundbridges.service.dto.filters.FilterWrapper;
 import com.defaulttenant.soundbridges.service.entities.SessionContentAIEntityService;
 import com.defaulttenant.soundbridges.util.JacksonUtils;
 import com.defaulttenant.soundbridges.web.ApiReturn;
-import com.defaulttenant.soundbridges.web.validation.*;
 
 /**
 * auto generate SessionContentAIEntity controller
@@ -42,7 +41,7 @@ import com.defaulttenant.soundbridges.web.validation.*;
 */
 @RestController
 public class SessionContentAIEntityController {
-    @Resource
+    @Autowired
     private SessionContentAIEntityService service;
 
 
@@ -50,7 +49,6 @@ public class SessionContentAIEntityController {
     /**
     * auto gen create method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/m/index/practiceAI/0",rules = { }),@ValidationRuleGroup(value = "/m/index/practiceAI/2",rules = { }),@ValidationRuleGroup(value = "/m/index/practiceAI/3",rules = { }),@ValidationRuleGroup(value = "/m/index/practiceAI/4",rules = { }),@ValidationRuleGroup(value = "/m/index/practiceAI/1",rules = { })})
     @PostMapping("/api/session-content-a-i")
     public ApiReturn<SessionContentAIEntity> create(@RequestBody SessionContentAIEntity body) {
         return ApiReturn.of(service.create(body));
@@ -59,7 +57,6 @@ public class SessionContentAIEntityController {
     /**
     * auto gen update method
     **/
-    @Validation(value = { @ValidationRuleGroup(value = "/m/index/practiceAI/0",rules = { })})
     @PutMapping("/api/session-content-a-i")
     public ApiReturn<SessionContentAIEntity> update(@RequestBody EntityFilter filter) {
         if (filter == null || filter.getEntity() == null) {
@@ -69,6 +66,14 @@ public class SessionContentAIEntityController {
         SessionContentAIEntity entity = JacksonUtils.fromJson(map, SessionContentAIEntity.class);
         List<String> updateFields = filter.getProperties();
         return ApiReturn.of(service.update(entity, updateFields));
+    }
+
+    /**
+    * auto gen delete method
+    **/
+    @DeleteMapping("/api/session-content-a-i")
+    public ApiReturn<Long> delete( @RequestParam(required = true) Long id ) { 
+        return ApiReturn.of(service.delete( id )); 
     }
 
 

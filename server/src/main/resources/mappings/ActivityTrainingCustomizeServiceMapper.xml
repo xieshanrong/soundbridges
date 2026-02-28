@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated ActivityTrainingCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.ActivityTrainingCustomizeServiceMapper">
+
+<select id="getSql1" resultType="java.lang.String">
+select `phone` from `lcap_user_49dec6` 
+<if test=" userid!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`user_id` = #{userid}
+</trim>
+</if>
+</select>
+</mapper>

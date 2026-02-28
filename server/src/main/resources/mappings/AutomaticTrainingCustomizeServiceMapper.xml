@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated AutomaticTrainingCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.AutomaticTrainingCustomizeServiceMapper">
+
+<select id="getSql1" resultType="java.lang.Long">
+SELECT CASE WHEN COUNT( `smc`.`id`) &gt; 0 and SUM( CASE WHEN `sus2`.`status` = '2' THEN 1 ELSE 0 END) = COUNT( `smc`.`id`) THEN 1 ELSE 0 END `allStatus` FROM `sound_material_config` `smc` LEFT JOIN `sound_user_subtask` `sus2` ON `smc`.`id` = `sus2`.`material_config_id` 
+<if test=" userid!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`sus2`.`user_id` = #{userid}
+	</trim>
+</trim>
+</if> WHERE `smc`.`task_id` = 3276661791712512
+</select>
+
+<select id="getSql2" resultType="java.lang.Long">
+SELECT CASE WHEN COUNT( CASE WHEN `sus2`.`receive_status` = 2 THEN 1 END) &gt; 0 THEN 1 ELSE 0 END `allStatus` FROM `sound_reward` `sus2` 
+<if test=" 1==1 or userid!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`sus2`.`material_config_id` IN ( SELECT `id` FROM `sound_material_config` WHERE `task_id` = 3276661791712512 ) 
+<if test=" userid!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`sus2`.`user_id` = #{userid}
+	</trim>
+</trim>
+</if>
+</trim>
+</if>
+</select>
+
+<resultMap id="AnonymousStructure_C7DBFAFA163BF982885CE167662EB218" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_C7DBFAFA163BF982885CE167662EB218">
+    <id column="T1_C1" property="userModelSet.id"/>
+    <result column="T1_C2" property="userModelSet.createdTime"/>
+    <result column="T1_C3" property="userModelSet.updatedTime"/>
+    <result column="T1_C4" property="userModelSet.createdBy"/>
+    <result column="T1_C5" property="userModelSet.updatedBy"/>
+    <result column="T1_C6" property="userModelSet.userId"/>
+    <result column="T1_C7" property="userModelSet.modelName"/>
+    <result column="T1_C8" property="userModelSet.modelId"/>
+    <result column="T1_C9" property="userModelSet.isUse"/>
+    <result column="T1_C10" property="userModelSet.trainingDataVolume"/>
+    <result column="T1_C11" property="userModelSet.trainingModel"/>
+    <result column="T1_C12" property="userModelSet.viewed"/>
+    <result column="T1_C13" property="userModelSet.accuracyRate"/>
+    <result column="T1_C14" property="userModelSet.startTime"/>
+    <result column="T1_C15" property="userModelSet.taskId"/>
+    <result column="T1_C16" property="userModelSet.type"/>
+    <result column="T1_C17" property="userModelSet.isPersonalModel"/>
+</resultMap>
+
+<select id="getAnonymousStructure_C7DBFAFA163BF982885CE167662EB218" resultMap="AnonymousStructure_C7DBFAFA163BF982885CE167662EB218">
+SELECT `user_model_set`.`id` `T1_C1`,`user_model_set`.`created_time` `T1_C2`,`user_model_set`.`updated_time` `T1_C3`,`user_model_set`.`created_by` `T1_C4`,`user_model_set`.`updated_by` `T1_C5`,`user_model_set`.`user_id` `T1_C6`,`user_model_set`.`model_name` `T1_C7`,`user_model_set`.`model_id` `T1_C8`,`user_model_set`.`is_use` `T1_C9`,`user_model_set`.`training_data_volume` `T1_C10`,`user_model_set`.`training_model` `T1_C11`,`user_model_set`.`viewed` `T1_C12`,`user_model_set`.`accuracy_rate` `T1_C13`,`user_model_set`.`start_time` `T1_C14`,`user_model_set`.`task_id` `T1_C15`,`user_model_set`.`type` `T1_C16`,`user_model_set`.`is_personal_model` `T1_C17` FROM `user_model_set` 
+<if test=" 1==1 or userid!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and userid!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_model_set`.`user_id` = #{userid} 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`user_model_set`.`type` = '1' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+
+<resultMap id="AnonymousStructure_2E83916DE0BEEAFB961C4F36025342F4" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_2E83916DE0BEEAFB961C4F36025342F4">
+    <id column="T1_C1" property="soundUserSubtask.id"/>
+    <result column="T1_C2" property="soundUserSubtask.createdTime"/>
+    <result column="T1_C3" property="soundUserSubtask.updatedTime"/>
+    <result column="T1_C4" property="soundUserSubtask.createdBy"/>
+    <result column="T1_C5" property="soundUserSubtask.updatedBy"/>
+    <result column="T1_C6" property="soundUserSubtask.userId"/>
+    <result column="T1_C7" property="soundUserSubtask.taskId"/>
+    <result column="T1_C8" property="soundUserSubtask.status"/>
+    <result column="T1_C9" property="soundUserSubtask.materialConfigId"/>
+    <result column="T1_C10" property="soundUserSubtask.materialId"/>
+</resultMap>
+
+<select id="getAnonymousStructure_2E83916DE0BEEAFB961C4F36025342F4" resultMap="AnonymousStructure_2E83916DE0BEEAFB961C4F36025342F4">
+SELECT `sound_user_subtask`.`id` `T1_C1`,`sound_user_subtask`.`created_time` `T1_C2`,`sound_user_subtask`.`updated_time` `T1_C3`,`sound_user_subtask`.`created_by` `T1_C4`,`sound_user_subtask`.`updated_by` `T1_C5`,`sound_user_subtask`.`user_id` `T1_C6`,`sound_user_subtask`.`task_id` `T1_C7`,`sound_user_subtask`.`status` `T1_C8`,`sound_user_subtask`.`material_config_id` `T1_C9`,`sound_user_subtask`.`material_id` `T1_C10` FROM `sound_user_subtask` 
+<if test=" 1==1 or userid!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or userid!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or userid!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and userid!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_user_subtask`.`user_id` = #{userid} 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_user_subtask`.`task_id` = 3276661791712512 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_user_subtask`.`material_config_id` = '3277388584187904' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_user_subtask`.`status` = '2' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+
+<select id="getTaskProgressStatus" resultType="com.defaulttenant.soundbridges.domain.enumeration.TaskProgressStatusEnum">
+SELECT `sound_user_subtask`.`status` `status` FROM `sound_user_subtask` 
+<if test=" 1==1 or userid!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_user_subtask`.`task_id` = 3276662043911424 
+</trim> 
+</if> 
+<if test=" 1==1 and userid!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_user_subtask`.`user_id` = #{userid} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> GROUP BY `sound_user_subtask`.`status`
+</select>
+</mapper>

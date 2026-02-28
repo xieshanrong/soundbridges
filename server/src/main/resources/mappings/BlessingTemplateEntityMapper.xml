@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated BlessingTemplateEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.BlessingTemplateEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.BlessingTemplateEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="template_name" jdbcType="VARCHAR" property="templateName" />
+        <result column="cover_img_url" jdbcType="VARCHAR" property="coverImgUrl" />
+        <result column="content" jdbcType="VARCHAR" property="content" />
+        <result column="is_enabled" jdbcType="VARCHAR" property="isEnabled" />
+        <result column="sort" jdbcType="VARCHAR" property="sort" />
+        <result column="cover_img_bg_url" jdbcType="VARCHAR" property="coverImgBgUrl" />
+        <result column="template_name1" jdbcType="VARCHAR" property="templateName1" />
+        <result column="sort_page_img" jdbcType="VARCHAR" property="sortPageImg" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.BlessingTemplateEntity"  >
+        INSERT INTO `blessing_template` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`template_name`
+            ,`cover_img_url`
+            ,`content`
+            ,`is_enabled`
+            ,`sort`
+            ,`cover_img_bg_url`
+            ,`template_name1`
+            ,`sort_page_img`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{templateName,jdbcType=VARCHAR}
+            ,#{coverImgUrl,jdbcType=VARCHAR}
+            ,#{content,jdbcType=VARCHAR}
+            ,#{isEnabled,jdbcType=VARCHAR}
+            ,#{sort,jdbcType=VARCHAR}
+            ,#{coverImgBgUrl,jdbcType=VARCHAR}
+            ,#{templateName1,jdbcType=VARCHAR}
+            ,#{sortPageImg,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `blessing_template` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`template_name`
+            ,`cover_img_url`
+            ,`content`
+            ,`is_enabled`
+            ,`sort`
+            ,`cover_img_bg_url`
+            ,`template_name1`
+            ,`sort_page_img`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.templateName,jdbcType=VARCHAR}
+            ,#{item.coverImgUrl,jdbcType=VARCHAR}
+            ,#{item.content,jdbcType=VARCHAR}
+            ,#{item.isEnabled,jdbcType=VARCHAR}
+            ,#{item.sort,jdbcType=VARCHAR}
+            ,#{item.coverImgBgUrl,jdbcType=VARCHAR}
+            ,#{item.templateName1,jdbcType=VARCHAR}
+            ,#{item.sortPageImg,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.BlessingTemplateEntity" >
+        UPDATE `blessing_template`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('templateName')">`template_name` = #{bean.templateName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('coverImgUrl')">`cover_img_url` = #{bean.coverImgUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('content')">`content` = #{bean.content, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isEnabled')">`is_enabled` = #{bean.isEnabled, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('sort')">`sort` = #{bean.sort, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('coverImgBgUrl')">`cover_img_bg_url` = #{bean.coverImgBgUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('templateName1')">`template_name1` = #{bean.templateName1, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('sortPageImg')">`sort_page_img` = #{bean.sortPageImg, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.BlessingTemplateEntity" >
+        UPDATE `blessing_template`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('templateName')">
+                `template_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.templateName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('coverImgUrl')">
+                `cover_img_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.coverImgUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('content')">
+                `content` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.content, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isEnabled')">
+                `is_enabled` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isEnabled, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('sort')">
+                `sort` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.sort, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('coverImgBgUrl')">
+                `cover_img_bg_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.coverImgBgUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('templateName1')">
+                `template_name1` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.templateName1, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('sortPageImg')">
+                `sort_page_img` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.sortPageImg, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `blessing_template` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `blessing_template` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `blessing_template`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'templateName'">
+                    AND `template_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'coverImgUrl'">
+                    AND `cover_img_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'content'">
+                    AND `content` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isEnabled'">
+                    AND `is_enabled` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sort'">
+                    AND `sort` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'coverImgBgUrl'">
+                    AND `cover_img_bg_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'templateName1'">
+                    AND `template_name1` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sortPageImg'">
+                    AND `sort_page_img` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `blessing_template` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'templateName'">
+                    AND `template_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'coverImgUrl'">
+                    AND `cover_img_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'content'">
+                    AND `content` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isEnabled'">
+                    AND `is_enabled` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sort'">
+                    AND `sort` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'coverImgBgUrl'">
+                    AND `cover_img_bg_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'templateName1'">
+                    AND `template_name1` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sortPageImg'">
+                    AND `sort_page_img` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `blessing_template`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.BlessingTemplateEntity">
+        INSERT INTO `blessing_template` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`template_name`
+            ,`cover_img_url`
+            ,`content`
+            ,`is_enabled`
+            ,`sort`
+            ,`cover_img_bg_url`
+            ,`template_name1`
+            ,`sort_page_img`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{templateName,jdbcType=VARCHAR}
+            ,#{coverImgUrl,jdbcType=VARCHAR}
+            ,#{content,jdbcType=VARCHAR}
+            ,#{isEnabled,jdbcType=VARCHAR}
+            ,#{sort,jdbcType=VARCHAR}
+            ,#{coverImgBgUrl,jdbcType=VARCHAR}
+            ,#{templateName1,jdbcType=VARCHAR}
+            ,#{sortPageImg,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `blessing_template`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('templateName')">`template_name` = #{bean.templateName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('coverImgUrl')">`cover_img_url` = #{bean.coverImgUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('content')">`content` = #{bean.content, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isEnabled')">`is_enabled` = #{bean.isEnabled, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('sort')">`sort` = #{bean.sort, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('coverImgBgUrl')">`cover_img_bg_url` = #{bean.coverImgBgUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('templateName1')">`template_name1` = #{bean.templateName1, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('sortPageImg')">`sort_page_img` = #{bean.sortPageImg, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `blessing_template`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `blessing_template`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `blessing_template`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

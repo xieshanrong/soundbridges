@@ -1,16 +1,16 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPRowRuleItem; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_5F1DD1C3B0E1DB1BBA0CC0C1C8E542C5; 
+import com.defaulttenant.soundbridges.repository.LCAPGetRowRuleByDataPermissionIdCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_C320F64FFAC1D657E9089ED51D519363; 
-import com.defaulttenant.soundbridges.repository.LCAPGetRowRuleByDataPermissionIdCustomizeServiceMapper; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPRowRuleItem; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPGetRowRuleByDataPermissionIdCustomizeService {
@@ -21,18 +21,18 @@ public class LCAPGetRowRuleByDataPermissionIdCustomizeService {
     private LCAPGetRowRuleByDataPermissionIdCustomizeServiceMapper lCAPGetRowRuleByDataPermissionIdCustomizeServiceMapper;
 
     public List<LCAPRowRuleItem> lCAPGetRowRuleByDataPermissionId(Long dataPermissionId) {
-        List<AnonymousStructure_C320F64FFAC1D657E9089ED51D519363> search = new ArrayList<>();
+        List<AnonymousStructure_5F1DD1C3B0E1DB1BBA0CC0C1C8E542C5> search = new ArrayList<>();
         List<LCAPRowRuleItem> result = new ArrayList<>();
-        if (CommonFunctionUtil.hasValue(dataPermissionId)) {
-            search = lCAPGetRowRuleByDataPermissionIdCustomizeServiceMapper.getAnonymousStructure_C320F64FFAC1D657E9089ED51D519363(dataPermissionId); 
-            if (CommonFunctionUtil.hasValue(search)) {
-                result = CommonFunctionUtil.listTransform(search, (item) -> item.lCAPRowRuleItem); 
+        if (Buildins.function().hasValue(dataPermissionId)) {
+            search = lCAPGetRowRuleByDataPermissionIdCustomizeServiceMapper.getAnonymousStructure_5F1DD1C3B0E1DB1BBA0CC0C1C8E542C5(dataPermissionId); 
+            if (Buildins.function().hasValue(search)) {
+                result = Buildins.function().listTransform(search, (item) -> item.lCAPRowRuleItem); 
             } else {
-                result = CommonFunctionUtil.New(List.class); 
+                result = Buildins.function().New(List.class); 
             } 
 
         } else {
-            result = CommonFunctionUtil.New(List.class); 
+            result = Buildins.function().New(List.class); 
         } 
 
         return result;

@@ -12,12 +12,18 @@ SELECT `lcap_role_49dec6`.`id` `id` FROM `lcap_role_49dec6`
 <trim  prefix="WHERE" prefixOverrides="and |or">
 
 <if test=" 1==1 ">
-(`lcap_role_49dec6`.`role_status` = 0) 
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_role_49dec6`.`role_status` = 0 
+</trim> 
 </if> 
 <if test=" 1==1 ">
 
 <trim  prefix="and">
-(`lcap_role_49dec6`.`editable` = 0) 
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_role_49dec6`.`editable` = 0 
+</trim> 
 </trim> 
 </if> 
 </trim> 

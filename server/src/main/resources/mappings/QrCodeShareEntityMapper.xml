@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated QrCodeShareEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.QrCodeShareEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.QrCodeShareEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="session_id" jdbcType="VARCHAR" property="sessionId" />
+        <result column="is_share" jdbcType="VARCHAR" property="isShare" />
+        <result column="share_url" jdbcType="VARCHAR" property="shareUrl" />
+        <result column="is_disconnect" jdbcType="VARCHAR" property="isDisconnect" />
+        <result column="is_eexpired" jdbcType="VARCHAR" property="isEexpired" />
+        <result column="uuid" jdbcType="VARCHAR" property="uuid" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.QrCodeShareEntity"  >
+        INSERT INTO `qr_code_share` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`session_id`
+            ,`is_share`
+            ,`share_url`
+            ,`is_disconnect`
+            ,`is_eexpired`
+            ,`uuid`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{sessionId,jdbcType=VARCHAR}
+            ,#{isShare,jdbcType=VARCHAR}
+            ,#{shareUrl,jdbcType=VARCHAR}
+            ,#{isDisconnect,jdbcType=VARCHAR}
+            ,#{isEexpired,jdbcType=VARCHAR}
+            ,#{uuid,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `qr_code_share` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`session_id`
+            ,`is_share`
+            ,`share_url`
+            ,`is_disconnect`
+            ,`is_eexpired`
+            ,`uuid`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.sessionId,jdbcType=VARCHAR}
+            ,#{item.isShare,jdbcType=VARCHAR}
+            ,#{item.shareUrl,jdbcType=VARCHAR}
+            ,#{item.isDisconnect,jdbcType=VARCHAR}
+            ,#{item.isEexpired,jdbcType=VARCHAR}
+            ,#{item.uuid,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.QrCodeShareEntity" >
+        UPDATE `qr_code_share`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('sessionId')">`session_id` = #{bean.sessionId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isShare')">`is_share` = #{bean.isShare, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('shareUrl')">`share_url` = #{bean.shareUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isDisconnect')">`is_disconnect` = #{bean.isDisconnect, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isEexpired')">`is_eexpired` = #{bean.isEexpired, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('uuid')">`uuid` = #{bean.uuid, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.QrCodeShareEntity" >
+        UPDATE `qr_code_share`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('sessionId')">
+                `session_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.sessionId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isShare')">
+                `is_share` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isShare, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('shareUrl')">
+                `share_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.shareUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isDisconnect')">
+                `is_disconnect` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isDisconnect, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isEexpired')">
+                `is_eexpired` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isEexpired, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('uuid')">
+                `uuid` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.uuid, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `qr_code_share` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `qr_code_share` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `qr_code_share`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sessionId'">
+                    AND `session_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isShare'">
+                    AND `is_share` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'shareUrl'">
+                    AND `share_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isDisconnect'">
+                    AND `is_disconnect` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isEexpired'">
+                    AND `is_eexpired` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'uuid'">
+                    AND `uuid` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `qr_code_share` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sessionId'">
+                    AND `session_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isShare'">
+                    AND `is_share` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'shareUrl'">
+                    AND `share_url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isDisconnect'">
+                    AND `is_disconnect` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isEexpired'">
+                    AND `is_eexpired` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'uuid'">
+                    AND `uuid` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `qr_code_share`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.QrCodeShareEntity">
+        INSERT INTO `qr_code_share` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`session_id`
+            ,`is_share`
+            ,`share_url`
+            ,`is_disconnect`
+            ,`is_eexpired`
+            ,`uuid`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{sessionId,jdbcType=VARCHAR}
+            ,#{isShare,jdbcType=VARCHAR}
+            ,#{shareUrl,jdbcType=VARCHAR}
+            ,#{isDisconnect,jdbcType=VARCHAR}
+            ,#{isEexpired,jdbcType=VARCHAR}
+            ,#{uuid,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `qr_code_share`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('sessionId')">`session_id` = #{bean.sessionId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isShare')">`is_share` = #{bean.isShare, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('shareUrl')">`share_url` = #{bean.shareUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isDisconnect')">`is_disconnect` = #{bean.isDisconnect, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isEexpired')">`is_eexpired` = #{bean.isEexpired, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('uuid')">`uuid` = #{bean.uuid, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `qr_code_share`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `qr_code_share`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `qr_code_share`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

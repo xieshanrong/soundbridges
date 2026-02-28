@@ -14,6 +14,7 @@
         <result column="template_content" jdbcType="VARCHAR" property="templateContent" />
         <result column="status" jdbcType="VARCHAR" property="status" />
         <result column="template_url" jdbcType="VARCHAR" property="templateUrl" />
+        <result column="pre_template_url" jdbcType="VARCHAR" property="preTemplateUrl" />
     </resultMap>
 
     <!--
@@ -32,6 +33,7 @@
             ,`template_content`
             ,`status`
             ,`template_url`
+            ,`pre_template_url`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -43,6 +45,7 @@
             ,#{templateContent,jdbcType=VARCHAR}
             ,#{status,jdbcType=VARCHAR}
             ,#{templateUrl,jdbcType=VARCHAR}
+            ,#{preTemplateUrl,jdbcType=VARCHAR}
         )
     </insert>
 
@@ -57,6 +60,7 @@
             ,`template_content`
             ,`status`
             ,`template_url`
+            ,`pre_template_url`
         )
         VALUES
         <foreach collection="list" item="item" index="index" separator=",">
@@ -70,6 +74,7 @@
             ,#{item.templateContent,jdbcType=VARCHAR}
             ,#{item.status,jdbcType=VARCHAR}
             ,#{item.templateUrl,jdbcType=VARCHAR}
+            ,#{item.preTemplateUrl,jdbcType=VARCHAR}
          )
         </foreach>
     </insert>
@@ -85,6 +90,7 @@
             <if test="updateFields == null or updateFields.contains('templateContent')">`template_content` = #{bean.templateContent, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('status')">`status` = #{bean.status, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('templateUrl')">`template_url` = #{bean.templateUrl, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('preTemplateUrl')">`pre_template_url` = #{bean.preTemplateUrl, jdbcType= VARCHAR},</if>
         </set>
         where `id` = #{bean.id}
     </update>
@@ -148,6 +154,13 @@
                 </foreach>
                 END,
             </if>
+            <if test="updateFields == null or updateFields.contains('preTemplateUrl')">
+                `pre_template_url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.preTemplateUrl, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
         </set>
         where `id` in
         <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
@@ -199,6 +212,9 @@
                 <when test="property == 'templateUrl'">
                     AND `template_url` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'preTemplateUrl'">
+                    AND `pre_template_url` = #{value, jdbcType=VARCHAR}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -237,6 +253,9 @@
                 <when test="property == 'templateUrl'">
                     AND `template_url` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'preTemplateUrl'">
+                    AND `pre_template_url` = #{value, jdbcType=VARCHAR}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -263,6 +282,7 @@
             ,`template_content`
             ,`status`
             ,`template_url`
+            ,`pre_template_url`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -274,6 +294,7 @@
             ,#{templateContent,jdbcType=VARCHAR}
             ,#{status,jdbcType=VARCHAR}
             ,#{templateUrl,jdbcType=VARCHAR}
+            ,#{preTemplateUrl,jdbcType=VARCHAR}
         )
     </insert>
 
@@ -289,6 +310,7 @@
         <if test="updateFields == null or updateFields.contains('templateContent')">`template_content` = #{bean.templateContent, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('status')">`status` = #{bean.status, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('templateUrl')">`template_url` = #{bean.templateUrl, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('preTemplateUrl')">`pre_template_url` = #{bean.preTemplateUrl, jdbcType= VARCHAR},</if>
         </set>
         where ${filter.sql("mysql")} 
 

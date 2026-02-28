@@ -1,11 +1,11 @@
 package com.defaulttenant.soundbridges.repository; 
 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_53B71F14AC12E8C145752775F198B69E; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_FF5123A91320E387441D16A01F1D4961; 
 import org.apache.ibatis.annotations.Param; 
 
 public interface GetOpneningVBCardSettingInfoByPhoneCustomizeServiceMapper {
 
-List<AnonymousStructure_FF5123A91320E387441D16A01F1D4961> getAnonymousStructure_FF5123A91320E387441D16A01F1D4961(@Param("phone") String phone); 
+List<AnonymousStructure_53B71F14AC12E8C145752775F198B69E> getAnonymousStructure_53B71F14AC12E8C145752775F198B69E(@Param("phone") String phone); 
 
 }

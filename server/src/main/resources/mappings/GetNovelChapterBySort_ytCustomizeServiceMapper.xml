@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetNovelChapterBySort_ytCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetNovelChapterBySort_ytCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_649E948143876FEB26A5B8037A29C7CB" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_649E948143876FEB26A5B8037A29C7CB">
+    <id column="T1_C1" property="novelChapters.id"/>
+    <result column="T1_C2" property="novelChapters.createdTime"/>
+    <result column="T1_C3" property="novelChapters.updatedTime"/>
+    <result column="T1_C4" property="novelChapters.createdBy"/>
+    <result column="T1_C5" property="novelChapters.updatedBy"/>
+    <result column="T1_C6" property="novelChapters.chapterName"/>
+    <result column="T1_C7" property="novelChapters.chapterSeveral"/>
+    <result column="T1_C8" property="novelChapters.sort"/>
+    <result column="T1_C9" property="novelChapters.chapterId"/>
+</resultMap>
+
+<select id="getAnonymousStructure_649E948143876FEB26A5B8037A29C7CB" resultMap="AnonymousStructure_649E948143876FEB26A5B8037A29C7CB">
+SELECT `novel_chapters`.`id` `T1_C1`,`novel_chapters`.`created_time` `T1_C2`,`novel_chapters`.`updated_time` `T1_C3`,`novel_chapters`.`created_by` `T1_C4`,`novel_chapters`.`updated_by` `T1_C5`,`novel_chapters`.`chapter_name` `T1_C6`,`novel_chapters`.`chapter_several` `T1_C7`,`novel_chapters`.`sort` `T1_C8`,`novel_chapters`.`chapter_id` `T1_C9` FROM `novel_chapters` 
+<if test=" 1==1 or chapterId!=null or sort!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and sort!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`novel_chapters`.`sort` = #{sort} 
+</trim> 
+</if> 
+<if test=" 1==1 and chapterId!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`novel_chapters`.`chapter_id` = #{chapterId} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

@@ -6,7 +6,6 @@ package com.defaulttenant.soundbridges.domain.structure.anonymous;
  */
 public class AnonymousEnumStructure {
     public AnonymousEnumStructure() {
-        // default AnonymousEnumStructure
     }
 
     public String value;

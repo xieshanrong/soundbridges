@@ -45,7 +45,13 @@ public class HttpApiUtil {
                 .addSerializer(LocalTime.class, new JacksonConfiguration.LcpLocalTimeSerializer())
                 .addDeserializer(LocalTime.class, new JacksonConfiguration.LcpLocalTimeDeserializer())
                 .addSerializer(ZonedDateTime.class, new JacksonConfiguration.LcpZonedDateTimeSerializer())
-                .addDeserializer(ZonedDateTime.class, new JacksonConfiguration.LcpZonedDateTimeDeserializer());
+                .addDeserializer(ZonedDateTime.class, new JacksonConfiguration.LcpZonedDateTimeDeserializer())
+                .addKeySerializer(LocalTime.class,new JacksonConfiguration.LcpLocalTimeKeySerializer())
+                .addKeySerializer(ZonedDateTime.class,new JacksonConfiguration.LcpZonedDateTimeKeySerializer())
+                .addKeySerializer(LocalDate.class,new JacksonConfiguration.LcpLocalDateKeySerializer())
+                .addKeyDeserializer(LocalTime.class,new JacksonConfiguration.LcpLocalTimeKeyDeserializer())
+                .addKeyDeserializer(ZonedDateTime.class,new JacksonConfiguration.LcpZonedDateTimeKeyDeserializer())
+                .addKeyDeserializer(LocalDate.class,new JacksonConfiguration.LcpLocalDateKeyDeserializer());
         objectMapper.registerModule(javaTimeModule);
     }
 

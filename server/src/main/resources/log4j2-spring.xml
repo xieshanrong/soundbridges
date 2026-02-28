@@ -15,7 +15,7 @@
         </Console>
         <!--输出日志到文件的配置，每次大小超过size，则这size大小的日志会自动存入按年份-月份建立的文件夹下面-->
         <RollingFile name="SystemRollingFile" fileName="${LOG_HOME}/system.log"
-                     filePattern="${LOG_HOME}/system_%d{yyyy-MM-dd}_%i.log">
+                     filePattern="${LOG_HOME}/system_%d{yyyy-MM-dd}_%i.log.gz">
             <ThresholdFilter level="info" onMatch="ACCEPT" onMismatch="DENY"/>
             <!-- 输出日志的格式-->
             <PatternLayout pattern="${LOG_PATTERN}"/>
@@ -29,8 +29,21 @@
             </DefaultRolloverStrategy>
         </RollingFile>
         <RollingFile name="LogicRollingFile" fileName="${LOG_HOME}/logic.log"
-                     filePattern="${LOG_HOME}/logic_%d{yyyy-MM-dd}_%i.log">
+                     filePattern="${LOG_HOME}/logic_%d{yyyy-MM-dd}_%i.log.gz">
             <ThresholdFilter level="debug" onMatch="ACCEPT" onMismatch="DENY"/>
+            <!-- 输出日志的格式-->
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="200MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="10">
+                <Delete basePath="${LOG_HOME}" maxDepth="1">
+                    <IfLastModified age="10d"/>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+        <RollingFile name="DbRollingFile" fileName="${LOG_HOME}/db.log"
+                     filePattern="${LOG_HOME}/db_%d{yyyy-MM-dd}_%i.log.gz">
             <!-- 输出日志的格式-->
             <PatternLayout pattern="${LOG_PATTERN}"/>
             <Policies>

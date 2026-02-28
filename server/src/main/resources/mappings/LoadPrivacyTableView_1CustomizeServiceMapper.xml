@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LoadPrivacyTableView_1CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LoadPrivacyTableView_1CustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_F382DA60A95E87FFE314C78D4DEBC60E" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_F382DA60A95E87FFE314C78D4DEBC60E">
+    <id column="T1_C1" property="agreement.id"/>
+    <result column="T1_C2" property="agreement.createdTime"/>
+    <result column="T1_C3" property="agreement.updatedTime"/>
+    <result column="T1_C4" property="agreement.createdBy"/>
+    <result column="T1_C5" property="agreement.updatedBy"/>
+    <result column="T1_C6" property="agreement.userAgent"/>
+    <result column="T1_C7" property="agreement.privacyAgreement"/>
+    <result column="T1_C8" property="agreement.privacyAbstract"/>
+    <result column="T1_C9" property="agreement.personalInformationList"/>
+    <result column="T1_C10" property="agreement.thirdPartyInformationList"/>
+    <result column="T1_C11" property="agreement.btnVideoOrAudio"/>
+    <result column="T1_C12" property="agreement.childrenPrivacy"/>
+</resultMap>
+
+<select id="getAnonymousStructure_F382DA60A95E87FFE314C78D4DEBC60E" resultMap="AnonymousStructure_F382DA60A95E87FFE314C78D4DEBC60E">
+SELECT `agreement`.`id` `T1_C1`,`agreement`.`created_time` `T1_C2`,`agreement`.`updated_time` `T1_C3`,`agreement`.`created_by` `T1_C4`,`agreement`.`updated_by` `T1_C5`,`agreement`.`user_agent` `T1_C6`,`agreement`.`privacy_agreement` `T1_C7`,`agreement`.`privacy_abstract` `T1_C8`,`agreement`.`personal_information_list` `T1_C9`,`agreement`.`third_party_information_list` `T1_C10`,`agreement`.`btn_video_or_audio` `T1_C11`,`agreement`.`children_privacy` `T1_C12` FROM `agreement` 
+<if test=" 1==1 or ( filter!=null and filter.privacyAgreement!=null ) or ( filter!=null and filter.userAgent!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.userAgent!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`agreement`.`user_agent` LIKE concat('%', concat(#{filter.userAgent, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.privacyAgreement!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`agreement`.`privacy_agreement` LIKE concat('%', concat(#{filter.privacyAgreement, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" sort!=null ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" sort!=null ">
+
+<trim  suffix=",">
+${sort} 
+<if test=" order!=null ">
+${@com.defaulttenant.soundbridges.util.SqlInjectCheckUtil@checkAscOrDesc(order)} 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and lcap_71860C77_page!=null and lcap_F7BD60B7_size!=null ">
+ LIMIT ${( lcap_F7BD60B7_size * ( lcap_71860C77_page - 1 ) )}, ${lcap_F7BD60B7_size} 
+</if>
+</select>
+
+<select id="countAnonymousStructure_F382DA60A95E87FFE314C78D4DEBC60E" resultType="java.lang.Long">
+SELECT COUNT(*) FROM `agreement` 
+<if test=" 1==1 or ( filter!=null and filter.privacyAgreement!=null ) or ( filter!=null and filter.userAgent!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.userAgent!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`agreement`.`user_agent` LIKE concat('%', concat(#{filter.userAgent, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.privacyAgreement!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`agreement`.`privacy_agreement` LIKE concat('%', concat(#{filter.privacyAgreement, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

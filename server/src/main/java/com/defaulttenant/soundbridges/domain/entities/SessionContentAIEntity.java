@@ -1,14 +1,14 @@
 package com.defaulttenant.soundbridges.domain.entities; 
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect; 
-import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import com.defaulttenant.soundbridges.annotation.Label; 
 import com.defaulttenant.soundbridges.config.DateTimeFormatConfiguration; 
+import com.defaulttenant.soundbridges.domain.enumeration.ContentTypeEnumEnum; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
+import com.fasterxml.jackson.annotation.JsonFormat; 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import java.time.ZonedDateTime; 
 import javax.validation.constraints.NotNull; 
-import com.fasterxml.jackson.annotation.JsonFormat; 
-import com.defaulttenant.soundbridges.domain.enumeration.ContentTypeEnumEnum; 
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
@@ -61,6 +61,9 @@ public class SessionContentAIEntity {
 
     @Label("标准答案")
     public String answer;
+
+    @Label("封面图")
+    public String img;
 
     public Long getId() {
         return id;
@@ -180,6 +183,14 @@ public class SessionContentAIEntity {
 
     public void setAnswer(String answer) {
         this.answer = answer; 
+    } 
+
+    public String getImg() {
+        return img;
+    } 
+
+    public void setImg(String img) {
+        this.img = img; 
     } 
 
 }

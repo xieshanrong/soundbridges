@@ -12,6 +12,11 @@
         <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
         <result column="material_name" jdbcType="VARCHAR" property="materialName" />
         <result column="category" jdbcType="VARCHAR" property="category" />
+        <result column="cover1" jdbcType="VARCHAR" property="cover1" />
+        <result column="cover2" jdbcType="VARCHAR" property="cover2" />
+        <result column="cover3" jdbcType="VARCHAR" property="cover3" />
+        <result column="create_user_id" jdbcType="VARCHAR" property="createUserId" />
+        <result column="material_config_id" jdbcType="BIGINT" property="materialConfigId" />
     </resultMap>
 
     <!--
@@ -28,6 +33,11 @@
             ,`updated_by`
             ,`material_name`
             ,`category`
+            ,`cover1`
+            ,`cover2`
+            ,`cover3`
+            ,`create_user_id`
+            ,`material_config_id`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -37,6 +47,11 @@
             ,#{updatedBy,jdbcType=VARCHAR}
             ,#{materialName,jdbcType=VARCHAR}
             ,#{category,jdbcType=VARCHAR}
+            ,#{cover1,jdbcType=VARCHAR}
+            ,#{cover2,jdbcType=VARCHAR}
+            ,#{cover3,jdbcType=VARCHAR}
+            ,#{createUserId,jdbcType=VARCHAR}
+            ,#{materialConfigId,jdbcType=BIGINT}
         )
     </insert>
 
@@ -49,6 +64,11 @@
             ,`updated_by`
             ,`material_name`
             ,`category`
+            ,`cover1`
+            ,`cover2`
+            ,`cover3`
+            ,`create_user_id`
+            ,`material_config_id`
         )
         VALUES
         <foreach collection="list" item="item" index="index" separator=",">
@@ -60,6 +80,11 @@
             ,#{item.updatedBy,jdbcType=VARCHAR}
             ,#{item.materialName,jdbcType=VARCHAR}
             ,#{item.category,jdbcType=VARCHAR}
+            ,#{item.cover1,jdbcType=VARCHAR}
+            ,#{item.cover2,jdbcType=VARCHAR}
+            ,#{item.cover3,jdbcType=VARCHAR}
+            ,#{item.createUserId,jdbcType=VARCHAR}
+            ,#{item.materialConfigId,jdbcType=BIGINT}
          )
         </foreach>
     </insert>
@@ -73,6 +98,11 @@
             <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('materialName')">`material_name` = #{bean.materialName, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('category')">`category` = #{bean.category, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('cover1')">`cover1` = #{bean.cover1, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('cover2')">`cover2` = #{bean.cover2, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('cover3')">`cover3` = #{bean.cover3, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('createUserId')">`create_user_id` = #{bean.createUserId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('materialConfigId')">`material_config_id` = #{bean.materialConfigId, jdbcType= BIGINT},</if>
         </set>
         where `id` = #{bean.id}
     </update>
@@ -122,6 +152,41 @@
                 </foreach>
                 END,
             </if>
+            <if test="updateFields == null or updateFields.contains('cover1')">
+                `cover1` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.cover1, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('cover2')">
+                `cover2` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.cover2, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('cover3')">
+                `cover3` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.cover3, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createUserId')">
+                `create_user_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createUserId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('materialConfigId')">
+                `material_config_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.materialConfigId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
         </set>
         where `id` in
         <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
@@ -167,6 +232,21 @@
                 <when test="property == 'category'">
                     AND `category` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'cover1'">
+                    AND `cover1` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'cover2'">
+                    AND `cover2` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'cover3'">
+                    AND `cover3` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'createUserId'">
+                    AND `create_user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'materialConfigId'">
+                    AND `material_config_id` = #{value, jdbcType=BIGINT}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -199,6 +279,21 @@
                 <when test="property == 'category'">
                     AND `category` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'cover1'">
+                    AND `cover1` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'cover2'">
+                    AND `cover2` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'cover3'">
+                    AND `cover3` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'createUserId'">
+                    AND `create_user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'materialConfigId'">
+                    AND `material_config_id` = #{value, jdbcType=BIGINT}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -223,6 +318,11 @@
             ,`updated_by`
             ,`material_name`
             ,`category`
+            ,`cover1`
+            ,`cover2`
+            ,`cover3`
+            ,`create_user_id`
+            ,`material_config_id`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -232,6 +332,11 @@
             ,#{updatedBy,jdbcType=VARCHAR}
             ,#{materialName,jdbcType=VARCHAR}
             ,#{category,jdbcType=VARCHAR}
+            ,#{cover1,jdbcType=VARCHAR}
+            ,#{cover2,jdbcType=VARCHAR}
+            ,#{cover3,jdbcType=VARCHAR}
+            ,#{createUserId,jdbcType=VARCHAR}
+            ,#{materialConfigId,jdbcType=BIGINT}
         )
     </insert>
 
@@ -245,6 +350,11 @@
         <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('materialName')">`material_name` = #{bean.materialName, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('category')">`category` = #{bean.category, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('cover1')">`cover1` = #{bean.cover1, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('cover2')">`cover2` = #{bean.cover2, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('cover3')">`cover3` = #{bean.cover3, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('createUserId')">`create_user_id` = #{bean.createUserId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('materialConfigId')">`material_config_id` = #{bean.materialConfigId, jdbcType= BIGINT},</if>
         </set>
         where ${filter.sql("mysql")} 
 

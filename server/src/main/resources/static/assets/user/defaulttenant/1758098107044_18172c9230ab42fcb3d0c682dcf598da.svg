@@ -1,0 +1,22 @@
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1171275850">
+<mask id="mask0_48502_5497" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="22" height="22">
+<rect id="Rectangle 34627296" width="22" height="22" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_48502_5497)">
+<g id="Group 1171275847">
+<mask id="mask1_48502_5497" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="5" y="3" width="13" height="16">
+<rect id="Rectangle 34627294" x="5.5" y="3.66669" width="11.9167" height="15.1667" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask1_48502_5497)">
+<g id="Group 1171275846">
+<g id="Group 1171275845">
+<path id="Vector" d="M6.75663 14.9779C6.55167 15.3329 6.48998 15.7434 6.58991 16.0872L6.89465 17.1357C7.03159 17.6069 7.44423 17.8643 7.92052 17.7756L9.131 17.5503C9.49973 17.4816 9.85088 17.2149 10.0683 16.8383L13.8523 10.2842C14.2142 9.65737 14.1055 8.91703 13.6094 8.63062L12.1163 7.76864C11.6202 7.48224 10.9247 7.75823 10.5628 8.38509L6.75663 14.9779Z" fill="#4B5461"/>
+<rect id="Rectangle 34627293" x="13.21" y="3.79144" width="3.80261" height="3.20333" rx="1.18182" transform="rotate(30 13.21 3.79144)" fill="#4B5461"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

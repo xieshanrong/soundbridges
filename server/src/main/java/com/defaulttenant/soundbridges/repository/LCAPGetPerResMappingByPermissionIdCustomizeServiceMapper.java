@@ -1,11 +1,11 @@
 package com.defaulttenant.soundbridges.repository; 
 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_B52DC2D77F606C0FB00664C43F486E94; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_D99966CE0A06FAAEEADD3A36C43F7DFF; 
 import org.apache.ibatis.annotations.Param; 
 
 public interface LCAPGetPerResMappingByPermissionIdCustomizeServiceMapper {
 
-List<AnonymousStructure_D99966CE0A06FAAEEADD3A36C43F7DFF> getAnonymousStructure_D99966CE0A06FAAEEADD3A36C43F7DFF(@Param("permissionId") Long permissionId); 
+List<AnonymousStructure_B52DC2D77F606C0FB00664C43F486E94> getAnonymousStructure_B52DC2D77F606C0FB00664C43F486E94(@Param("permissionId") Long permissionId); 
 
 }

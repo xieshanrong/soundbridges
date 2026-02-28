@@ -1,6 +1,6 @@
 const config = {
-  projectName: 'myApp',
-  date: '2023-1-10',
+  projectName: 'LcapTaroMini',
+  date: '2024-10-9',
   designWidth: 750,
   deviceRatio: {
     640: 2.34 / 2,
@@ -19,6 +19,7 @@ const config = {
     }
   },
   framework: 'vue',
+  compiler: 'webpack5',
   mini: {
     postcss: {
       pxtransform: {

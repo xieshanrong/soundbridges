@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetPhoneByTypeCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetPhoneByTypeCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_B34566DBE1042613876EBEEB6FFDB32D" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_B34566DBE1042613876EBEEB6FFDB32D">
+    <id column="T1_C1" property="callPhone.id"/>
+    <result column="T1_C2" property="callPhone.createdTime"/>
+    <result column="T1_C3" property="callPhone.updatedTime"/>
+    <result column="T1_C4" property="callPhone.createdBy"/>
+    <result column="T1_C5" property="callPhone.updatedBy"/>
+    <result column="T1_C6" property="callPhone.type"/>
+    <result column="T1_C7" property="callPhone.phone"/>
+</resultMap>
+
+<select id="getAnonymousStructure_B34566DBE1042613876EBEEB6FFDB32D" resultMap="AnonymousStructure_B34566DBE1042613876EBEEB6FFDB32D">
+SELECT `call_phone`.`id` `T1_C1`,`call_phone`.`created_time` `T1_C2`,`call_phone`.`updated_time` `T1_C3`,`call_phone`.`created_by` `T1_C4`,`call_phone`.`updated_by` `T1_C5`,`call_phone`.`type` `T1_C6`,`call_phone`.`phone` `T1_C7` FROM `call_phone` 
+<if test=" 1==1 and type!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`call_phone`.`type` = #{type} 
+</trim> 
+</if>
+</select>
+</mapper>

@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LoadInviterRecordTableViewCo1CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LoadInviterRecordTableViewCo1CustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_9604225319833AFB7CAFF872C6F6DEE3" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_9604225319833AFB7CAFF872C6F6DEE3">
+    <id column="T1_C1" property="inviterRecord.id"/>
+    <result column="T1_C2" property="inviterRecord.createdTime"/>
+    <result column="T1_C3" property="inviterRecord.updatedTime"/>
+    <result column="T1_C4" property="inviterRecord.createdBy"/>
+    <result column="T1_C5" property="inviterRecord.updatedBy"/>
+    <result column="T1_C6" property="inviterRecord.inviterUserId"/>
+    <result column="T1_C7" property="inviterRecord.inviteeUserId"/>
+    <result column="T1_C8" property="inviterRecord.code"/>
+    <result column="T1_C9" property="inviterRecord.isAnthClaim"/>
+    <result column="T1_C10" property="inviterRecord.phaseOneResults"/>
+    <result column="T1_C11" property="inviterRecord.phaseOneClaim"/>
+    <result column="T1_C12" property="inviterRecord.phaseTwoResults"/>
+    <result column="T1_C13" property="inviterRecord.phaseTwoClaim"/>
+    <result column="T1_C14" property="inviterRecord.phaseThreeResults"/>
+    <result column="T1_C15" property="inviterRecord.phaseThreeClaim"/>
+    <result column="T1_C16" property="inviterRecord.phaseOneId"/>
+    <result column="T1_C17" property="inviterRecord.phaseTwoId"/>
+    <result column="T1_C18" property="inviterRecord.phaseThreeId"/>
+    <result column="T1_C19" property="inviterRecord.taskId"/>
+    <result column="T1_C20" property="inviterRecord.phaseFourResults"/>
+    <result column="T1_C21" property="inviterRecord.phaseFourIdClaim"/>
+    <result column="T1_C22" property="inviterRecord.phaseTaskId"/>
+    <result column="T1_C23" property="inviterRecord.isUpperLimit"/>
+</resultMap>
+
+<select id="getAnonymousStructure_9604225319833AFB7CAFF872C6F6DEE3" resultMap="AnonymousStructure_9604225319833AFB7CAFF872C6F6DEE3">
+SELECT `inviter_record`.`id` `T1_C1`,`inviter_record`.`created_time` `T1_C2`,`inviter_record`.`updated_time` `T1_C3`,`inviter_record`.`created_by` `T1_C4`,`inviter_record`.`updated_by` `T1_C5`,`inviter_record`.`inviter_user_id` `T1_C6`,`inviter_record`.`invitee_user_id` `T1_C7`,`inviter_record`.`code` `T1_C8`,`inviter_record`.`is_anth_claim` `T1_C9`,`inviter_record`.`phase_one_results` `T1_C10`,`inviter_record`.`phase_one_claim` `T1_C11`,`inviter_record`.`phase_two_results` `T1_C12`,`inviter_record`.`phase_two_claim` `T1_C13`,`inviter_record`.`phase_three_results` `T1_C14`,`inviter_record`.`phase_three_claim` `T1_C15`,`inviter_record`.`phase_one_id` `T1_C16`,`inviter_record`.`phase_two_id` `T1_C17`,`inviter_record`.`phase_three_id` `T1_C18`,`inviter_record`.`task_id` `T1_C19`,`inviter_record`.`phase_four_results` `T1_C20`,`inviter_record`.`phase_four_id_claim` `T1_C21`,`inviter_record`.`phase_task_id` `T1_C22`,`inviter_record`.`is_upper_limit` `T1_C23` FROM `inviter_record` 
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.isUpperLimit!=null ) or ( filter!=null and filter.phaseFourIdClaim!=null ) or ( filter!=null and filter.phaseFourResults!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseTaskId!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeId!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoId!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) or ( filter!=null and filter.taskId!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseFourIdClaim!=null ) or ( filter!=null and filter.phaseFourResults!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseTaskId!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeId!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoId!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) or ( filter!=null and filter.taskId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseFourIdClaim!=null ) or ( filter!=null and filter.phaseFourResults!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeId!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoId!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) or ( filter!=null and filter.taskId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseFourResults!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeId!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoId!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) or ( filter!=null and filter.taskId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeId!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoId!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) or ( filter!=null and filter.taskId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeId!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoId!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoId!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.inviterUserId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`inviter_user_id` LIKE concat('%', concat(#{filter.inviterUserId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.inviteeUserId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`invitee_user_id` LIKE concat('%', concat(#{filter.inviteeUserId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.code!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`code` LIKE concat('%', concat(#{filter.code, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.isAnthClaim!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`is_anth_claim` = #{filter.isAnthClaim} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseOneResults!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_one_results` = #{filter.phaseOneResults} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseOneClaim!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_one_claim` = #{filter.phaseOneClaim} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_two_results` = #{filter.phaseTwoResults} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseTwoClaim!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_two_claim` = #{filter.phaseTwoClaim} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseThreeResults!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_three_results` = #{filter.phaseThreeResults} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseThreeClaim!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_three_claim` = #{filter.phaseThreeClaim} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseOneId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_one_id` LIKE concat('%', concat(#{filter.phaseOneId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseTwoId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_two_id` LIKE concat('%', concat(#{filter.phaseTwoId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseThreeId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_three_id` LIKE concat('%', concat(#{filter.phaseThreeId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.taskId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`task_id` = #{filter.taskId} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseFourResults!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_four_results` = #{filter.phaseFourResults} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseFourIdClaim!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_four_id_claim` = #{filter.phaseFourIdClaim} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseTaskId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_task_id` = #{filter.phaseTaskId} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.isUpperLimit!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`is_upper_limit` = #{filter.isUpperLimit} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" sort!=null ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" sort!=null ">
+
+<trim  suffix=",">
+${sort} 
+<if test=" order!=null ">
+${@com.defaulttenant.soundbridges.util.SqlInjectCheckUtil@checkAscOrDesc(order)} 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and lcap_71860C77_page!=null and lcap_F7BD60B7_size!=null ">
+ LIMIT ${( lcap_F7BD60B7_size * ( lcap_71860C77_page - 1 ) )}, ${lcap_F7BD60B7_size} 
+</if>
+</select>
+
+<select id="countAnonymousStructure_9604225319833AFB7CAFF872C6F6DEE3" resultType="java.lang.Long">
+SELECT COUNT(*) FROM `inviter_record` 
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.isUpperLimit!=null ) or ( filter!=null and filter.phaseFourIdClaim!=null ) or ( filter!=null and filter.phaseFourResults!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseTaskId!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeId!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoId!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) or ( filter!=null and filter.taskId!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseFourIdClaim!=null ) or ( filter!=null and filter.phaseFourResults!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseTaskId!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeId!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoId!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) or ( filter!=null and filter.taskId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseFourIdClaim!=null ) or ( filter!=null and filter.phaseFourResults!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeId!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoId!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) or ( filter!=null and filter.taskId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseFourResults!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeId!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoId!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) or ( filter!=null and filter.taskId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeId!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoId!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) or ( filter!=null and filter.taskId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeId!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoId!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoId!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneId!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeClaim!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseThreeResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseTwoClaim!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneResults!=null ) or ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneClaim!=null ) or ( filter!=null and filter.phaseOneResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) or ( filter!=null and filter.phaseOneResults!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) or ( filter!=null and filter.isAnthClaim!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.code!=null ) or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.inviteeUserId!=null ) or ( filter!=null and filter.inviterUserId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.inviterUserId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`inviter_user_id` LIKE concat('%', concat(#{filter.inviterUserId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.inviteeUserId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`invitee_user_id` LIKE concat('%', concat(#{filter.inviteeUserId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.code!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`code` LIKE concat('%', concat(#{filter.code, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.isAnthClaim!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`is_anth_claim` = #{filter.isAnthClaim} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseOneResults!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_one_results` = #{filter.phaseOneResults} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseOneClaim!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_one_claim` = #{filter.phaseOneClaim} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseTwoResults!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_two_results` = #{filter.phaseTwoResults} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseTwoClaim!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_two_claim` = #{filter.phaseTwoClaim} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseThreeResults!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_three_results` = #{filter.phaseThreeResults} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseThreeClaim!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_three_claim` = #{filter.phaseThreeClaim} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseOneId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_one_id` LIKE concat('%', concat(#{filter.phaseOneId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseTwoId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_two_id` LIKE concat('%', concat(#{filter.phaseTwoId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseThreeId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_three_id` LIKE concat('%', concat(#{filter.phaseThreeId, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.taskId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`task_id` = #{filter.taskId} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseFourResults!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_four_results` = #{filter.phaseFourResults} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseFourIdClaim!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_four_id_claim` = #{filter.phaseFourIdClaim} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.phaseTaskId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`phase_task_id` = #{filter.phaseTaskId} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.isUpperLimit!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`inviter_record`.`is_upper_limit` = #{filter.isUpperLimit} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

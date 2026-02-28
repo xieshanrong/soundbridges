@@ -1,10 +1,11 @@
 package com.defaulttenant.soundbridges.javalogic;
 //TODO：可更新包名，生成源码时按包名路径存放
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.apache.commons.codec.digest.DigestUtils;
 //TODO：可在此处引入通用的工具类
-
 /**
 * 扩展逻辑编写说明：
 * 1、需要手动将包名.类名配置到扩展逻辑属性中；
@@ -13,8 +14,9 @@ import org.apache.commons.codec.digest.DigestUtils;
 */
 @Service
 public class SignService {
-        private static final String APPID = "300016367890";
-    private static final String APPKEY = "4F9BDE56ED3B602C114B34345965E98B";
+
+    private static final Logger log = LoggerFactory.getLogger(SignService.class);
+
     /**
     * 入口方法编写说明：入口方法是当低代码逻辑调用扩展逻辑时，会被调用的Java方法
     * 1、需要和扩展逻辑名称保持一致，入参名称、数据类型、顺序，返回值类型和左侧树节点定义的参数保持一致；
@@ -37,7 +39,9 @@ public class SignService {
         String s = String.join("",
         // 优先取上一节点，其次取全局变量，最后取应用配置
         appid,appkey,traceId,timestamp,originalData);
+        log.info("加密前：{}",s);
         String signature =DigestUtils.md5Hex(s);
+        log.info("加密后：{}",signature);
         return signature;
     }
 }

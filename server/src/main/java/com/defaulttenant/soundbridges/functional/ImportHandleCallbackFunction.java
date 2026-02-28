@@ -1,0 +1,20 @@
+package com.defaulttenant.soundbridges.functional; 
+
+import com.defaulttenant.soundbridges.service.logics.ImportHandleCustomizeService; 
+import com.netease.cloud.nasl.java.definition.function.Function1; 
+import java.util.List; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Component; 
+
+@Component
+public class ImportHandleCallbackFunction implements Function1<List<String>, String>,CallbackFunction{
+
+    @Autowired
+ImportHandleCustomizeService importHandleCustomizeService;
+
+    @Override
+    public String apply(List<String> t) {
+        return importHandleCustomizeService.importHandle(t);
+    } 
+
+}

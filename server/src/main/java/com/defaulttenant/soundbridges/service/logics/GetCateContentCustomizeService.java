@@ -1,15 +1,16 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A4C474E2E38AB78FD105F6A3C1EFA1EB; 
+import com.defaulttenant.soundbridges.repository.GetCateContentCustomizeServiceMapper; 
+import com.defaulttenant.soundbridges.util.GlobalContext; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.domain.entities.MaterialDetailEntity; 
-import com.defaulttenant.soundbridges.repository.GetCateContentCustomizeServiceMapper; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class GetCateContentCustomizeService {
@@ -19,9 +20,9 @@ public class GetCateContentCustomizeService {
     @Autowired
     private GetCateContentCustomizeServiceMapper getCateContentCustomizeServiceMapper;
 
-    public List<MaterialDetailEntity> getCateContent(Long id) {
-        List<MaterialDetailEntity> result = new ArrayList<>();
-        result = CommonFunctionUtil.listTransform(getCateContentCustomizeServiceMapper.getAnonymousStructure_068361C309EA0A0679D71B6F41A3CBE1(id), (item) -> item.materialDetail); 
+    public List<AnonymousStructure_A4C474E2E38AB78FD105F6A3C1EFA1EB> getCateContent(Long id) {
+        List<AnonymousStructure_A4C474E2E38AB78FD105F6A3C1EFA1EB> result = new ArrayList<>();
+        result = Buildins.function().listTransform(getCateContentCustomizeServiceMapper.getAnonymousStructure_A93B1AE06DE176675E861B65F79B9E00(id, GlobalContext.getSessionVariable().currentUser), (item) -> item.materialDetail); 
         return result;
     } 
 

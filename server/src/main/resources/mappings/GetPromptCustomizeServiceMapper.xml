@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetPromptCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetPromptCustomizeServiceMapper">
+
+<select id="getSql1" resultType="java.lang.String">
+SELECT `group_title` FROM `sound_task_detail_config` 
+<if test=" type!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`type` = #{type}
+</trim>
+</if> GROUP BY `group_title` 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	MIN( `sort_order`)
+</trim>
+</trim>
+</select>
+
+<resultMap id="AnonymousStructure_EA8E84B90931F9D65F242FD3E86CC05D" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_EA8E84B90931F9D65F242FD3E86CC05D">
+    <result column="T1_C1" property="soundTaskDetailConfig.taskText"/>
+    <result column="T1_C2" property="soundTaskDetailConfig.taskCode"/>
+    <result column="T1_C3" property="soundTaskDetailConfig.sortOrder"/>
+    <result column="T1_C4" property="soundTaskDetailConfig.groupTitle"/>
+</resultMap>
+
+<select id="getAnonymousStructure_EA8E84B90931F9D65F242FD3E86CC05D" resultMap="AnonymousStructure_EA8E84B90931F9D65F242FD3E86CC05D">
+SELECT `sound_task_detail_config`.`task_text` `T1_C1`,`sound_task_detail_config`.`task_code` `T1_C2`,`sound_task_detail_config`.`sort_order` `T1_C3`,`sound_task_detail_config`.`group_title` `T1_C4` FROM `sound_task_detail_config` 
+<if test=" 1==1 or item!=null or type!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and type!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_detail_config`.`type` = #{type} 
+</trim> 
+</if> 
+<if test=" 1==1 and item!=null ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_detail_config`.`group_title` = #{item} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`sound_task_detail_config`.`sort_order` 
+<if test=" 1==1 ">
+ASC 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

@@ -1,15 +1,15 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPDepartment; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A4435D91E046C17D35D7B07D19FAA844; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
 import org.slf4j.Logger; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPDepartment; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPGetDeptAndUnderlingUserNameByUserIdCustomizeService {
@@ -28,34 +28,34 @@ public class LCAPGetDeptAndUnderlingUserNameByUserIdCustomizeService {
     public List<String> lCAPGetDeptAndUnderlingUserNameByUserId(String userId) {
         List<LCAPDepartment> childDepts = new ArrayList<>();
         List<String> selfDeptId = new ArrayList<>();
-        List<AnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA> deptUsers = new ArrayList<>();
+        List<AnonymousStructure_A4435D91E046C17D35D7B07D19FAA844> deptUsers = new ArrayList<>();
         List<String> allDeptId = new ArrayList<>();
         List<String> result = new ArrayList<>();
-        if (CommonFunctionUtil.hasValue(userId)) {
+        if (Buildins.function().hasValue(userId)) {
             selfDeptId = lCAPGetDeptIdByUserIdCustomizeService.lCAPGetDeptIdByUserId(userId); 
-            if (CommonFunctionUtil.hasValue(selfDeptId)) {
-                childDepts = lCAPGetDeptsCustomizeService.lCAPGetDepts(CommonFunctionUtil.listHead(selfDeptId)).list; 
-                if (CommonFunctionUtil.hasValue(childDepts)) {
-                    CommonFunctionUtil.addAll(allDeptId, CommonFunctionUtil.listTransform(childDepts, (item) -> item.deptId));
+            if (Buildins.function().hasValue(selfDeptId)) {
+                childDepts = lCAPGetDeptsCustomizeService.lCAPGetDepts(Buildins.function().listHead(selfDeptId)).list; 
+                if (Buildins.function().hasValue(childDepts)) {
+                    Buildins.function().addAll(allDeptId, Buildins.function().listTransform(childDepts, (item) -> item.deptId));
                 } else {
                 } 
 
-                CommonFunctionUtil.addAll(allDeptId, selfDeptId);
+                Buildins.function().addAll(allDeptId, selfDeptId);
             } else {
             } 
 
             for (Long index = 0L; index < allDeptId.size(); index++) {
                 String item = allDeptId.get(index.intValue());
                 deptUsers = lCAPGetDeptUsersCustomizeService.lCAPGetDeptUsers(item, 1L, 999999999L).list; 
-                if (CommonFunctionUtil.hasValue(deptUsers)) {
-                    CommonFunctionUtil.addAll(result, CommonFunctionUtil.listTransform(deptUsers, (item1) -> item1.lCAPUser.userName));
+                if (Buildins.function().hasValue(deptUsers)) {
+                    Buildins.function().addAll(result, Buildins.function().listTransform(deptUsers, (item1) -> item1.lCAPUser.userName));
                 } else {
                 } 
 
             } 
 
         } else {
-            result = CommonFunctionUtil.New(List.class); 
+            result = Buildins.function().New(List.class); 
         } 
 
         return result;

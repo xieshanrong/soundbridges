@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetFileUploadRecordCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetFileUploadRecordCustomizeServiceMapper">
+
+<resultMap id="defaultDSAnonymousStructure_97EC8E2B34A721F62683685986E031A3" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_97EC8E2B34A721F62683685986E031A3">
+    <result column="created_time" property="createdTime"/>
+    <result column="updated_time" property="updatedTime"/>
+    <result column="file_url" property="fileUrl"/>
+    <result column="file_content" property="fileContent"/>
+    <result column="content_id" property="contentId"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSAnonymousStructure_97EC8E2B34A721F62683685986E031A3">
+select `fur`.`created_time`,`fur`.`updated_time`,`fur`.`file_url`,`fur`.`file_content`,`fur`.`content_id` from `file_upload_record` `fur` LEFT JOIN `lcap_user_49dec6` `lu` on `lu`.`user_id` = `fur`.`userid` 
+<if test=" 1==1 or ( vo!=null and vo.originalData!=null and vo.originalData.phone!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" 1==1 or ( vo!=null and vo.originalData!=null and vo.originalData.phone!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( vo!=null and vo.originalData!=null and vo.originalData.phone!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`lu`.`phone` = #{vo.originalData.phone}
+</trim>
+</if> and `fur`.`file_url` is not null
+</trim>
+</if> and `fur`.`created_time` &gt;= '2025-09-08 00:00:00'
+</trim>
+</if> 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`fur`.`created_time` desc
+</trim>
+</trim> limit 2000
+</select>
+</mapper>

@@ -2,10 +2,10 @@ package com.defaulttenant.soundbridges.web.interceptor;
 
 import com.defaulttenant.soundbridges.exception.HttpCodeException;
 import com.defaulttenant.soundbridges.util.*;
-import com.defaulttenant.soundbridges.web.validation.Validation;
 import com.defaulttenant.soundbridges.web.validation.ValidationRule;
-import com.defaulttenant.soundbridges.web.validation.ValidationRuleGroup;
 import com.defaulttenant.soundbridges.web.validation.Validator;
+import com.defaulttenant.soundbridges.dataservice.ValidationMetaDataService;
+
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
@@ -22,47 +22,62 @@ import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
+import javax.annotation.Resource;
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
 
 @Aspect
 @Component
 public class ValidationAspect {
     private static final Logger LOGGER = LoggerFactory.getLogger(ValidationAspect.class);
     private static final String CALL_LOGIC_UUID_HEADER = "lcap-calllogic-uuid";
-    private static final Map<String, Map<ValidationRuleGroup, List<Validator>>> validatorCache = new ConcurrentHashMap<>();
     private static final boolean onDemandInterfaceGeneration = true;
 
-    @Pointcut(
-            "@annotation(com.defaulttenant.soundbridges.web.validation.Validation)"
-    )
+    @Pointcut("@annotation(org.springframework.web.bind.annotation.RequestMapping) || " +
+            "@annotation(org.springframework.web.bind.annotation.GetMapping) || " +
+            "@annotation(org.springframework.web.bind.annotation.PostMapping) || " +
+            "@annotation(org.springframework.web.bind.annotation.DeleteMapping) || " +
+            "@annotation(org.springframework.web.bind.annotation.PatchMapping) || " +
+            "@annotation(org.springframework.web.bind.annotation.PutMapping)")
     public void validatePointcut() {
         // Method is empty as this is just a Pointcut, the implementations are in the advices.
     }
 
+    @Resource
+    private ValidationMetaDataService validationMetaDataService;
+
     @Around("validatePointcut()")
     public Object validateAround(ProceedingJoinPoint joinPoint) throws Throwable {
         MethodSignature methodSignature = (MethodSignature) joinPoint.getSignature();
+        // 没有参数 无需验证规则
         if (null == methodSignature.getParameterNames() || methodSignature.getParameterNames().length == 0) {
             LOGGER.info("no parameter need to be validated for method: {}",
                     methodSignature.getDeclaringType() + "." + methodSignature.getMethod().getName() + "()");
             return joinPoint.proceed();
         }
-
-        Validation validation = methodSignature.getMethod().getDeclaredAnnotation(Validation.class);
-        ValidationRuleGroup[] validationRuleGroups = validation.value();
-
-        if (null == validationRuleGroups || validationRuleGroups.length == 0) {
+        String path = getPath(methodSignature);
+        // 获取对应的验证规则数据
+        Map<String, Map<String, List<ValidationRule>>> urlValidationMap = getValidationRuleMap();
+        // 没有对应的验证规则不校验
+        if (urlValidationMap == null) {
+            return joinPoint.proceed();
+        }
+        Map<String, List<ValidationRule>> callLogicValidationMap = urlValidationMap.get(path);
+        if (callLogicValidationMap == null || callLogicValidationMap.isEmpty()) {
             return joinPoint.proceed();
         }
 
         String callLogicUuid = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
                 .getRequest().getHeader(CALL_LOGIC_UUID_HEADER);
-
-        ValidationRuleGroup matchedValidationRuleGroup = searchMatchRuleGroup(validationRuleGroups, callLogicUuid);
-
-        if (null == matchedValidationRuleGroup && onDemandInterfaceGeneration) {
+        if (path.startsWith("/rest")) {
+            callLogicUuid = "";
+        }
+        List<ValidationRule> validationRules = callLogicValidationMap.get(callLogicUuid);
+        if (null == validationRules && onDemandInterfaceGeneration) {
             throw new HttpCodeException(400, "invalid request");
+        }
+        // 没有找到对应的校验规则，跳过
+        if (validationRules == null || validationRules.isEmpty()) {
+            return joinPoint.proceed();
         }
 
         Map<String, Object> params = new HashMap<>(joinPoint.getArgs().length);
@@ -70,90 +85,79 @@ public class ValidationAspect {
             params.put(methodSignature.getParameterNames()[i], joinPoint.getArgs()[i]);
         }
 
-        // 处理默认值，执行完，清除 threadlocal
-        try {
-            Object[] withDefaultValueParams = null;
-            // 参数数量大于0，才处理默认值
-            if (joinPoint.getArgs().length > 0) {
-                String path = getPath(methodSignature);
-                // 开放接口对应的Controller
-                boolean restController = path.startsWith("/rest");
-                // 逻辑对应的Controller
-                boolean logicController = path.startsWith("/api");
-                // 目前只有这两类Controller可以设置规则校验
-                if (logicController || restController) {
-                    Class<?> controllerClass = methodSignature.getDeclaringType();
-                    Field[] declaredFields = controllerClass.getDeclaredFields();
-                    Field serviceField = null;
-                    for (Field declaredField : declaredFields) {
-                        if (declaredField.getName().endsWith("CustomizeService")) {
-                            serviceField = declaredField;
+        // 处理默认值
+        Object[] withDefaultValueParams = handleDefaultValue(joinPoint, path, methodSignature, params);
+        validate(validationRules, params);
+        if (withDefaultValueParams != null && withDefaultValueParams.length > 0) {
+            return joinPoint.proceed(withDefaultValueParams);
+        } else {
+            return joinPoint.proceed();
+        }
+
+    }
+
+    private static Object[] handleDefaultValue(ProceedingJoinPoint joinPoint, String path, MethodSignature methodSignature, Map<String, Object> params) throws IllegalAccessException, InvocationTargetException {
+        Object[] withDefaultValueParams = null;
+        // 参数数量大于0，才处理默认值
+        if (joinPoint.getArgs().length > 0) {
+            // 开放接口对应的Controller
+            boolean restController = path.startsWith("/rest");
+            // 逻辑对应的Controller
+            boolean logicController = path.startsWith("/api");
+            // 目前只有这两类Controller可以设置规则校验
+            if (logicController || restController) {
+                Class<?> controllerClass = methodSignature.getDeclaringType();
+                Field[] declaredFields = controllerClass.getDeclaredFields();
+                Field serviceField = null;
+                for (Field declaredField : declaredFields) {
+                    if (declaredField.getName().endsWith("CustomizeService")) {
+                        serviceField = declaredField;
+                        break;
+                    }
+                }
+                if (serviceField != null) {
+                    ReflectionUtils.makeAccessible(serviceField);
+                    Class<?> serviceClass = serviceField.getType();
+                    Object serviceInstance = serviceField.get(joinPoint.getTarget());
+                    Method[] serviceMethods = serviceClass.getDeclaredMethods();
+                    // 获取处理默认值的方法
+                    Method handleDefaultValueMethod = null;
+                    for (Method method : serviceMethods) {
+                        // 开放接口
+                        if (restController && method.getName().endsWith("ValidateRestDefaultValue")) {
+                            handleDefaultValueMethod = method;
+                            break;
+                        } else if (!restController && method.getName().endsWith("ValidateDefaultValue")) {
+                            // 逻辑接口
+                            handleDefaultValueMethod = method;
                             break;
                         }
                     }
-                    if (serviceField != null) {
-                        ReflectionUtils.makeAccessible(serviceField);
-                        Class<?> serviceClass = serviceField.getType();
-                        Object serviceInstance = serviceField.get(joinPoint.getTarget());
-                        Method[] serviceMethods = serviceClass.getDeclaredMethods();
-                        // 获取处理默认值的方法
-                        Method handleDefaultValueMethod = null;
-                        for (Method method : serviceMethods) {
-                            // 开放接口
-                            if (restController && method.getName().endsWith("ValidateRestDefaultValue")) {
-                                handleDefaultValueMethod = method;
-                                break;
-                            } else if (!restController && method.getName().endsWith("ValidateDefaultValue")) {
-                                // 逻辑接口
-                                handleDefaultValueMethod = method;
-                                break;
-                            }
-                        }
-                        if (handleDefaultValueMethod != null) {
-                            GlobalContext.setValidation(true);
-                            // 获取开放接口默认值
-                            if (restController) {
-                                Object invoked = handleDefaultValueMethod.invoke(serviceInstance, joinPoint.getArgs());
-                                if (invoked instanceof Map) {
-                                    // 处理默认值一定返回 Map<String, Object>
-                                    Map<String, Object> defaultValues = (Map<String, Object>) invoked;
-                                    if (!defaultValues.isEmpty()) {
-                                        params.putAll(defaultValues);
-                                        withDefaultValueParams = defaultValues.values().toArray();
-                                    }
+                    if (handleDefaultValueMethod != null) {
+                        // 获取开放接口默认值
+                        if (restController) {
+                            Object invoked = handleDefaultValueMethod.invoke(serviceInstance, joinPoint.getArgs());
+                            if (invoked instanceof Map) {
+                                // 处理默认值一定返回 Map<String, Object>
+                                Map<String, Object> defaultValues = (Map<String, Object>) invoked;
+                                if (!defaultValues.isEmpty()) {
+                                    params.putAll(defaultValues);
+                                    withDefaultValueParams = defaultValues.values().toArray();
                                 }
-                            } else {
-                                // 获取逻辑接口默认值
-                                Object invoked = handleDefaultValueMethod.invoke(serviceInstance, joinPoint.getArgs()[0]);
-                                params.put(methodSignature.getParameterNames()[0], invoked);
                             }
+                        } else {
+                            // 获取逻辑接口默认值
+                            handleDefaultValueMethod.invoke(serviceInstance, joinPoint.getArgs()[0]);
                         }
                     }
                 }
             }
-
-            if (null != matchedValidationRuleGroup) {
-                Map<ValidationRuleGroup, List<Validator>> cachedValidators = validatorCache.get(matchedValidationRuleGroup.value());
-                List<Validator> validators = null == cachedValidators ? null : cachedValidators.get(matchedValidationRuleGroup);
-                if (null != validators && !validators.isEmpty()) {
-                    for (Validator validator : validators) {
-                        if (!validator.validate(params)) {
-                            throw new HttpCodeException(400, validator.errorMsg(params));
-                        }
-                    }
-                } else {
-                    validateAndCache(matchedValidationRuleGroup, params);
-                }
-            }
-
-            if (withDefaultValueParams != null && withDefaultValueParams.length > 0) {
-                return joinPoint.proceed(withDefaultValueParams);
-            } else {
-                return joinPoint.proceed();
-            }
-        } finally {
-            GlobalContext.clearValidation();
         }
+        return withDefaultValueParams;
+    }
+
+    private Map<String, Map<String, List<ValidationRule>>> getValidationRuleMap() {
+        return validationMetaDataService.getData(10);
     }
 
     private String getPath(MethodSignature methodSignature) {
@@ -168,6 +172,10 @@ public class ValidationAspect {
         // 说明直接使用的RequestMapping,目前系统使用的是GetMapping、PostMapping等，为后续做兼容
         if (requestPath.length > 0) {
             path = requestPath[0];
+            RequestMethod[] method = requestMapping.method();
+            if (method.length > 0) {
+                path = path + ":" + method[0].name();
+            }
             return path;
         }
         // 处理 GetMapping、PostMapping等
@@ -182,35 +190,35 @@ public class ValidationAspect {
                 if (getMapping == null || getMapping.path().length == 0) {
                     return path;
                 }
-                path = getMapping.path()[0];
+                path = getMapping.path()[0] + ":" + RequestMethod.GET;
                 break;
             case POST:
                 PostMapping postMapping = AnnotationUtils.findAnnotation(controllerMethod, PostMapping.class);
                 if (postMapping == null || postMapping.path().length == 0) {
                     return path;
                 }
-                path = postMapping.path()[0];
+                path = postMapping.path()[0] + ":" + RequestMethod.POST;
                 break;
             case PUT:
                 PutMapping putMapping = AnnotationUtils.findAnnotation(controllerMethod, PutMapping.class);
                 if (putMapping == null || putMapping.path().length == 0) {
                     return path;
                 }
-                path = putMapping.path()[0];
+                path = putMapping.path()[0] + ":" + RequestMethod.PUT;
                 break;
             case DELETE:
                 DeleteMapping deleteMapping = AnnotationUtils.findAnnotation(controllerMethod, DeleteMapping.class);
                 if (deleteMapping == null || deleteMapping.path().length == 0) {
                     return path;
                 }
-                path = deleteMapping.path()[0];
+                path = deleteMapping.path()[0] + ":" + RequestMethod.DELETE;
                 break;
             case PATCH:
                 PatchMapping patchMapping = AnnotationUtils.findAnnotation(controllerMethod, PatchMapping.class);
                 if (patchMapping == null || patchMapping.path().length == 0) {
                     return path;
                 }
-                path = patchMapping.path()[0];
+                path = patchMapping.path()[0] + ":" + RequestMethod.PATCH;
                 break;
             default:
                 break;
@@ -218,30 +226,20 @@ public class ValidationAspect {
         return path;
     }
 
-    private ValidationRuleGroup searchMatchRuleGroup(ValidationRuleGroup[] validationRuleGroups, String callLogicUuid) {
-        for (ValidationRuleGroup validationRuleGroup : validationRuleGroups) {
-            String requireUuid = validationRuleGroup.value();
-            if (StringUtils.isEmpty(requireUuid) || requireUuid.equals(callLogicUuid)) {
-                // requireUuid empty for rest api
-                return validationRuleGroup;
-            }
-        }
-
-        return null;
-    }
-
-    private void validateAndCache(ValidationRuleGroup matchedValidationRuleGroup, Map<String, Object> params) {
-        List<Validator> validators = new ArrayList<>(matchedValidationRuleGroup.rules().length);
-        for (ValidationRule validationRule : matchedValidationRuleGroup.rules()) {
-            Map<String, Object> argvMap = Collections.EMPTY_MAP;
-            if (!StringUtils.isEmpty(validationRule.argvs())) {
-                argvMap = JacksonUtils.fromJson(validationRule.argvs(), Map.class);
+    private void validate(List<ValidationRule> validationRules, Map<String, Object> params) {
+        List<Validator> validators = new ArrayList<>();
+        for (ValidationRule validationRule : validationRules) {
+            Map<String, Object> argvMap = Collections.emptyMap();
+            String validateArgs = validationRule.getArgvs();
+            if (!StringUtils.isEmpty(validateArgs)) {
+                validateArgs = validateArgs.replace("\\\"", "\"");
+                argvMap = JacksonUtils.fromJson(validateArgs, Map.class);
             }
 
-            Validator validator = new Validator.ValidationRuleBuilder(validationRule.value())
-                    .withTarget(validationRule.targetName())
+            Validator validator = new Validator.ValidationRuleBuilder(validationRule.getValue())
+                    .withTarget(validationRule.getTargetName())
                     .withArgument(argvMap)
-                    .withErrorMsg(validationRule.errorMsg())
+                    .withErrorMsg(validationRule.getErrorMsg())
                     .build();
             validators.add(validator);
 
@@ -257,12 +255,5 @@ public class ValidationAspect {
                 throw new HttpCodeException(400, validator.errorMsg(params));
             }
         }
-
-        Map<ValidationRuleGroup, List<Validator>> cachedValidators = validatorCache.get(matchedValidationRuleGroup.value());
-        if (null == cachedValidators) {
-            cachedValidators = new ConcurrentHashMap<>();
-            validatorCache.put(matchedValidationRuleGroup.value(), cachedValidators);
-        }
-        cachedValidators.putIfAbsent(matchedValidationRuleGroup, validators);
     }
 }

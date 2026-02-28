@@ -1,15 +1,15 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_C1B33B5C38A667CD7DA74841C0965267; 
+import com.defaulttenant.soundbridges.repository.GetLoginInfoRoleCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_B5031BE337A8E75F153A8EDD97EDE05B; 
-import com.defaulttenant.soundbridges.repository.GetLoginInfoRoleCustomizeServiceMapper; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class GetLoginInfoRoleCustomizeService {
@@ -20,12 +20,12 @@ public class GetLoginInfoRoleCustomizeService {
     private GetLoginInfoRoleCustomizeServiceMapper getLoginInfoRoleCustomizeServiceMapper;
 
     public Long getLoginInfoRole(String userId) {
-        List<AnonymousStructure_B5031BE337A8E75F153A8EDD97EDE05B> list = new ArrayList<>();
+        List<AnonymousStructure_C1B33B5C38A667CD7DA74841C0965267> list = new ArrayList<>();
         Long result = 0L;
-        LCAP_LOGGER.info(CommonFunctionUtil.toString(new StringBuilder().append(CommonFunctionUtil.toString("userId:")).append(CommonFunctionUtil.toString(userId)).toString()));
-        list = getLoginInfoRoleCustomizeServiceMapper.getAnonymousStructure_B5031BE337A8E75F153A8EDD97EDE05B(userId); 
-        if (((CommonFunctionUtil.notEquals(list, null)) && (CommonFunctionUtil.length(list).compareTo(0L) > 0))) {
-            result = CommonFunctionUtil.get(list, 0L).lCAPUserRoleMapping.roleId; 
+        LCAP_LOGGER.info(Buildins.function().toString(new StringBuilder().append(Buildins.function().toString("userId:")).append(Buildins.function().toString(userId)).toString()));
+        list = getLoginInfoRoleCustomizeServiceMapper.getAnonymousStructure_C1B33B5C38A667CD7DA74841C0965267(userId); 
+        if (((Buildins.function().notEquals(list, null)) && (Buildins.function().length(list).compareTo(0L) > 0))) {
+            result = Buildins.function().get(list, 0L).lCAPUserRoleMapping.roleId; 
         } else {
         } 
 

@@ -10,11 +10,9 @@
         <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
         <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
         <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
-        <result column="ip" jdbcType="VARCHAR" property="ip" />
-        <result column="address" jdbcType="VARCHAR" property="address" />
         <result column="user_id" jdbcType="VARCHAR" property="userId" />
         <result column="type" jdbcType="VARCHAR" property="type" />
-        <result column="display_name" jdbcType="VARCHAR" property="displayName" />
+        <result column="log_content" jdbcType="VARCHAR" property="logContent" />
     </resultMap>
 
     <!--
@@ -29,11 +27,9 @@
             ,`updated_time`
             ,`created_by`
             ,`updated_by`
-            ,`ip`
-            ,`address`
             ,`user_id`
             ,`type`
-            ,`display_name`
+            ,`log_content`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -41,11 +37,9 @@
             ,#{updatedTime,jdbcType=TIMESTAMP}
             ,#{createdBy,jdbcType=VARCHAR}
             ,#{updatedBy,jdbcType=VARCHAR}
-            ,#{ip,jdbcType=VARCHAR}
-            ,#{address,jdbcType=VARCHAR}
             ,#{userId,jdbcType=VARCHAR}
             ,#{type,jdbcType=VARCHAR}
-            ,#{displayName,jdbcType=VARCHAR}
+            ,#{logContent,jdbcType=VARCHAR}
         )
     </insert>
 
@@ -56,11 +50,9 @@
             ,`updated_time`
             ,`created_by`
             ,`updated_by`
-            ,`ip`
-            ,`address`
             ,`user_id`
             ,`type`
-            ,`display_name`
+            ,`log_content`
         )
         VALUES
         <foreach collection="list" item="item" index="index" separator=",">
@@ -70,11 +62,9 @@
             ,#{item.updatedTime,jdbcType=TIMESTAMP}
             ,#{item.createdBy,jdbcType=VARCHAR}
             ,#{item.updatedBy,jdbcType=VARCHAR}
-            ,#{item.ip,jdbcType=VARCHAR}
-            ,#{item.address,jdbcType=VARCHAR}
             ,#{item.userId,jdbcType=VARCHAR}
             ,#{item.type,jdbcType=VARCHAR}
-            ,#{item.displayName,jdbcType=VARCHAR}
+            ,#{item.logContent,jdbcType=VARCHAR}
          )
         </foreach>
     </insert>
@@ -86,11 +76,9 @@
             <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
             <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
-            <if test="updateFields == null or updateFields.contains('ip')">`ip` = #{bean.ip, jdbcType= VARCHAR},</if>
-            <if test="updateFields == null or updateFields.contains('address')">`address` = #{bean.address, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('type')">`type` = #{bean.type, jdbcType= VARCHAR},</if>
-            <if test="updateFields == null or updateFields.contains('displayName')">`display_name` = #{bean.displayName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('logContent')">`log_content` = #{bean.logContent, jdbcType= VARCHAR},</if>
         </set>
         where `id` = #{bean.id}
     </update>
@@ -126,20 +114,6 @@
                 </foreach>
                 END,
             </if>
-            <if test="updateFields == null or updateFields.contains('ip')">
-                `ip` = CASE `id`
-                <foreach collection="beans" item="bean" index="index" separator=" ">
-                    WHEN #{bean.id} THEN #{bean.ip, jdbcType=VARCHAR}
-                </foreach>
-                END,
-            </if>
-            <if test="updateFields == null or updateFields.contains('address')">
-                `address` = CASE `id`
-                <foreach collection="beans" item="bean" index="index" separator=" ">
-                    WHEN #{bean.id} THEN #{bean.address, jdbcType=VARCHAR}
-                </foreach>
-                END,
-            </if>
             <if test="updateFields == null or updateFields.contains('userId')">
                 `user_id` = CASE `id`
                 <foreach collection="beans" item="bean" index="index" separator=" ">
@@ -154,10 +128,10 @@
                 </foreach>
                 END,
             </if>
-            <if test="updateFields == null or updateFields.contains('displayName')">
-                `display_name` = CASE `id`
+            <if test="updateFields == null or updateFields.contains('logContent')">
+                `log_content` = CASE `id`
                 <foreach collection="beans" item="bean" index="index" separator=" ">
-                    WHEN #{bean.id} THEN #{bean.displayName, jdbcType=VARCHAR}
+                    WHEN #{bean.id} THEN #{bean.logContent, jdbcType=VARCHAR}
                 </foreach>
                 END,
             </if>
@@ -200,20 +174,14 @@
                 <when test="property == 'updatedBy'">
                     AND `updated_by` = #{value, jdbcType=VARCHAR}
                 </when>
-                <when test="property == 'ip'">
-                    AND `ip` = #{value, jdbcType=VARCHAR}
-                </when>
-                <when test="property == 'address'">
-                    AND `address` = #{value, jdbcType=VARCHAR}
-                </when>
                 <when test="property == 'userId'">
                     AND `user_id` = #{value, jdbcType=VARCHAR}
                 </when>
                 <when test="property == 'type'">
                     AND `type` = #{value, jdbcType=VARCHAR}
                 </when>
-                <when test="property == 'displayName'">
-                    AND `display_name` = #{value, jdbcType=VARCHAR}
+                <when test="property == 'logContent'">
+                    AND `log_content` = #{value, jdbcType=VARCHAR}
                 </when>
                 <otherwise>
                     MUST BE ERROR
@@ -241,20 +209,14 @@
                 <when test="property == 'updatedBy'">
                     AND `updated_by` = #{value, jdbcType=VARCHAR}
                 </when>
-                <when test="property == 'ip'">
-                    AND `ip` = #{value, jdbcType=VARCHAR}
-                </when>
-                <when test="property == 'address'">
-                    AND `address` = #{value, jdbcType=VARCHAR}
-                </when>
                 <when test="property == 'userId'">
                     AND `user_id` = #{value, jdbcType=VARCHAR}
                 </when>
                 <when test="property == 'type'">
                     AND `type` = #{value, jdbcType=VARCHAR}
                 </when>
-                <when test="property == 'displayName'">
-                    AND `display_name` = #{value, jdbcType=VARCHAR}
+                <when test="property == 'logContent'">
+                    AND `log_content` = #{value, jdbcType=VARCHAR}
                 </when>
                 <otherwise>
                     MUST BE ERROR
@@ -278,11 +240,9 @@
             ,`updated_time`
             ,`created_by`
             ,`updated_by`
-            ,`ip`
-            ,`address`
             ,`user_id`
             ,`type`
-            ,`display_name`
+            ,`log_content`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -290,11 +250,9 @@
             ,#{updatedTime,jdbcType=TIMESTAMP}
             ,#{createdBy,jdbcType=VARCHAR}
             ,#{updatedBy,jdbcType=VARCHAR}
-            ,#{ip,jdbcType=VARCHAR}
-            ,#{address,jdbcType=VARCHAR}
             ,#{userId,jdbcType=VARCHAR}
             ,#{type,jdbcType=VARCHAR}
-            ,#{displayName,jdbcType=VARCHAR}
+            ,#{logContent,jdbcType=VARCHAR}
         )
     </insert>
 
@@ -306,11 +264,9 @@
         <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
         <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
-        <if test="updateFields == null or updateFields.contains('ip')">`ip` = #{bean.ip, jdbcType= VARCHAR},</if>
-        <if test="updateFields == null or updateFields.contains('address')">`address` = #{bean.address, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('type')">`type` = #{bean.type, jdbcType= VARCHAR},</if>
-        <if test="updateFields == null or updateFields.contains('displayName')">`display_name` = #{bean.displayName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('logContent')">`log_content` = #{bean.logContent, jdbcType= VARCHAR},</if>
         </set>
         where ${filter.sql("mysql")} 
 

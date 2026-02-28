@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated UserModelSetEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.UserModelSetEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.UserModelSetEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="user_id" jdbcType="VARCHAR" property="userId" />
+        <result column="model_name" jdbcType="VARCHAR" property="modelName" />
+        <result column="model_id" jdbcType="VARCHAR" property="modelId" />
+        <result column="is_use" jdbcType="VARCHAR" property="isUse" />
+        <result column="training_data_volume" jdbcType="BIGINT" property="trainingDataVolume" />
+        <result column="training_model" jdbcType="VARCHAR" property="trainingModel" />
+        <result column="viewed" jdbcType="TINYINT" property="viewed" />
+        <result column="accuracy_rate" jdbcType="VARCHAR" property="accuracyRate" />
+        <result column="start_time" jdbcType="DATE" property="startTime" />
+        <result column="task_id" jdbcType="VARCHAR" property="taskId" />
+        <result column="type" jdbcType="VARCHAR" property="type" />
+        <result column="is_personal_model" jdbcType="TINYINT" property="isPersonalModel" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.UserModelSetEntity"  >
+        INSERT INTO `user_model_set` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`model_name`
+            ,`model_id`
+            ,`is_use`
+            ,`training_data_volume`
+            ,`training_model`
+            ,`viewed`
+            ,`accuracy_rate`
+            ,`start_time`
+            ,`task_id`
+            ,`type`
+            ,`is_personal_model`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{modelName,jdbcType=VARCHAR}
+            ,#{modelId,jdbcType=VARCHAR}
+            ,#{isUse,jdbcType=VARCHAR}
+            ,#{trainingDataVolume,jdbcType=BIGINT}
+            ,#{trainingModel,jdbcType=VARCHAR}
+            ,#{viewed,jdbcType=TINYINT}
+            ,#{accuracyRate,jdbcType=VARCHAR}
+            ,#{startTime,jdbcType=DATE}
+            ,#{taskId,jdbcType=VARCHAR}
+            ,#{type,jdbcType=VARCHAR}
+            ,#{isPersonalModel,jdbcType=TINYINT}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `user_model_set` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`model_name`
+            ,`model_id`
+            ,`is_use`
+            ,`training_data_volume`
+            ,`training_model`
+            ,`viewed`
+            ,`accuracy_rate`
+            ,`start_time`
+            ,`task_id`
+            ,`type`
+            ,`is_personal_model`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.userId,jdbcType=VARCHAR}
+            ,#{item.modelName,jdbcType=VARCHAR}
+            ,#{item.modelId,jdbcType=VARCHAR}
+            ,#{item.isUse,jdbcType=VARCHAR}
+            ,#{item.trainingDataVolume,jdbcType=BIGINT}
+            ,#{item.trainingModel,jdbcType=VARCHAR}
+            ,#{item.viewed,jdbcType=TINYINT}
+            ,#{item.accuracyRate,jdbcType=VARCHAR}
+            ,#{item.startTime,jdbcType=DATE}
+            ,#{item.taskId,jdbcType=VARCHAR}
+            ,#{item.type,jdbcType=VARCHAR}
+            ,#{item.isPersonalModel,jdbcType=TINYINT}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.UserModelSetEntity" >
+        UPDATE `user_model_set`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('modelName')">`model_name` = #{bean.modelName, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('modelId')">`model_id` = #{bean.modelId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isUse')">`is_use` = #{bean.isUse, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('trainingDataVolume')">`training_data_volume` = #{bean.trainingDataVolume, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('trainingModel')">`training_model` = #{bean.trainingModel, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('viewed')">`viewed` = #{bean.viewed, jdbcType= TINYINT},</if>
+            <if test="updateFields == null or updateFields.contains('accuracyRate')">`accuracy_rate` = #{bean.accuracyRate, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('startTime')">`start_time` = #{bean.startTime, jdbcType= DATE},</if>
+            <if test="updateFields == null or updateFields.contains('taskId')">`task_id` = #{bean.taskId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('type')">`type` = #{bean.type, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isPersonalModel')">`is_personal_model` = #{bean.isPersonalModel, jdbcType= TINYINT},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.UserModelSetEntity" >
+        UPDATE `user_model_set`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userId')">
+                `user_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('modelName')">
+                `model_name` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.modelName, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('modelId')">
+                `model_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.modelId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isUse')">
+                `is_use` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isUse, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('trainingDataVolume')">
+                `training_data_volume` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.trainingDataVolume, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('trainingModel')">
+                `training_model` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.trainingModel, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('viewed')">
+                `viewed` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.viewed, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('accuracyRate')">
+                `accuracy_rate` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.accuracyRate, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('startTime')">
+                `start_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.startTime, jdbcType=DATE}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('taskId')">
+                `task_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.taskId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('type')">
+                `type` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.type, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isPersonalModel')">
+                `is_personal_model` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isPersonalModel, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `user_model_set` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `user_model_set` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `user_model_set`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'modelName'">
+                    AND `model_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'modelId'">
+                    AND `model_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isUse'">
+                    AND `is_use` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'trainingDataVolume'">
+                    AND `training_data_volume` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'trainingModel'">
+                    AND `training_model` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'viewed'">
+                    AND `viewed` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'accuracyRate'">
+                    AND `accuracy_rate` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'startTime'">
+                    AND `start_time` = #{value, jdbcType=DATE}
+                </when>
+                <when test="property == 'taskId'">
+                    AND `task_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'type'">
+                    AND `type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isPersonalModel'">
+                    AND `is_personal_model` = #{value, jdbcType=TINYINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `user_model_set` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'modelName'">
+                    AND `model_name` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'modelId'">
+                    AND `model_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isUse'">
+                    AND `is_use` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'trainingDataVolume'">
+                    AND `training_data_volume` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'trainingModel'">
+                    AND `training_model` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'viewed'">
+                    AND `viewed` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'accuracyRate'">
+                    AND `accuracy_rate` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'startTime'">
+                    AND `start_time` = #{value, jdbcType=DATE}
+                </when>
+                <when test="property == 'taskId'">
+                    AND `task_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'type'">
+                    AND `type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isPersonalModel'">
+                    AND `is_personal_model` = #{value, jdbcType=TINYINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `user_model_set`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.UserModelSetEntity">
+        INSERT INTO `user_model_set` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`user_id`
+            ,`model_name`
+            ,`model_id`
+            ,`is_use`
+            ,`training_data_volume`
+            ,`training_model`
+            ,`viewed`
+            ,`accuracy_rate`
+            ,`start_time`
+            ,`task_id`
+            ,`type`
+            ,`is_personal_model`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{modelName,jdbcType=VARCHAR}
+            ,#{modelId,jdbcType=VARCHAR}
+            ,#{isUse,jdbcType=VARCHAR}
+            ,#{trainingDataVolume,jdbcType=BIGINT}
+            ,#{trainingModel,jdbcType=VARCHAR}
+            ,#{viewed,jdbcType=TINYINT}
+            ,#{accuracyRate,jdbcType=VARCHAR}
+            ,#{startTime,jdbcType=DATE}
+            ,#{taskId,jdbcType=VARCHAR}
+            ,#{type,jdbcType=VARCHAR}
+            ,#{isPersonalModel,jdbcType=TINYINT}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `user_model_set`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('modelName')">`model_name` = #{bean.modelName, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('modelId')">`model_id` = #{bean.modelId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isUse')">`is_use` = #{bean.isUse, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('trainingDataVolume')">`training_data_volume` = #{bean.trainingDataVolume, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('trainingModel')">`training_model` = #{bean.trainingModel, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('viewed')">`viewed` = #{bean.viewed, jdbcType= TINYINT},</if>
+        <if test="updateFields == null or updateFields.contains('accuracyRate')">`accuracy_rate` = #{bean.accuracyRate, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('startTime')">`start_time` = #{bean.startTime, jdbcType= DATE},</if>
+        <if test="updateFields == null or updateFields.contains('taskId')">`task_id` = #{bean.taskId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('type')">`type` = #{bean.type, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isPersonalModel')">`is_personal_model` = #{bean.isPersonalModel, jdbcType= TINYINT},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `user_model_set`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `user_model_set`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `user_model_set`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

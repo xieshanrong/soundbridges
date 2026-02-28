@@ -5,7 +5,7 @@
 -->
 <mapper namespace="com.defaulttenant.soundbridges.repository.LCAPLoadDeptSetLeaderSelectCustomizeServiceMapper">
 
-<resultMap id="AnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA">
+<resultMap id="AnonymousStructure_A4435D91E046C17D35D7B07D19FAA844" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A4435D91E046C17D35D7B07D19FAA844">
     <id column="T1_C1" property="lCAPUserDeptMapping.id"/>
     <result column="T1_C2" property="lCAPUserDeptMapping.createdTime"/>
     <result column="T1_C3" property="lCAPUserDeptMapping.updatedTime"/>
@@ -28,10 +28,12 @@
     <result column="T2_C12" property="lCAPUser.directLeaderId"/>
     <result column="T2_C13" property="lCAPUser.densePhone"/>
     <result column="T2_C14" property="lCAPUser.openid"/>
+    <result column="T2_C15" property="lCAPUser.proPictureUrl"/>
+    <result column="T2_C16" property="lCAPUser.insideUser"/>
 </resultMap>
 
-<select id="getAnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA" resultMap="AnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA">
-SELECT `lcap_user_dept_mapping_49dec6`.`id` `T1_C1`,`lcap_user_dept_mapping_49dec6`.`created_time` `T1_C2`,`lcap_user_dept_mapping_49dec6`.`updated_time` `T1_C3`,`lcap_user_dept_mapping_49dec6`.`created_by` `T1_C4`,`lcap_user_dept_mapping_49dec6`.`updated_by` `T1_C5`,`lcap_user_dept_mapping_49dec6`.`user_id` `T1_C6`,`lcap_user_dept_mapping_49dec6`.`dept_id` `T1_C7`,`lcap_user_dept_mapping_49dec6`.`is_dept_leader` `T1_C8`,`lcap_user_49dec6`.`id` `T2_C1`,`lcap_user_49dec6`.`created_time` `T2_C2`,`lcap_user_49dec6`.`updated_time` `T2_C3`,`lcap_user_49dec6`.`user_id` `T2_C4`,`lcap_user_49dec6`.`user_name` `T2_C5`,`lcap_user_49dec6`.`password` `T2_C6`,`lcap_user_49dec6`.`phone` `T2_C7`,`lcap_user_49dec6`.`email` `T2_C8`,`lcap_user_49dec6`.`display_name` `T2_C9`,`lcap_user_49dec6`.`status` `T2_C10`,`lcap_user_49dec6`.`source` `T2_C11`,`lcap_user_49dec6`.`direct_leader_id` `T2_C12`,`lcap_user_49dec6`.`dense_phone` `T2_C13`,`lcap_user_49dec6`.`openid` `T2_C14` FROM `lcap_user_dept_mapping_49dec6` INNER JOIN `lcap_user_49dec6` ON `lcap_user_dept_mapping_49dec6`.`user_id` = `lcap_user_49dec6`.`user_id` 
+<select id="getAnonymousStructure_A4435D91E046C17D35D7B07D19FAA844" resultMap="AnonymousStructure_A4435D91E046C17D35D7B07D19FAA844">
+SELECT `lcap_user_dept_mapping_49dec6`.`id` `T1_C1`,`lcap_user_dept_mapping_49dec6`.`created_time` `T1_C2`,`lcap_user_dept_mapping_49dec6`.`updated_time` `T1_C3`,`lcap_user_dept_mapping_49dec6`.`created_by` `T1_C4`,`lcap_user_dept_mapping_49dec6`.`updated_by` `T1_C5`,`lcap_user_dept_mapping_49dec6`.`user_id` `T1_C6`,`lcap_user_dept_mapping_49dec6`.`dept_id` `T1_C7`,`lcap_user_dept_mapping_49dec6`.`is_dept_leader` `T1_C8`,`lcap_user_49dec6`.`id` `T2_C1`,`lcap_user_49dec6`.`created_time` `T2_C2`,`lcap_user_49dec6`.`updated_time` `T2_C3`,`lcap_user_49dec6`.`user_id` `T2_C4`,`lcap_user_49dec6`.`user_name` `T2_C5`,`lcap_user_49dec6`.`password` `T2_C6`,`lcap_user_49dec6`.`phone` `T2_C7`,`lcap_user_49dec6`.`email` `T2_C8`,`lcap_user_49dec6`.`display_name` `T2_C9`,`lcap_user_49dec6`.`status` `T2_C10`,`lcap_user_49dec6`.`source` `T2_C11`,`lcap_user_49dec6`.`direct_leader_id` `T2_C12`,`lcap_user_49dec6`.`dense_phone` `T2_C13`,`lcap_user_49dec6`.`openid` `T2_C14`,`lcap_user_49dec6`.`pro_picture_url` `T2_C15`,`lcap_user_49dec6`.`inside_user` `T2_C16` FROM `lcap_user_dept_mapping_49dec6` INNER JOIN `lcap_user_49dec6` ON `lcap_user_dept_mapping_49dec6`.`user_id` = `lcap_user_49dec6`.`user_id` 
 <if test=" 1==1 or deptId!=null or filter!=null ">
 
 <trim  prefix="WHERE" prefixOverrides="and |or">
@@ -49,7 +51,10 @@ SELECT `lcap_user_dept_mapping_49dec6`.`id` `T1_C1`,`lcap_user_dept_mapping_49de
 <if test=" 1==1 ">
 
 <trim  prefix="and">
-(`lcap_user_dept_mapping_49dec6`.`is_dept_leader` = 0) 
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_dept_mapping_49dec6`.`is_dept_leader` = 0 
+</trim> 
 </trim> 
 </if> 
 </trim> 
@@ -85,7 +90,7 @@ ASC
 </if>
 </select>
 
-<select id="countAnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA" resultType="java.lang.Long">
+<select id="countAnonymousStructure_A4435D91E046C17D35D7B07D19FAA844" resultType="java.lang.Long">
 SELECT COUNT(*) FROM `lcap_user_dept_mapping_49dec6` INNER JOIN `lcap_user_49dec6` ON `lcap_user_dept_mapping_49dec6`.`user_id` = `lcap_user_49dec6`.`user_id` 
 <if test=" 1==1 or deptId!=null or filter!=null ">
 
@@ -104,7 +109,10 @@ SELECT COUNT(*) FROM `lcap_user_dept_mapping_49dec6` INNER JOIN `lcap_user_49dec
 <if test=" 1==1 ">
 
 <trim  prefix="and">
-(`lcap_user_dept_mapping_49dec6`.`is_dept_leader` = 0) 
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`lcap_user_dept_mapping_49dec6`.`is_dept_leader` = 0 
+</trim> 
 </trim> 
 </if> 
 </trim> 

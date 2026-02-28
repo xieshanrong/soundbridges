@@ -1,10 +1,11 @@
 package com.defaulttenant.soundbridges.domain.enumeration; 
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
 import com.fasterxml.jackson.annotation.JsonValue; 
-import com.fasterxml.jackson.databind.JsonDeserializer; 
-import com.fasterxml.jackson.databind.DeserializationContext; 
 import com.fasterxml.jackson.core.JsonParser; 
+import com.fasterxml.jackson.databind.DeserializationContext; 
+import com.fasterxml.jackson.databind.JsonDeserializer; 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum; 
 
 @JsonDeserialize(using = ContentTypeEnumEnum.ContentTypeEnumEnumDeserializer.class)
 public enum ContentTypeEnumEnum implements BaseEnum<ContentTypeEnumEnum, String>{
@@ -13,7 +14,9 @@ public enum ContentTypeEnumEnum implements BaseEnum<ContentTypeEnumEnum, String>
 
     FIELD_1("1", "image"),
 
-    FIELD_2("2", "audio"),; 
+    FIELD_2("2", "audio"),
+
+    FIELD_3("3", "video"); 
 
     public final String code;
 

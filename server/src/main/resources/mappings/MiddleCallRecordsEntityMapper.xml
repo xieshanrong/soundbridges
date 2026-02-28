@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated MiddleCallRecordsEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.MiddleCallRecordsEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.MiddleCallRecordsEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="num_a" jdbcType="VARCHAR" property="numA" />
+        <result column="num_b" jdbcType="VARCHAR" property="numB" />
+        <result column="num_x" jdbcType="VARCHAR" property="numX" />
+        <result column="remarks" jdbcType="VARCHAR" property="remarks" />
+        <result column="model_id" jdbcType="VARCHAR" property="modelId" />
+        <result column="call_id" jdbcType="VARCHAR" property="callId" />
+        <result column="ringing_time" jdbcType="VARCHAR" property="ringingTime" />
+        <result column="pick_up_time" jdbcType="VARCHAR" property="pickUpTime" />
+        <result column="hang_up_time" jdbcType="VARCHAR" property="hangUpTime" />
+        <result column="call_event" jdbcType="VARCHAR" property="callEvent" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.MiddleCallRecordsEntity"  >
+        INSERT INTO `middle_call_records` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`num_a`
+            ,`num_b`
+            ,`num_x`
+            ,`remarks`
+            ,`model_id`
+            ,`call_id`
+            ,`ringing_time`
+            ,`pick_up_time`
+            ,`hang_up_time`
+            ,`call_event`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{numA,jdbcType=VARCHAR}
+            ,#{numB,jdbcType=VARCHAR}
+            ,#{numX,jdbcType=VARCHAR}
+            ,#{remarks,jdbcType=VARCHAR}
+            ,#{modelId,jdbcType=VARCHAR}
+            ,#{callId,jdbcType=VARCHAR}
+            ,#{ringingTime,jdbcType=VARCHAR}
+            ,#{pickUpTime,jdbcType=VARCHAR}
+            ,#{hangUpTime,jdbcType=VARCHAR}
+            ,#{callEvent,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `middle_call_records` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`num_a`
+            ,`num_b`
+            ,`num_x`
+            ,`remarks`
+            ,`model_id`
+            ,`call_id`
+            ,`ringing_time`
+            ,`pick_up_time`
+            ,`hang_up_time`
+            ,`call_event`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.numA,jdbcType=VARCHAR}
+            ,#{item.numB,jdbcType=VARCHAR}
+            ,#{item.numX,jdbcType=VARCHAR}
+            ,#{item.remarks,jdbcType=VARCHAR}
+            ,#{item.modelId,jdbcType=VARCHAR}
+            ,#{item.callId,jdbcType=VARCHAR}
+            ,#{item.ringingTime,jdbcType=VARCHAR}
+            ,#{item.pickUpTime,jdbcType=VARCHAR}
+            ,#{item.hangUpTime,jdbcType=VARCHAR}
+            ,#{item.callEvent,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.MiddleCallRecordsEntity" >
+        UPDATE `middle_call_records`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('numA')">`num_a` = #{bean.numA, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('numB')">`num_b` = #{bean.numB, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('numX')">`num_x` = #{bean.numX, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('remarks')">`remarks` = #{bean.remarks, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('modelId')">`model_id` = #{bean.modelId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('callId')">`call_id` = #{bean.callId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('ringingTime')">`ringing_time` = #{bean.ringingTime, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('pickUpTime')">`pick_up_time` = #{bean.pickUpTime, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('hangUpTime')">`hang_up_time` = #{bean.hangUpTime, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('callEvent')">`call_event` = #{bean.callEvent, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.MiddleCallRecordsEntity" >
+        UPDATE `middle_call_records`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('numA')">
+                `num_a` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.numA, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('numB')">
+                `num_b` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.numB, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('numX')">
+                `num_x` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.numX, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('remarks')">
+                `remarks` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.remarks, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('modelId')">
+                `model_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.modelId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('callId')">
+                `call_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.callId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('ringingTime')">
+                `ringing_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.ringingTime, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('pickUpTime')">
+                `pick_up_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.pickUpTime, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('hangUpTime')">
+                `hang_up_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.hangUpTime, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('callEvent')">
+                `call_event` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.callEvent, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `middle_call_records` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `middle_call_records` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `middle_call_records`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'numA'">
+                    AND `num_a` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'numB'">
+                    AND `num_b` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'numX'">
+                    AND `num_x` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'remarks'">
+                    AND `remarks` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'modelId'">
+                    AND `model_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'callId'">
+                    AND `call_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'ringingTime'">
+                    AND `ringing_time` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'pickUpTime'">
+                    AND `pick_up_time` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'hangUpTime'">
+                    AND `hang_up_time` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'callEvent'">
+                    AND `call_event` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `middle_call_records` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'numA'">
+                    AND `num_a` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'numB'">
+                    AND `num_b` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'numX'">
+                    AND `num_x` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'remarks'">
+                    AND `remarks` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'modelId'">
+                    AND `model_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'callId'">
+                    AND `call_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'ringingTime'">
+                    AND `ringing_time` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'pickUpTime'">
+                    AND `pick_up_time` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'hangUpTime'">
+                    AND `hang_up_time` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'callEvent'">
+                    AND `call_event` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `middle_call_records`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.MiddleCallRecordsEntity">
+        INSERT INTO `middle_call_records` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`num_a`
+            ,`num_b`
+            ,`num_x`
+            ,`remarks`
+            ,`model_id`
+            ,`call_id`
+            ,`ringing_time`
+            ,`pick_up_time`
+            ,`hang_up_time`
+            ,`call_event`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{numA,jdbcType=VARCHAR}
+            ,#{numB,jdbcType=VARCHAR}
+            ,#{numX,jdbcType=VARCHAR}
+            ,#{remarks,jdbcType=VARCHAR}
+            ,#{modelId,jdbcType=VARCHAR}
+            ,#{callId,jdbcType=VARCHAR}
+            ,#{ringingTime,jdbcType=VARCHAR}
+            ,#{pickUpTime,jdbcType=VARCHAR}
+            ,#{hangUpTime,jdbcType=VARCHAR}
+            ,#{callEvent,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `middle_call_records`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('numA')">`num_a` = #{bean.numA, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('numB')">`num_b` = #{bean.numB, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('numX')">`num_x` = #{bean.numX, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('remarks')">`remarks` = #{bean.remarks, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('modelId')">`model_id` = #{bean.modelId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('callId')">`call_id` = #{bean.callId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('ringingTime')">`ringing_time` = #{bean.ringingTime, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('pickUpTime')">`pick_up_time` = #{bean.pickUpTime, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('hangUpTime')">`hang_up_time` = #{bean.hangUpTime, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('callEvent')">`call_event` = #{bean.callEvent, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `middle_call_records`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `middle_call_records`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `middle_call_records`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

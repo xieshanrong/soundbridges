@@ -1,19 +1,18 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
-import java.util.HashMap; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_46AD55010541A3F74DAF15343A168E9E; 
+import com.defaulttenant.soundbridges.repository.LCAPGetRoleNameListCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
+import java.lang.reflect.Field; 
 import java.util.ArrayList; 
 import java.util.LinkedHashMap; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.repository.LCAPGetRoleNameListCustomizeServiceMapper; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
 import java.util.Map; 
 import org.slf4j.Logger; 
-import java.lang.reflect.Field; 
-import org.springframework.beans.factory.annotation.Autowired; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_70791B893F53C2EFB9E501591763B020; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 import org.springframework.util.ReflectionUtils; 
 
 @Service
@@ -29,31 +28,30 @@ public class LCAPGetRoleNameListCustomizeService {
             roleName = ""; 
         } 
 
-        List<AnonymousStructure_70791B893F53C2EFB9E501591763B020> search = new ArrayList<>();
+        List<AnonymousStructure_46AD55010541A3F74DAF15343A168E9E> search = new ArrayList<>();
         List<String> result = new ArrayList<>();
-        search = lCAPGetRoleNameListCustomizeServiceMapper.getAnonymousStructure_70791B893F53C2EFB9E501591763B020(); 
-        if (CommonFunctionUtil.hasValue(search)) {
-            result = CommonFunctionUtil.listTransform(search, (item) -> item.lCAPRole.name); 
+        search = lCAPGetRoleNameListCustomizeServiceMapper.getAnonymousStructure_46AD55010541A3F74DAF15343A168E9E(); 
+        if (Buildins.function().hasValue(search)) {
+            result = Buildins.function().listTransform(search, (item) -> item.lCAPRole.name); 
         } else {
-            result = CommonFunctionUtil.New(List.class); 
+            result = Buildins.function().New(List.class); 
         } 
 
-        result = CommonFunctionUtil.listTransform(result, (item) -> CommonFunctionUtil.toLower(item)); 
-        if (CommonFunctionUtil.hasValue(roleName)) {
-            if (CommonFunctionUtil.contains(result, CommonFunctionUtil.toLower(roleName))) {
-                CommonFunctionUtil.add(result, roleName);
+        result = Buildins.function().listTransform(result, (item) -> Buildins.function().toLower(item)); 
+        if (Buildins.function().hasValue(roleName)) {
+            if (Buildins.function().contains(result, Buildins.function().toLower(roleName))) {
+                Buildins.function().add(result, roleName);
             } else {
             } 
 
         } else {
         } 
 
-        CommonFunctionUtil.listDistinct(result);
+        Buildins.function().listDistinct(result);
         return result;
     } 
 
-    public Map<String, Object> LCAPGetRoleNameListValidateDefaultValue(Object ext) throws Exception {
-        Map<String, Object> elements = new HashMap<>();
+    public void LCAPGetRoleNameListValidateDefaultValue(Object ext) throws Exception {
         try {
             Field roleName = ReflectionUtils.findField(ext.getClass(), "roleName");
             if (roleName != null) {
@@ -62,14 +60,12 @@ public class LCAPGetRoleNameListCustomizeService {
                     ReflectionUtils.setField(roleName, ext, "");
                 } 
 
-                elements.put("roleName", roleName.get(ext));
             } 
 
         } catch (Exception e) {
             LCAP_LOGGER.error("validate rule set default value error", e);
             throw e; 
         } 
-        return elements;
     } 
 
     public Map<String, Object> LCAPGetRoleNameListValidateRestDefaultValue(String roleName) throws Exception {

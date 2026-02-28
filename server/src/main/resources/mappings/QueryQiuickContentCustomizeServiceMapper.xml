@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated QueryQiuickContentCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.QueryQiuickContentCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_637D3E7DC570C7881EF5EBA72531E0C3" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_637D3E7DC570C7881EF5EBA72531E0C3">
+    <id column="T1_C1" property="quickCateContent.id"/>
+    <result column="T1_C2" property="quickCateContent.content"/>
+    <result column="T1_C3" property="quickCateContent.cateId"/>
+</resultMap>
+
+<select id="getAnonymousStructure_637D3E7DC570C7881EF5EBA72531E0C3" resultMap="AnonymousStructure_637D3E7DC570C7881EF5EBA72531E0C3">
+SELECT `quick_cate_content`.`id` `T1_C1`,`quick_cate_content`.`content` `T1_C2`,`quick_cate_content`.`cate_id` `T1_C3` FROM `quick_cate_content` 
+<if test=" 1==1 or cateId!=null or ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.displayName!=null ) or ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userName!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and cateId!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+#{cateId} = `quick_cate_content`.`cate_id` 
+</trim> 
+</if> 
+<if test=" 1==1 or ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.displayName!=null ) or ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userName!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userName!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`quick_cate_content`.`created_by` = #{global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userName} 
+</trim> 
+</if> 
+<if test=" 1==1 and ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.displayName!=null ) ">
+
+<trim  prefix="or">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`quick_cate_content`.`created_by` = #{global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.displayName} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

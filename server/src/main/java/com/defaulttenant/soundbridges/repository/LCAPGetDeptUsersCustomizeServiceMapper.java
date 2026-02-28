@@ -1,11 +1,11 @@
 package com.defaulttenant.soundbridges.repository; 
 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A4435D91E046C17D35D7B07D19FAA844; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA; 
 import org.apache.ibatis.annotations.Param; 
 
 public interface LCAPGetDeptUsersCustomizeServiceMapper {
 
-List<AnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA> getAnonymousStructure_9C0F38CE0B1F4B46D348B17C9BB990AA(@Param("deptId") String deptId); 
+List<AnonymousStructure_A4435D91E046C17D35D7B07D19FAA844> getAnonymousStructure_A4435D91E046C17D35D7B07D19FAA844(@Param("deptId") String deptId); 
 
 }

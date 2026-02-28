@@ -1,10 +1,11 @@
 package com.defaulttenant.soundbridges.domain.enumeration; 
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
 import com.fasterxml.jackson.annotation.JsonValue; 
-import com.fasterxml.jackson.databind.JsonDeserializer; 
-import com.fasterxml.jackson.databind.DeserializationContext; 
 import com.fasterxml.jackson.core.JsonParser; 
+import com.fasterxml.jackson.databind.DeserializationContext; 
+import com.fasterxml.jackson.databind.JsonDeserializer; 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum; 
 
 @JsonDeserialize(using = TabKeyEnumEnum.TabKeyEnumEnumDeserializer.class)
 public enum TabKeyEnumEnum implements BaseEnum<TabKeyEnumEnum, String>{
@@ -17,7 +18,7 @@ public enum TabKeyEnumEnum implements BaseEnum<TabKeyEnumEnum, String>{
 
     FIELD_3("3", "更多"),
 
-    FIELD_4("4", "打开输入键盘"),; 
+    FIELD_4("4", "打开输入键盘"); 
 
     public final String code;
 

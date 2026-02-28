@@ -12,6 +12,8 @@ public class AsrResultStructure {
 
     public String status;
 
+    public String error;
+
     public String getFilename() {
         return filename;
     } 
@@ -34,6 +36,14 @@ public class AsrResultStructure {
 
     public void setStatus(String status) {
         this.status = status; 
+    } 
+
+    public String getError() {
+        return error;
+    } 
+
+    public void setError(String error) {
+        this.error = error; 
     } 
 
 }

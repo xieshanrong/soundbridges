@@ -1,0 +1,1116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LoadProgressAndSendSmsTableViewCo2CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LoadProgressAndSendSmsTableViewCo2CustomizeServiceMapper">
+
+<resultMap id="defaultDSAnonymousStructure_A107A7B9EFAAF2A4F2598EBD09EF8F9D" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A107A7B9EFAAF2A4F2598EBD09EF8F9D">
+    <result column="user_id" property="userId"/>
+    <result column="phone" property="phone"/>
+    <result column="dense_phone" property="densePhone"/>
+    <result column="user_id_number" property="userIdNumber"/>
+    <result column="dense_user_id_number" property="denseUserIdNumber"/>
+    <result column="user_name" property="userName"/>
+    <result column="dense_user_name" property="denseUserName"/>
+    <result column="verify" property="verify"/>
+    <result column="registration_status" property="registrationStatus"/>
+    <result column="identityUpdatedTime" property="identityUpdatedTime"/>
+    <result column="startActivity" property="startActivity"/>
+    <result column="numTwenty" property="numTwenty"/>
+    <result column="statusTwenty" property="statusTwenty"/>
+    <result column="updatedTimeTwenty" property="updatedTimeTwenty"/>
+    <result column="receiveStatusTwenty" property="receiveStatusTwenty"/>
+    <result column="srUpdatedTimeTwenty" property="srUpdatedTimeTwenty"/>
+    <result column="rewardTimeTwenty" property="rewardTimeTwenty"/>
+    <result column="numSeventy" property="numSeventy"/>
+    <result column="statusSeventy" property="statusSeventy"/>
+    <result column="updatedTimeSeventy" property="updatedTimeSeventy"/>
+    <result column="receiveStatusSeventy" property="receiveStatusSeventy"/>
+    <result column="srUpdatedTimeSeventy" property="srUpdatedTimeSeventy"/>
+    <result column="rewardTimeSeventy" property="rewardTimeSeventy"/>
+    <result column="numHundred" property="numHundred"/>
+    <result column="statusHundred" property="statusHundred"/>
+    <result column="updatedTimeHundred" property="updatedTimeHundred"/>
+    <result column="receiveStatusHundred" property="receiveStatusHundred"/>
+    <result column="srUpdatedTimeHundred" property="srUpdatedTimeHundred"/>
+    <result column="rewardTimeHundred" property="rewardTimeHundred"/>
+    <result column="modelStartTime" property="modelStartTime"/>
+    <result column="modelCompleteTime" property="modelCompleteTime"/>
+    <result column="shareStatus" property="shareStatus"/>
+    <result column="shareUpdatedTime" property="shareUpdatedTime"/>
+    <result column="shareReceiveStatus" property="shareReceiveStatus"/>
+    <result column="shareSrUpdatedTime" property="shareSrUpdatedTime"/>
+    <result column="shareRewardTime" property="shareRewardTime"/>
+    <result column="shareUnlockTime" property="shareUnlockTime"/>
+    <result column="shareGenerationTime" property="shareGenerationTime"/>
+    <result column="shareRecordUpdateTime" property="shareRecordUpdateTime"/>
+    <result column="has_shared" property="hasShared"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSAnonymousStructure_A107A7B9EFAAF2A4F2598EBD09EF8F9D">
+SELECT `a`.`user_id`,`a`.`phone`,`a`.`dense_phone`,`a`.`user_id_number`,`a`.`dense_user_id_number`,`a`.`user_name`,`a`.`dense_user_name`,`a`.`verify`,`a`.`registration_status`,`a`.`identityUpdatedTime`,`a`.`startActivity`,`a`.`numTwenty`,`a`.`statusTwenty`,`a`.`updatedTimeTwenty`,`a`.`receiveStatusTwenty`,`a`.`srUpdatedTimeTwenty`,`a`.`rewardTimeTwenty`,`a`.`numSeventy`,`a`.`statusSeventy`,`a`.`updatedTimeSeventy`,`a`.`receiveStatusSeventy`,`a`.`srUpdatedTimeSeventy`,`a`.`rewardTimeSeventy`,`a`.`numHundred`,`a`.`statusHundred`,`a`.`updatedTimeHundred`,`a`.`receiveStatusHundred`,`a`.`srUpdatedTimeHundred`,`a`.`rewardTimeHundred`,`a`.`modelStartTime`,`a`.`modelCompleteTime`,`a`.`shareStatus`,`a`.`shareUpdatedTime`,`a`.`shareReceiveStatus`,`a`.`shareSrUpdatedTime`,`a`.`shareRewardTime`,`a`.`shareUnlockTime`,`br_latest`.`created_time` `shareGenerationTime`,`br_latest`.`updated_time` `shareRecordUpdateTime`,`br_latest`.`has_shared` FROM ( SELECT `user`.`user_id` , `user`.`phone` , `user`.`dense_phone` , `ue`.`user_id_number` , `ue`.`dense_user_id_number` , `ue`.`user_name` , `ue`.`dense_user_name` , `ue`.`verify` , `ue`.`registration_status` , `ue`.`updated_time` AS `identityUpdatedTime` , `w`.`startActivity` , `w`.`numTwenty` , `w`.`statusTwenty` , `w`.`updatedTimeTwenty` , `w`.`receiveStatusTwenty` , `w`.`srUpdatedTimeTwenty` , `w`.`rewardTimeTwenty` , `w`.`numSeventy` , `w`.`statusSeventy` , `w`.`updatedTimeSeventy` , `w`.`receiveStatusSeventy` , `w`.`srUpdatedTimeSeventy` , `w`.`rewardTimeSeventy` , `w`.`numHundred` , `w`.`statusHundred` , `w`.`updatedTimeHundred` , `w`.`receiveStatusHundred` , `w`.`srUpdatedTimeHundred` , `w`.`rewardTimeHundred` , `ums`.`created_time` AS `modelStartTime` , `ums`.`updated_time` AS `modelCompleteTime` , `w`.`shareStatus` , `w`.`shareUpdatedTime` , `w`.`shareReceiveStatus` , `w`.`shareSrUpdatedTime` , `w`.`shareRewardTime` , `w`.`wshareUnlockTime` AS `shareUnlockTime` FROM `lcap_user_49dec6` `user` LEFT JOIN `user_enrollment` `ue` ON `user`.`user_id` = `ue`.`user_id` LEFT JOIN ( SELECT `t`.`user_id` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`created_time` END) AS `startActivity` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`num` END) AS `numTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`status` END) AS `statusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`updated_time` END) AS `updatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`receive_status` END) AS `receiveStatusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`reward_time` END) AS `rewardTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`num` END) AS `numSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`status` END) AS `statusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`updated_time` END) AS `updatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`receive_status` END) AS `receiveStatusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`reward_time` END) AS `rewardTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`num` END) AS `numHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`status` END) AS `statusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`updated_time` END) AS `updatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`receive_status` END) AS `receiveStatusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`reward_time` END) AS `rewardTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`status` END) AS `shareStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`updated_time` END) AS `shareUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`receive_status` END) AS `shareReceiveStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`srUpdatedTime` END) AS `shareSrUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`reward_time` END) AS `shareRewardTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`created_time` END) AS `wshareUnlockTime` FROM ( SELECT `sus`.`user_id` , `sus`.`material_config_id` , `sus`.`created_time` , `sus`.`status` , `sus`.`updated_time` , `sr`.`receive_status` , `sr`.`updated_time` as `srUpdatedTime` , `sr`.`reward_time` , COALESCE(`mrf_count`.`cnt` ,0) AS `num` FROM `sound_user_subtask` `sus` LEFT JOIN `sound_reward` `sr` ON `sus`.`user_id` = `sr`.`user_id` and `sus`.`material_config_id` = `sr`.`material_config_id` LEFT JOIN ( select `mrf`.`user_id` , `rmc`.`material_config_id` , `md`.`category_id` , COUNT( `mrf`.`id`) AS `cnt` from `reading_material_category` `rmc` INNER JOIN `material_detail` `md` ON `rmc`.`id` = `md`.`category_id` INNER JOIN `material_record_frequency` `mrf` ON `mrf`.`material_id` = `md`.`id` where `rmc`.`material_config_id` in ( '3277388239443968' , '3277388584187904' , '3277388826089472' ) GROUP BY `mrf`.`user_id` , `md`.`category_id` , `rmc`.`material_config_id` 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`mrf`.`user_id`
+</trim> 
+<trim suffix=",">
+	`rmc`.`material_config_id`
+</trim> 
+<trim suffix=",">
+	`md`.`category_id`
+</trim>
+</trim> ) `mrf_count` ON `sus`.`user_id` = `mrf_count`.`user_id` and `sus`.`material_id` = `mrf_count`.`category_id` ) `t` GROUP BY `t`.`user_id` ) `w` ON `user`.`user_id` = `w`.`user_id` LEFT JOIN `user_model_set` `ums` ON `user`.`user_id` = `ums`.`user_id` and `ums`.`type` = '1' 
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.identityVerificationStatus!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`user`.`user_id` = #{filter.userId}
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.phone!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`user`.`phone` = #{filter.phone}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userName!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_name` = #{filter.userName}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userNumber!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_id_number` = #{filter.userNumber}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.identityVerificationStatus!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`registration_status` = #{filter.identityVerificationStatus}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> ) `a` LEFT JOIN ( SELECT `br_inner`.`user_id` , MAX( `br_inner`.`id`) AS `latestShareId` FROM `blessing_records` `br_inner` GROUP BY `br_inner`.`user_id` ) `br_max_id` ON `a`.`user_id` = `br_max_id`.`user_id` LEFT JOIN `blessing_records` `br_latest` ON `br_max_id`.`latestShareId` = `br_latest`.`id` 
+<if test=" ( statusTwenty!=null and statusTwenty.size()>0 ) or ( receiveStatusTwenty!=null and receiveStatusTwenty.size()>0 ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( statusTwenty!=null and statusTwenty.size()>0 ) ">
+	
+<trim prefix="(" suffix=")">
+	`a`.`statusTwenty` in <foreach item="item" index="index" collection="statusTwenty" open="(" separator="," close=")">
+#{item}
+</foreach>
+
+</trim>
+</if> 
+<if test=" ( receiveStatusTwenty!=null and receiveStatusTwenty.size()>0 ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`a`.`receiveStatusTwenty` in <foreach item="item" index="index" collection="receiveStatusTwenty" open="(" separator="," close=")">
+	#{item}
+	</foreach>
+	
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" lcap_AA9F73EE_limit!=null ">
+	LIMIT 
+<if test=" lcap_7A86C157_offset!=null ">
+	${lcap_7A86C157_offset} ,
+</if> ${lcap_AA9F73EE_limit}
+</if>
+</select>
+
+<select id="countSql1" resultType="java.lang.Long">
+SELECT COUNT( *) FROM ( SELECT `user`.`user_id` , `user`.`phone` , `user`.`dense_phone` , `ue`.`user_id_number` , `ue`.`dense_user_id_number` , `ue`.`user_name` , `ue`.`dense_user_name` , `ue`.`verify` , `ue`.`registration_status` , `ue`.`updated_time` AS `identityUpdatedTime` , `w`.`startActivity` , `w`.`numTwenty` , `w`.`statusTwenty` , `w`.`updatedTimeTwenty` , `w`.`receiveStatusTwenty` , `w`.`srUpdatedTimeTwenty` , `w`.`rewardTimeTwenty` , `w`.`numSeventy` , `w`.`statusSeventy` , `w`.`updatedTimeSeventy` , `w`.`receiveStatusSeventy` , `w`.`srUpdatedTimeSeventy` , `w`.`rewardTimeSeventy` , `w`.`numHundred` , `w`.`statusHundred` , `w`.`updatedTimeHundred` , `w`.`receiveStatusHundred` , `w`.`srUpdatedTimeHundred` , `w`.`rewardTimeHundred` , `ums`.`created_time` AS `modelStartTime` , `ums`.`updated_time` AS `modelCompleteTime` , `w`.`shareStatus` , `w`.`shareUpdatedTime` , `w`.`shareReceiveStatus` , `w`.`shareSrUpdatedTime` , `w`.`shareRewardTime` , `w`.`wshareUnlockTime` AS `shareUnlockTime` FROM `lcap_user_49dec6` `user` LEFT JOIN `user_enrollment` `ue` ON `user`.`user_id` = `ue`.`user_id` LEFT JOIN ( SELECT `t`.`user_id` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`created_time` END) AS `startActivity` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`num` END) AS `numTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`status` END) AS `statusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`updated_time` END) AS `updatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`receive_status` END) AS `receiveStatusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`reward_time` END) AS `rewardTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`num` END) AS `numSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`status` END) AS `statusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`updated_time` END) AS `updatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`receive_status` END) AS `receiveStatusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`reward_time` END) AS `rewardTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`num` END) AS `numHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`status` END) AS `statusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`updated_time` END) AS `updatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`receive_status` END) AS `receiveStatusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`reward_time` END) AS `rewardTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`status` END) AS `shareStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`updated_time` END) AS `shareUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`receive_status` END) AS `shareReceiveStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`srUpdatedTime` END) AS `shareSrUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`reward_time` END) AS `shareRewardTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`created_time` END) AS `wshareUnlockTime` FROM ( SELECT `sus`.`user_id` , `sus`.`material_config_id` , `sus`.`created_time` , `sus`.`status` , `sus`.`updated_time` , `sr`.`receive_status` , `sr`.`updated_time` as `srUpdatedTime` , `sr`.`reward_time` , COALESCE(`mrf_count`.`cnt` ,0) AS `num` FROM `sound_user_subtask` `sus` LEFT JOIN `sound_reward` `sr` ON `sus`.`user_id` = `sr`.`user_id` and `sus`.`material_config_id` = `sr`.`material_config_id` LEFT JOIN ( select `mrf`.`user_id` , `rmc`.`material_config_id` , `md`.`category_id` , COUNT( `mrf`.`id`) AS `cnt` from `reading_material_category` `rmc` INNER JOIN `material_detail` `md` ON `rmc`.`id` = `md`.`category_id` INNER JOIN `material_record_frequency` `mrf` ON `mrf`.`material_id` = `md`.`id` where `rmc`.`material_config_id` in ( '3277388239443968' , '3277388584187904' , '3277388826089472' ) GROUP BY `mrf`.`user_id` , `md`.`category_id` , `rmc`.`material_config_id` 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`mrf`.`user_id`
+</trim> 
+<trim suffix=",">
+	`rmc`.`material_config_id`
+</trim> 
+<trim suffix=",">
+	`md`.`category_id`
+</trim>
+</trim> ) `mrf_count` ON `sus`.`user_id` = `mrf_count`.`user_id` and `sus`.`material_id` = `mrf_count`.`category_id` ) `t` GROUP BY `t`.`user_id` ) `w` ON `user`.`user_id` = `w`.`user_id` LEFT JOIN `user_model_set` `ums` ON `user`.`user_id` = `ums`.`user_id` and `ums`.`type` = '1' 
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.identityVerificationStatus!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`user`.`user_id` = #{filter.userId}
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.phone!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`user`.`phone` = #{filter.phone}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userName!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_name` = #{filter.userName}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userNumber!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_id_number` = #{filter.userNumber}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.identityVerificationStatus!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`registration_status` = #{filter.identityVerificationStatus}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> ) `a` LEFT JOIN ( SELECT `br_inner`.`user_id` , MAX( `br_inner`.`id`) AS `latestShareId` FROM `blessing_records` `br_inner` GROUP BY `br_inner`.`user_id` ) `br_max_id` ON `a`.`user_id` = `br_max_id`.`user_id` LEFT JOIN `blessing_records` `br_latest` ON `br_max_id`.`latestShareId` = `br_latest`.`id` 
+<if test=" ( statusTwenty!=null and statusTwenty.size()>0 ) or ( receiveStatusTwenty!=null and receiveStatusTwenty.size()>0 ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( statusTwenty!=null and statusTwenty.size()>0 ) ">
+	
+<trim prefix="(" suffix=")">
+	`a`.`statusTwenty` in <foreach item="item" index="index" collection="statusTwenty" open="(" separator="," close=")">
+#{item}
+</foreach>
+
+</trim>
+</if> 
+<if test=" ( receiveStatusTwenty!=null and receiveStatusTwenty.size()>0 ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`a`.`receiveStatusTwenty` in <foreach item="item" index="index" collection="receiveStatusTwenty" open="(" separator="," close=")">
+	#{item}
+	</foreach>
+	
+	</trim>
+</trim>
+</if>
+</trim>
+</if>
+</select>
+
+<select id="getSql2" resultMap="defaultDSAnonymousStructure_A107A7B9EFAAF2A4F2598EBD09EF8F9D">
+SELECT `a`.`user_id`,`a`.`phone`,`a`.`dense_phone`,`a`.`user_id_number`,`a`.`dense_user_id_number`,`a`.`user_name`,`a`.`dense_user_name`,`a`.`verify`,`a`.`registration_status`,`a`.`identityUpdatedTime`,`a`.`startActivity`,`a`.`numTwenty`,`a`.`statusTwenty`,`a`.`updatedTimeTwenty`,`a`.`receiveStatusTwenty`,`a`.`srUpdatedTimeTwenty`,`a`.`rewardTimeTwenty`,`a`.`numSeventy`,`a`.`statusSeventy`,`a`.`updatedTimeSeventy`,`a`.`receiveStatusSeventy`,`a`.`srUpdatedTimeSeventy`,`a`.`rewardTimeSeventy`,`a`.`numHundred`,`a`.`statusHundred`,`a`.`updatedTimeHundred`,`a`.`receiveStatusHundred`,`a`.`srUpdatedTimeHundred`,`a`.`rewardTimeHundred`,`a`.`modelStartTime`,`a`.`modelCompleteTime`,`a`.`shareStatus`,`a`.`shareUpdatedTime`,`a`.`shareReceiveStatus`,`a`.`shareSrUpdatedTime`,`a`.`shareRewardTime`,`a`.`shareUnlockTime`,`br_latest`.`created_time` `shareGenerationTime`,`br_latest`.`updated_time` `shareRecordUpdateTime`,`br_latest`.`has_shared` FROM ( SELECT `user`.`user_id` , `user`.`phone` , `user`.`dense_phone` , `ue`.`user_id_number` , `ue`.`dense_user_id_number` , `ue`.`user_name` , `ue`.`dense_user_name` , `ue`.`verify` , `ue`.`registration_status` , `ue`.`updated_time` AS `identityUpdatedTime` , `w`.`startActivity` , `w`.`numTwenty` , `w`.`statusTwenty` , `w`.`updatedTimeTwenty` , `w`.`receiveStatusTwenty` , `w`.`srUpdatedTimeTwenty` , `w`.`rewardTimeTwenty` , `w`.`numSeventy` , `w`.`statusSeventy` , `w`.`updatedTimeSeventy` , `w`.`receiveStatusSeventy` , `w`.`srUpdatedTimeSeventy` , `w`.`rewardTimeSeventy` , `w`.`numHundred` , `w`.`statusHundred` , `w`.`updatedTimeHundred` , `w`.`receiveStatusHundred` , `w`.`srUpdatedTimeHundred` , `w`.`rewardTimeHundred` , `ums`.`created_time` AS `modelStartTime` , `ums`.`updated_time` AS `modelCompleteTime` , `w`.`shareStatus` , `w`.`shareUpdatedTime` , `w`.`shareReceiveStatus` , `w`.`shareSrUpdatedTime` , `w`.`shareRewardTime` , `w`.`wshareUnlockTime` AS `shareUnlockTime` FROM `lcap_user_49dec6` `user` LEFT JOIN `user_enrollment` `ue` ON `user`.`user_id` = `ue`.`user_id` LEFT JOIN ( SELECT `t`.`user_id` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`created_time` END) AS `startActivity` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`num` END) AS `numTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`status` END) AS `statusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`updated_time` END) AS `updatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`receive_status` END) AS `receiveStatusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`reward_time` END) AS `rewardTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`num` END) AS `numSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`status` END) AS `statusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`updated_time` END) AS `updatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`receive_status` END) AS `receiveStatusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`reward_time` END) AS `rewardTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`num` END) AS `numHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`status` END) AS `statusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`updated_time` END) AS `updatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`receive_status` END) AS `receiveStatusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`reward_time` END) AS `rewardTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`status` END) AS `shareStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`updated_time` END) AS `shareUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`receive_status` END) AS `shareReceiveStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`srUpdatedTime` END) AS `shareSrUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`reward_time` END) AS `shareRewardTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`created_time` END) AS `wshareUnlockTime` FROM ( SELECT `sus`.`user_id` , `sus`.`material_config_id` , `sus`.`created_time` , `sus`.`status` , `sus`.`updated_time` , `sr`.`receive_status` , `sr`.`updated_time` as `srUpdatedTime` , `sr`.`reward_time` , COALESCE(`mrf_count`.`cnt` ,0) AS `num` FROM `sound_user_subtask` `sus` LEFT JOIN `sound_reward` `sr` ON `sus`.`user_id` = `sr`.`user_id` and `sus`.`material_config_id` = `sr`.`material_config_id` LEFT JOIN ( select `mrf`.`user_id` , `rmc`.`material_config_id` , `md`.`category_id` , COUNT( `mrf`.`id`) AS `cnt` from `reading_material_category` `rmc` INNER JOIN `material_detail` `md` ON `rmc`.`id` = `md`.`category_id` INNER JOIN `material_record_frequency` `mrf` ON `mrf`.`material_id` = `md`.`id` where `rmc`.`material_config_id` in ( '3277388239443968' , '3277388584187904' , '3277388826089472' ) GROUP BY `mrf`.`user_id` , `md`.`category_id` , `rmc`.`material_config_id` 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`mrf`.`user_id`
+</trim> 
+<trim suffix=",">
+	`rmc`.`material_config_id`
+</trim> 
+<trim suffix=",">
+	`md`.`category_id`
+</trim>
+</trim> ) `mrf_count` ON `sus`.`user_id` = `mrf_count`.`user_id` and `sus`.`material_id` = `mrf_count`.`category_id` ) `t` GROUP BY `t`.`user_id` ) `w` ON `user`.`user_id` = `w`.`user_id` LEFT JOIN `user_model_set` `ums` ON `user`.`user_id` = `ums`.`user_id` and `ums`.`type` = '1' 
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.identityVerificationStatus!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`user`.`user_id` = #{filter.userId}
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.phone!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`user`.`phone` = #{filter.phone}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userName!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_name` = #{filter.userName}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userNumber!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_id_number` = #{filter.userNumber}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.identityVerificationStatus!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`registration_status` = #{filter.identityVerificationStatus}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> ) `a` LEFT JOIN ( SELECT `br_inner`.`user_id` , MAX( `br_inner`.`id`) AS `latestShareId` FROM `blessing_records` `br_inner` GROUP BY `br_inner`.`user_id` ) `br_max_id` ON `a`.`user_id` = `br_max_id`.`user_id` LEFT JOIN `blessing_records` `br_latest` ON `br_max_id`.`latestShareId` = `br_latest`.`id` 
+<if test=" ( statusSeventy!=null and statusSeventy.size()>0 ) or ( receiveStatusSeventy!=null and receiveStatusSeventy.size()>0 ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( statusSeventy!=null and statusSeventy.size()>0 ) ">
+	
+<trim prefix="(" suffix=")">
+	`a`.`statusSeventy` in <foreach item="item" index="index" collection="statusSeventy" open="(" separator="," close=")">
+#{item}
+</foreach>
+
+</trim>
+</if> 
+<if test=" ( receiveStatusSeventy!=null and receiveStatusSeventy.size()>0 ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`a`.`receiveStatusSeventy` in <foreach item="item" index="index" collection="receiveStatusSeventy" open="(" separator="," close=")">
+	#{item}
+	</foreach>
+	
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" lcap_AA9F73EE_limit!=null ">
+	LIMIT 
+<if test=" lcap_7A86C157_offset!=null ">
+	${lcap_7A86C157_offset} ,
+</if> ${lcap_AA9F73EE_limit}
+</if>
+</select>
+
+<select id="countSql2" resultType="java.lang.Long">
+SELECT COUNT( *) FROM ( SELECT `user`.`user_id` , `user`.`phone` , `user`.`dense_phone` , `ue`.`user_id_number` , `ue`.`dense_user_id_number` , `ue`.`user_name` , `ue`.`dense_user_name` , `ue`.`verify` , `ue`.`registration_status` , `ue`.`updated_time` AS `identityUpdatedTime` , `w`.`startActivity` , `w`.`numTwenty` , `w`.`statusTwenty` , `w`.`updatedTimeTwenty` , `w`.`receiveStatusTwenty` , `w`.`srUpdatedTimeTwenty` , `w`.`rewardTimeTwenty` , `w`.`numSeventy` , `w`.`statusSeventy` , `w`.`updatedTimeSeventy` , `w`.`receiveStatusSeventy` , `w`.`srUpdatedTimeSeventy` , `w`.`rewardTimeSeventy` , `w`.`numHundred` , `w`.`statusHundred` , `w`.`updatedTimeHundred` , `w`.`receiveStatusHundred` , `w`.`srUpdatedTimeHundred` , `w`.`rewardTimeHundred` , `ums`.`created_time` AS `modelStartTime` , `ums`.`updated_time` AS `modelCompleteTime` , `w`.`shareStatus` , `w`.`shareUpdatedTime` , `w`.`shareReceiveStatus` , `w`.`shareSrUpdatedTime` , `w`.`shareRewardTime` , `w`.`wshareUnlockTime` AS `shareUnlockTime` FROM `lcap_user_49dec6` `user` LEFT JOIN `user_enrollment` `ue` ON `user`.`user_id` = `ue`.`user_id` LEFT JOIN ( SELECT `t`.`user_id` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`created_time` END) AS `startActivity` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`num` END) AS `numTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`status` END) AS `statusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`updated_time` END) AS `updatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`receive_status` END) AS `receiveStatusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`reward_time` END) AS `rewardTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`num` END) AS `numSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`status` END) AS `statusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`updated_time` END) AS `updatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`receive_status` END) AS `receiveStatusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`reward_time` END) AS `rewardTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`num` END) AS `numHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`status` END) AS `statusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`updated_time` END) AS `updatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`receive_status` END) AS `receiveStatusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`reward_time` END) AS `rewardTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`status` END) AS `shareStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`updated_time` END) AS `shareUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`receive_status` END) AS `shareReceiveStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`srUpdatedTime` END) AS `shareSrUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`reward_time` END) AS `shareRewardTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`created_time` END) AS `wshareUnlockTime` FROM ( SELECT `sus`.`user_id` , `sus`.`material_config_id` , `sus`.`created_time` , `sus`.`status` , `sus`.`updated_time` , `sr`.`receive_status` , `sr`.`updated_time` as `srUpdatedTime` , `sr`.`reward_time` , COALESCE(`mrf_count`.`cnt` ,0) AS `num` FROM `sound_user_subtask` `sus` LEFT JOIN `sound_reward` `sr` ON `sus`.`user_id` = `sr`.`user_id` and `sus`.`material_config_id` = `sr`.`material_config_id` LEFT JOIN ( select `mrf`.`user_id` , `rmc`.`material_config_id` , `md`.`category_id` , COUNT( `mrf`.`id`) AS `cnt` from `reading_material_category` `rmc` INNER JOIN `material_detail` `md` ON `rmc`.`id` = `md`.`category_id` INNER JOIN `material_record_frequency` `mrf` ON `mrf`.`material_id` = `md`.`id` where `rmc`.`material_config_id` in ( '3277388239443968' , '3277388584187904' , '3277388826089472' ) GROUP BY `mrf`.`user_id` , `md`.`category_id` , `rmc`.`material_config_id` 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`mrf`.`user_id`
+</trim> 
+<trim suffix=",">
+	`rmc`.`material_config_id`
+</trim> 
+<trim suffix=",">
+	`md`.`category_id`
+</trim>
+</trim> ) `mrf_count` ON `sus`.`user_id` = `mrf_count`.`user_id` and `sus`.`material_id` = `mrf_count`.`category_id` ) `t` GROUP BY `t`.`user_id` ) `w` ON `user`.`user_id` = `w`.`user_id` LEFT JOIN `user_model_set` `ums` ON `user`.`user_id` = `ums`.`user_id` and `ums`.`type` = '1' 
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.identityVerificationStatus!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`user`.`user_id` = #{filter.userId}
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.phone!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`user`.`phone` = #{filter.phone}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userName!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_name` = #{filter.userName}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userNumber!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_id_number` = #{filter.userNumber}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.identityVerificationStatus!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`registration_status` = #{filter.identityVerificationStatus}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> ) `a` LEFT JOIN ( SELECT `br_inner`.`user_id` , MAX( `br_inner`.`id`) AS `latestShareId` FROM `blessing_records` `br_inner` GROUP BY `br_inner`.`user_id` ) `br_max_id` ON `a`.`user_id` = `br_max_id`.`user_id` LEFT JOIN `blessing_records` `br_latest` ON `br_max_id`.`latestShareId` = `br_latest`.`id` 
+<if test=" ( statusSeventy!=null and statusSeventy.size()>0 ) or ( receiveStatusSeventy!=null and receiveStatusSeventy.size()>0 ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( statusSeventy!=null and statusSeventy.size()>0 ) ">
+	
+<trim prefix="(" suffix=")">
+	`a`.`statusSeventy` in <foreach item="item" index="index" collection="statusSeventy" open="(" separator="," close=")">
+#{item}
+</foreach>
+
+</trim>
+</if> 
+<if test=" ( receiveStatusSeventy!=null and receiveStatusSeventy.size()>0 ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`a`.`receiveStatusSeventy` in <foreach item="item" index="index" collection="receiveStatusSeventy" open="(" separator="," close=")">
+	#{item}
+	</foreach>
+	
+	</trim>
+</trim>
+</if>
+</trim>
+</if>
+</select>
+
+<select id="getSql3" resultMap="defaultDSAnonymousStructure_A107A7B9EFAAF2A4F2598EBD09EF8F9D">
+SELECT `a`.`user_id`,`a`.`phone`,`a`.`dense_phone`,`a`.`user_id_number`,`a`.`dense_user_id_number`,`a`.`user_name`,`a`.`dense_user_name`,`a`.`verify`,`a`.`registration_status`,`a`.`identityUpdatedTime`,`a`.`startActivity`,`a`.`numTwenty`,`a`.`statusTwenty`,`a`.`updatedTimeTwenty`,`a`.`receiveStatusTwenty`,`a`.`srUpdatedTimeTwenty`,`a`.`rewardTimeTwenty`,`a`.`numSeventy`,`a`.`statusSeventy`,`a`.`updatedTimeSeventy`,`a`.`receiveStatusSeventy`,`a`.`srUpdatedTimeSeventy`,`a`.`rewardTimeSeventy`,`a`.`numHundred`,`a`.`statusHundred`,`a`.`updatedTimeHundred`,`a`.`receiveStatusHundred`,`a`.`srUpdatedTimeHundred`,`a`.`rewardTimeHundred`,`a`.`modelStartTime`,`a`.`modelCompleteTime`,`a`.`shareStatus`,`a`.`shareUpdatedTime`,`a`.`shareReceiveStatus`,`a`.`shareSrUpdatedTime`,`a`.`shareRewardTime`,`a`.`shareUnlockTime`,`br_latest`.`created_time` `shareGenerationTime`,`br_latest`.`updated_time` `shareRecordUpdateTime`,`br_latest`.`has_shared` FROM ( SELECT `user`.`user_id` , `user`.`phone` , `user`.`dense_phone` , `ue`.`user_id_number` , `ue`.`dense_user_id_number` , `ue`.`user_name` , `ue`.`dense_user_name` , `ue`.`verify` , `ue`.`registration_status` , `ue`.`updated_time` AS `identityUpdatedTime` , `w`.`startActivity` , `w`.`numTwenty` , `w`.`statusTwenty` , `w`.`updatedTimeTwenty` , `w`.`receiveStatusTwenty` , `w`.`srUpdatedTimeTwenty` , `w`.`rewardTimeTwenty` , `w`.`numSeventy` , `w`.`statusSeventy` , `w`.`updatedTimeSeventy` , `w`.`receiveStatusSeventy` , `w`.`srUpdatedTimeSeventy` , `w`.`rewardTimeSeventy` , `w`.`numHundred` , `w`.`statusHundred` , `w`.`updatedTimeHundred` , `w`.`receiveStatusHundred` , `w`.`srUpdatedTimeHundred` , `w`.`rewardTimeHundred` , `ums`.`created_time` AS `modelStartTime` , `ums`.`updated_time` AS `modelCompleteTime` , `w`.`shareStatus` , `w`.`shareUpdatedTime` , `w`.`shareReceiveStatus` , `w`.`shareSrUpdatedTime` , `w`.`shareRewardTime` , `w`.`wshareUnlockTime` AS `shareUnlockTime` FROM `lcap_user_49dec6` `user` LEFT JOIN `user_enrollment` `ue` ON `user`.`user_id` = `ue`.`user_id` LEFT JOIN ( SELECT `t`.`user_id` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`created_time` END) AS `startActivity` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`num` END) AS `numTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`status` END) AS `statusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`updated_time` END) AS `updatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`receive_status` END) AS `receiveStatusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`reward_time` END) AS `rewardTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`num` END) AS `numSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`status` END) AS `statusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`updated_time` END) AS `updatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`receive_status` END) AS `receiveStatusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`reward_time` END) AS `rewardTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`num` END) AS `numHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`status` END) AS `statusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`updated_time` END) AS `updatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`receive_status` END) AS `receiveStatusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`reward_time` END) AS `rewardTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`status` END) AS `shareStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`updated_time` END) AS `shareUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`receive_status` END) AS `shareReceiveStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`srUpdatedTime` END) AS `shareSrUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`reward_time` END) AS `shareRewardTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`created_time` END) AS `wshareUnlockTime` FROM ( SELECT `sus`.`user_id` , `sus`.`material_config_id` , `sus`.`created_time` , `sus`.`status` , `sus`.`updated_time` , `sr`.`receive_status` , `sr`.`updated_time` as `srUpdatedTime` , `sr`.`reward_time` , COALESCE(`mrf_count`.`cnt` ,0) AS `num` FROM `sound_user_subtask` `sus` LEFT JOIN `sound_reward` `sr` ON `sus`.`user_id` = `sr`.`user_id` and `sus`.`material_config_id` = `sr`.`material_config_id` LEFT JOIN ( select `mrf`.`user_id` , `rmc`.`material_config_id` , `md`.`category_id` , COUNT( `mrf`.`id`) AS `cnt` from `reading_material_category` `rmc` INNER JOIN `material_detail` `md` ON `rmc`.`id` = `md`.`category_id` INNER JOIN `material_record_frequency` `mrf` ON `mrf`.`material_id` = `md`.`id` where `rmc`.`material_config_id` in ( '3277388239443968' , '3277388584187904' , '3277388826089472' ) GROUP BY `mrf`.`user_id` , `md`.`category_id` , `rmc`.`material_config_id` 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`mrf`.`user_id`
+</trim> 
+<trim suffix=",">
+	`rmc`.`material_config_id`
+</trim> 
+<trim suffix=",">
+	`md`.`category_id`
+</trim>
+</trim> ) `mrf_count` ON `sus`.`user_id` = `mrf_count`.`user_id` and `sus`.`material_id` = `mrf_count`.`category_id` ) `t` GROUP BY `t`.`user_id` ) `w` ON `user`.`user_id` = `w`.`user_id` LEFT JOIN `user_model_set` `ums` ON `user`.`user_id` = `ums`.`user_id` and `ums`.`type` = '1' 
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.identityVerificationStatus!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`user`.`user_id` = #{filter.userId}
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.phone!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`user`.`phone` = #{filter.phone}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userName!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_name` = #{filter.userName}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userNumber!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_id_number` = #{filter.userNumber}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.identityVerificationStatus!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`registration_status` = #{filter.identityVerificationStatus}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> ) `a` LEFT JOIN ( SELECT `br_inner`.`user_id` , MAX( `br_inner`.`id`) AS `latestShareId` FROM `blessing_records` `br_inner` GROUP BY `br_inner`.`user_id` ) `br_max_id` ON `a`.`user_id` = `br_max_id`.`user_id` LEFT JOIN `blessing_records` `br_latest` ON `br_max_id`.`latestShareId` = `br_latest`.`id` 
+<if test=" ( statusHundred!=null and statusHundred.size()>0 ) or ( receiveStatusHundred!=null and receiveStatusHundred.size()>0 ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( statusHundred!=null and statusHundred.size()>0 ) ">
+	
+<trim prefix="(" suffix=")">
+	`a`.`statusHundred` in <foreach item="item" index="index" collection="statusHundred" open="(" separator="," close=")">
+#{item}
+</foreach>
+
+</trim>
+</if> 
+<if test=" ( receiveStatusHundred!=null and receiveStatusHundred.size()>0 ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`a`.`receiveStatusHundred` in <foreach item="item" index="index" collection="receiveStatusHundred" open="(" separator="," close=")">
+	#{item}
+	</foreach>
+	
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" lcap_AA9F73EE_limit!=null ">
+	LIMIT 
+<if test=" lcap_7A86C157_offset!=null ">
+	${lcap_7A86C157_offset} ,
+</if> ${lcap_AA9F73EE_limit}
+</if>
+</select>
+
+<select id="countSql3" resultType="java.lang.Long">
+SELECT COUNT( *) FROM ( SELECT `user`.`user_id` , `user`.`phone` , `user`.`dense_phone` , `ue`.`user_id_number` , `ue`.`dense_user_id_number` , `ue`.`user_name` , `ue`.`dense_user_name` , `ue`.`verify` , `ue`.`registration_status` , `ue`.`updated_time` AS `identityUpdatedTime` , `w`.`startActivity` , `w`.`numTwenty` , `w`.`statusTwenty` , `w`.`updatedTimeTwenty` , `w`.`receiveStatusTwenty` , `w`.`srUpdatedTimeTwenty` , `w`.`rewardTimeTwenty` , `w`.`numSeventy` , `w`.`statusSeventy` , `w`.`updatedTimeSeventy` , `w`.`receiveStatusSeventy` , `w`.`srUpdatedTimeSeventy` , `w`.`rewardTimeSeventy` , `w`.`numHundred` , `w`.`statusHundred` , `w`.`updatedTimeHundred` , `w`.`receiveStatusHundred` , `w`.`srUpdatedTimeHundred` , `w`.`rewardTimeHundred` , `ums`.`created_time` AS `modelStartTime` , `ums`.`updated_time` AS `modelCompleteTime` , `w`.`shareStatus` , `w`.`shareUpdatedTime` , `w`.`shareReceiveStatus` , `w`.`shareSrUpdatedTime` , `w`.`shareRewardTime` , `w`.`wshareUnlockTime` AS `shareUnlockTime` FROM `lcap_user_49dec6` `user` LEFT JOIN `user_enrollment` `ue` ON `user`.`user_id` = `ue`.`user_id` LEFT JOIN ( SELECT `t`.`user_id` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`created_time` END) AS `startActivity` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`num` END) AS `numTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`status` END) AS `statusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`updated_time` END) AS `updatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`receive_status` END) AS `receiveStatusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`reward_time` END) AS `rewardTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`num` END) AS `numSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`status` END) AS `statusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`updated_time` END) AS `updatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`receive_status` END) AS `receiveStatusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`reward_time` END) AS `rewardTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`num` END) AS `numHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`status` END) AS `statusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`updated_time` END) AS `updatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`receive_status` END) AS `receiveStatusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`reward_time` END) AS `rewardTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`status` END) AS `shareStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`updated_time` END) AS `shareUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`receive_status` END) AS `shareReceiveStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`srUpdatedTime` END) AS `shareSrUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`reward_time` END) AS `shareRewardTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`created_time` END) AS `wshareUnlockTime` FROM ( SELECT `sus`.`user_id` , `sus`.`material_config_id` , `sus`.`created_time` , `sus`.`status` , `sus`.`updated_time` , `sr`.`receive_status` , `sr`.`updated_time` as `srUpdatedTime` , `sr`.`reward_time` , COALESCE(`mrf_count`.`cnt` ,0) AS `num` FROM `sound_user_subtask` `sus` LEFT JOIN `sound_reward` `sr` ON `sus`.`user_id` = `sr`.`user_id` and `sus`.`material_config_id` = `sr`.`material_config_id` LEFT JOIN ( select `mrf`.`user_id` , `rmc`.`material_config_id` , `md`.`category_id` , COUNT( `mrf`.`id`) AS `cnt` from `reading_material_category` `rmc` INNER JOIN `material_detail` `md` ON `rmc`.`id` = `md`.`category_id` INNER JOIN `material_record_frequency` `mrf` ON `mrf`.`material_id` = `md`.`id` where `rmc`.`material_config_id` in ( '3277388239443968' , '3277388584187904' , '3277388826089472' ) GROUP BY `mrf`.`user_id` , `md`.`category_id` , `rmc`.`material_config_id` 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`mrf`.`user_id`
+</trim> 
+<trim suffix=",">
+	`rmc`.`material_config_id`
+</trim> 
+<trim suffix=",">
+	`md`.`category_id`
+</trim>
+</trim> ) `mrf_count` ON `sus`.`user_id` = `mrf_count`.`user_id` and `sus`.`material_id` = `mrf_count`.`category_id` ) `t` GROUP BY `t`.`user_id` ) `w` ON `user`.`user_id` = `w`.`user_id` LEFT JOIN `user_model_set` `ums` ON `user`.`user_id` = `ums`.`user_id` and `ums`.`type` = '1' 
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.identityVerificationStatus!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`user`.`user_id` = #{filter.userId}
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.phone!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`user`.`phone` = #{filter.phone}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userName!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_name` = #{filter.userName}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userNumber!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_id_number` = #{filter.userNumber}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.identityVerificationStatus!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`registration_status` = #{filter.identityVerificationStatus}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> ) `a` LEFT JOIN ( SELECT `br_inner`.`user_id` , MAX( `br_inner`.`id`) AS `latestShareId` FROM `blessing_records` `br_inner` GROUP BY `br_inner`.`user_id` ) `br_max_id` ON `a`.`user_id` = `br_max_id`.`user_id` LEFT JOIN `blessing_records` `br_latest` ON `br_max_id`.`latestShareId` = `br_latest`.`id` 
+<if test=" ( statusHundred!=null and statusHundred.size()>0 ) or ( receiveStatusHundred!=null and receiveStatusHundred.size()>0 ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( statusHundred!=null and statusHundred.size()>0 ) ">
+	
+<trim prefix="(" suffix=")">
+	`a`.`statusHundred` in <foreach item="item" index="index" collection="statusHundred" open="(" separator="," close=")">
+#{item}
+</foreach>
+
+</trim>
+</if> 
+<if test=" ( receiveStatusHundred!=null and receiveStatusHundred.size()>0 ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`a`.`receiveStatusHundred` in <foreach item="item" index="index" collection="receiveStatusHundred" open="(" separator="," close=")">
+	#{item}
+	</foreach>
+	
+	</trim>
+</trim>
+</if>
+</trim>
+</if>
+</select>
+
+<select id="getSql4" resultMap="defaultDSAnonymousStructure_A107A7B9EFAAF2A4F2598EBD09EF8F9D">
+SELECT `a`.`user_id`,`a`.`phone`,`a`.`dense_phone`,`a`.`user_id_number`,`a`.`dense_user_id_number`,`a`.`user_name`,`a`.`dense_user_name`,`a`.`verify`,`a`.`registration_status`,`a`.`identityUpdatedTime`,`a`.`startActivity`,`a`.`numTwenty`,`a`.`statusTwenty`,`a`.`updatedTimeTwenty`,`a`.`receiveStatusTwenty`,`a`.`srUpdatedTimeTwenty`,`a`.`rewardTimeTwenty`,`a`.`numSeventy`,`a`.`statusSeventy`,`a`.`updatedTimeSeventy`,`a`.`receiveStatusSeventy`,`a`.`srUpdatedTimeSeventy`,`a`.`rewardTimeSeventy`,`a`.`numHundred`,`a`.`statusHundred`,`a`.`updatedTimeHundred`,`a`.`receiveStatusHundred`,`a`.`srUpdatedTimeHundred`,`a`.`rewardTimeHundred`,`a`.`modelStartTime`,`a`.`modelCompleteTime`,`a`.`shareStatus`,`a`.`shareUpdatedTime`,`a`.`shareReceiveStatus`,`a`.`shareSrUpdatedTime`,`a`.`shareRewardTime`,`a`.`shareUnlockTime`,`br_latest`.`created_time` `shareGenerationTime`,`br_latest`.`updated_time` `shareRecordUpdateTime`,`br_latest`.`has_shared` FROM ( SELECT `user`.`user_id` , `user`.`phone` , `user`.`dense_phone` , `ue`.`user_id_number` , `ue`.`dense_user_id_number` , `ue`.`user_name` , `ue`.`dense_user_name` , `ue`.`verify` , `ue`.`registration_status` , `ue`.`updated_time` AS `identityUpdatedTime` , `w`.`startActivity` , `w`.`numTwenty` , `w`.`statusTwenty` , `w`.`updatedTimeTwenty` , `w`.`receiveStatusTwenty` , `w`.`srUpdatedTimeTwenty` , `w`.`rewardTimeTwenty` , `w`.`numSeventy` , `w`.`statusSeventy` , `w`.`updatedTimeSeventy` , `w`.`receiveStatusSeventy` , `w`.`srUpdatedTimeSeventy` , `w`.`rewardTimeSeventy` , `w`.`numHundred` , `w`.`statusHundred` , `w`.`updatedTimeHundred` , `w`.`receiveStatusHundred` , `w`.`srUpdatedTimeHundred` , `w`.`rewardTimeHundred` , `ums`.`created_time` AS `modelStartTime` , `ums`.`updated_time` AS `modelCompleteTime` , `w`.`shareStatus` , `w`.`shareUpdatedTime` , `w`.`shareReceiveStatus` , `w`.`shareSrUpdatedTime` , `w`.`shareRewardTime` , `w`.`wshareUnlockTime` AS `shareUnlockTime` FROM `lcap_user_49dec6` `user` LEFT JOIN `user_enrollment` `ue` ON `user`.`user_id` = `ue`.`user_id` LEFT JOIN ( SELECT `t`.`user_id` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`created_time` END) AS `startActivity` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`num` END) AS `numTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`status` END) AS `statusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`updated_time` END) AS `updatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`receive_status` END) AS `receiveStatusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`reward_time` END) AS `rewardTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`num` END) AS `numSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`status` END) AS `statusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`updated_time` END) AS `updatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`receive_status` END) AS `receiveStatusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`reward_time` END) AS `rewardTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`num` END) AS `numHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`status` END) AS `statusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`updated_time` END) AS `updatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`receive_status` END) AS `receiveStatusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`reward_time` END) AS `rewardTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`status` END) AS `shareStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`updated_time` END) AS `shareUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`receive_status` END) AS `shareReceiveStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`srUpdatedTime` END) AS `shareSrUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`reward_time` END) AS `shareRewardTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`created_time` END) AS `wshareUnlockTime` FROM ( SELECT `sus`.`user_id` , `sus`.`material_config_id` , `sus`.`created_time` , `sus`.`status` , `sus`.`updated_time` , `sr`.`receive_status` , `sr`.`updated_time` as `srUpdatedTime` , `sr`.`reward_time` , COALESCE(`mrf_count`.`cnt` ,0) AS `num` FROM `sound_user_subtask` `sus` LEFT JOIN `sound_reward` `sr` ON `sus`.`user_id` = `sr`.`user_id` and `sus`.`material_config_id` = `sr`.`material_config_id` LEFT JOIN ( select `mrf`.`user_id` , `rmc`.`material_config_id` , `md`.`category_id` , COUNT( `mrf`.`id`) AS `cnt` from `reading_material_category` `rmc` INNER JOIN `material_detail` `md` ON `rmc`.`id` = `md`.`category_id` INNER JOIN `material_record_frequency` `mrf` ON `mrf`.`material_id` = `md`.`id` where `rmc`.`material_config_id` in ( '3277388239443968' , '3277388584187904' , '3277388826089472' ) GROUP BY `mrf`.`user_id` , `md`.`category_id` , `rmc`.`material_config_id` 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`mrf`.`user_id`
+</trim> 
+<trim suffix=",">
+	`rmc`.`material_config_id`
+</trim> 
+<trim suffix=",">
+	`md`.`category_id`
+</trim>
+</trim> ) `mrf_count` ON `sus`.`user_id` = `mrf_count`.`user_id` and `sus`.`material_id` = `mrf_count`.`category_id` ) `t` GROUP BY `t`.`user_id` ) `w` ON `user`.`user_id` = `w`.`user_id` LEFT JOIN `user_model_set` `ums` ON `user`.`user_id` = `ums`.`user_id` and `ums`.`type` = '1' 
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.identityVerificationStatus!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`user`.`user_id` = #{filter.userId}
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.phone!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`user`.`phone` = #{filter.phone}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userName!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_name` = #{filter.userName}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userNumber!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_id_number` = #{filter.userNumber}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.identityVerificationStatus!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`registration_status` = #{filter.identityVerificationStatus}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> ) `a` LEFT JOIN ( SELECT `br_inner`.`user_id` , MAX( `br_inner`.`id`) AS `latestShareId` FROM `blessing_records` `br_inner` GROUP BY `br_inner`.`user_id` ) `br_max_id` ON `a`.`user_id` = `br_max_id`.`user_id` LEFT JOIN `blessing_records` `br_latest` ON `br_max_id`.`latestShareId` = `br_latest`.`id` 
+<if test=" ( shareStatus!=null and shareStatus.size()>0 ) or ( shareReceiveStatus!=null and shareReceiveStatus.size()>0 ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( shareStatus!=null and shareStatus.size()>0 ) ">
+	
+<trim prefix="(" suffix=")">
+	`a`.`shareStatus` in <foreach item="item" index="index" collection="shareStatus" open="(" separator="," close=")">
+#{item}
+</foreach>
+
+</trim>
+</if> 
+<if test=" ( shareReceiveStatus!=null and shareReceiveStatus.size()>0 ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`a`.`shareReceiveStatus` in <foreach item="item" index="index" collection="shareReceiveStatus" open="(" separator="," close=")">
+	#{item}
+	</foreach>
+	
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" lcap_AA9F73EE_limit!=null ">
+	LIMIT 
+<if test=" lcap_7A86C157_offset!=null ">
+	${lcap_7A86C157_offset} ,
+</if> ${lcap_AA9F73EE_limit}
+</if>
+</select>
+
+<select id="countSql4" resultType="java.lang.Long">
+SELECT COUNT( *) FROM ( SELECT `user`.`user_id` , `user`.`phone` , `user`.`dense_phone` , `ue`.`user_id_number` , `ue`.`dense_user_id_number` , `ue`.`user_name` , `ue`.`dense_user_name` , `ue`.`verify` , `ue`.`registration_status` , `ue`.`updated_time` AS `identityUpdatedTime` , `w`.`startActivity` , `w`.`numTwenty` , `w`.`statusTwenty` , `w`.`updatedTimeTwenty` , `w`.`receiveStatusTwenty` , `w`.`srUpdatedTimeTwenty` , `w`.`rewardTimeTwenty` , `w`.`numSeventy` , `w`.`statusSeventy` , `w`.`updatedTimeSeventy` , `w`.`receiveStatusSeventy` , `w`.`srUpdatedTimeSeventy` , `w`.`rewardTimeSeventy` , `w`.`numHundred` , `w`.`statusHundred` , `w`.`updatedTimeHundred` , `w`.`receiveStatusHundred` , `w`.`srUpdatedTimeHundred` , `w`.`rewardTimeHundred` , `ums`.`created_time` AS `modelStartTime` , `ums`.`updated_time` AS `modelCompleteTime` , `w`.`shareStatus` , `w`.`shareUpdatedTime` , `w`.`shareReceiveStatus` , `w`.`shareSrUpdatedTime` , `w`.`shareRewardTime` , `w`.`wshareUnlockTime` AS `shareUnlockTime` FROM `lcap_user_49dec6` `user` LEFT JOIN `user_enrollment` `ue` ON `user`.`user_id` = `ue`.`user_id` LEFT JOIN ( SELECT `t`.`user_id` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`created_time` END) AS `startActivity` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`num` END) AS `numTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`status` END) AS `statusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`updated_time` END) AS `updatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`receive_status` END) AS `receiveStatusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`reward_time` END) AS `rewardTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`num` END) AS `numSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`status` END) AS `statusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`updated_time` END) AS `updatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`receive_status` END) AS `receiveStatusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`reward_time` END) AS `rewardTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`num` END) AS `numHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`status` END) AS `statusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`updated_time` END) AS `updatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`receive_status` END) AS `receiveStatusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`reward_time` END) AS `rewardTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`status` END) AS `shareStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`updated_time` END) AS `shareUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`receive_status` END) AS `shareReceiveStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`srUpdatedTime` END) AS `shareSrUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`reward_time` END) AS `shareRewardTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`created_time` END) AS `wshareUnlockTime` FROM ( SELECT `sus`.`user_id` , `sus`.`material_config_id` , `sus`.`created_time` , `sus`.`status` , `sus`.`updated_time` , `sr`.`receive_status` , `sr`.`updated_time` as `srUpdatedTime` , `sr`.`reward_time` , COALESCE(`mrf_count`.`cnt` ,0) AS `num` FROM `sound_user_subtask` `sus` LEFT JOIN `sound_reward` `sr` ON `sus`.`user_id` = `sr`.`user_id` and `sus`.`material_config_id` = `sr`.`material_config_id` LEFT JOIN ( select `mrf`.`user_id` , `rmc`.`material_config_id` , `md`.`category_id` , COUNT( `mrf`.`id`) AS `cnt` from `reading_material_category` `rmc` INNER JOIN `material_detail` `md` ON `rmc`.`id` = `md`.`category_id` INNER JOIN `material_record_frequency` `mrf` ON `mrf`.`material_id` = `md`.`id` where `rmc`.`material_config_id` in ( '3277388239443968' , '3277388584187904' , '3277388826089472' ) GROUP BY `mrf`.`user_id` , `md`.`category_id` , `rmc`.`material_config_id` 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`mrf`.`user_id`
+</trim> 
+<trim suffix=",">
+	`rmc`.`material_config_id`
+</trim> 
+<trim suffix=",">
+	`md`.`category_id`
+</trim>
+</trim> ) `mrf_count` ON `sus`.`user_id` = `mrf_count`.`user_id` and `sus`.`material_id` = `mrf_count`.`category_id` ) `t` GROUP BY `t`.`user_id` ) `w` ON `user`.`user_id` = `w`.`user_id` LEFT JOIN `user_model_set` `ums` ON `user`.`user_id` = `ums`.`user_id` and `ums`.`type` = '1' 
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.identityVerificationStatus!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`user`.`user_id` = #{filter.userId}
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.phone!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`user`.`phone` = #{filter.phone}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userName!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_name` = #{filter.userName}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userNumber!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_id_number` = #{filter.userNumber}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.identityVerificationStatus!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`registration_status` = #{filter.identityVerificationStatus}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> ) `a` LEFT JOIN ( SELECT `br_inner`.`user_id` , MAX( `br_inner`.`id`) AS `latestShareId` FROM `blessing_records` `br_inner` GROUP BY `br_inner`.`user_id` ) `br_max_id` ON `a`.`user_id` = `br_max_id`.`user_id` LEFT JOIN `blessing_records` `br_latest` ON `br_max_id`.`latestShareId` = `br_latest`.`id` 
+<if test=" ( shareStatus!=null and shareStatus.size()>0 ) or ( shareReceiveStatus!=null and shareReceiveStatus.size()>0 ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( shareStatus!=null and shareStatus.size()>0 ) ">
+	
+<trim prefix="(" suffix=")">
+	`a`.`shareStatus` in <foreach item="item" index="index" collection="shareStatus" open="(" separator="," close=")">
+#{item}
+</foreach>
+
+</trim>
+</if> 
+<if test=" ( shareReceiveStatus!=null and shareReceiveStatus.size()>0 ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`a`.`shareReceiveStatus` in <foreach item="item" index="index" collection="shareReceiveStatus" open="(" separator="," close=")">
+	#{item}
+	</foreach>
+	
+	</trim>
+</trim>
+</if>
+</trim>
+</if>
+</select>
+
+<select id="getSql5" resultMap="defaultDSAnonymousStructure_A107A7B9EFAAF2A4F2598EBD09EF8F9D">
+SELECT `a`.`user_id`,`a`.`phone`,`a`.`dense_phone`,`a`.`user_id_number`,`a`.`dense_user_id_number`,`a`.`user_name`,`a`.`dense_user_name`,`a`.`verify`,`a`.`registration_status`,`a`.`identityUpdatedTime`,`a`.`startActivity`,`a`.`numTwenty`,`a`.`statusTwenty`,`a`.`updatedTimeTwenty`,`a`.`receiveStatusTwenty`,`a`.`srUpdatedTimeTwenty`,`a`.`rewardTimeTwenty`,`a`.`numSeventy`,`a`.`statusSeventy`,`a`.`updatedTimeSeventy`,`a`.`receiveStatusSeventy`,`a`.`srUpdatedTimeSeventy`,`a`.`rewardTimeSeventy`,`a`.`numHundred`,`a`.`statusHundred`,`a`.`updatedTimeHundred`,`a`.`receiveStatusHundred`,`a`.`srUpdatedTimeHundred`,`a`.`rewardTimeHundred`,`a`.`modelStartTime`,`a`.`modelCompleteTime`,`a`.`shareStatus`,`a`.`shareUpdatedTime`,`a`.`shareReceiveStatus`,`a`.`shareSrUpdatedTime`,`a`.`shareRewardTime`,`a`.`shareUnlockTime`,`br_latest`.`created_time` `shareGenerationTime`,`br_latest`.`updated_time` `shareRecordUpdateTime`,`br_latest`.`has_shared` FROM ( SELECT `user`.`user_id` , `user`.`phone` , `user`.`dense_phone` , `ue`.`user_id_number` , `ue`.`dense_user_id_number` , `ue`.`user_name` , `ue`.`dense_user_name` , `ue`.`verify` , `ue`.`registration_status` , `ue`.`updated_time` AS `identityUpdatedTime` , `w`.`startActivity` , `w`.`numTwenty` , `w`.`statusTwenty` , `w`.`updatedTimeTwenty` , `w`.`receiveStatusTwenty` , `w`.`srUpdatedTimeTwenty` , `w`.`rewardTimeTwenty` , `w`.`numSeventy` , `w`.`statusSeventy` , `w`.`updatedTimeSeventy` , `w`.`receiveStatusSeventy` , `w`.`srUpdatedTimeSeventy` , `w`.`rewardTimeSeventy` , `w`.`numHundred` , `w`.`statusHundred` , `w`.`updatedTimeHundred` , `w`.`receiveStatusHundred` , `w`.`srUpdatedTimeHundred` , `w`.`rewardTimeHundred` , `ums`.`created_time` AS `modelStartTime` , `ums`.`updated_time` AS `modelCompleteTime` , `w`.`shareStatus` , `w`.`shareUpdatedTime` , `w`.`shareReceiveStatus` , `w`.`shareSrUpdatedTime` , `w`.`shareRewardTime` , `w`.`wshareUnlockTime` AS `shareUnlockTime` FROM `lcap_user_49dec6` `user` LEFT JOIN `user_enrollment` `ue` ON `user`.`user_id` = `ue`.`user_id` LEFT JOIN ( SELECT `t`.`user_id` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`created_time` END) AS `startActivity` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`num` END) AS `numTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`status` END) AS `statusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`updated_time` END) AS `updatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`receive_status` END) AS `receiveStatusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`reward_time` END) AS `rewardTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`num` END) AS `numSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`status` END) AS `statusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`updated_time` END) AS `updatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`receive_status` END) AS `receiveStatusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`reward_time` END) AS `rewardTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`num` END) AS `numHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`status` END) AS `statusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`updated_time` END) AS `updatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`receive_status` END) AS `receiveStatusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`reward_time` END) AS `rewardTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`status` END) AS `shareStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`updated_time` END) AS `shareUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`receive_status` END) AS `shareReceiveStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`srUpdatedTime` END) AS `shareSrUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`reward_time` END) AS `shareRewardTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`created_time` END) AS `wshareUnlockTime` FROM ( SELECT `sus`.`user_id` , `sus`.`material_config_id` , `sus`.`created_time` , `sus`.`status` , `sus`.`updated_time` , `sr`.`receive_status` , `sr`.`updated_time` as `srUpdatedTime` , `sr`.`reward_time` , COALESCE(`mrf_count`.`cnt` ,0) AS `num` FROM `sound_user_subtask` `sus` LEFT JOIN `sound_reward` `sr` ON `sus`.`user_id` = `sr`.`user_id` and `sus`.`material_config_id` = `sr`.`material_config_id` LEFT JOIN ( select `mrf`.`user_id` , `rmc`.`material_config_id` , `md`.`category_id` , COUNT( `mrf`.`id`) AS `cnt` from `reading_material_category` `rmc` INNER JOIN `material_detail` `md` ON `rmc`.`id` = `md`.`category_id` INNER JOIN `material_record_frequency` `mrf` ON `mrf`.`material_id` = `md`.`id` where `rmc`.`material_config_id` in ( '3277388239443968' , '3277388584187904' , '3277388826089472' ) GROUP BY `mrf`.`user_id` , `md`.`category_id` , `rmc`.`material_config_id` 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`mrf`.`user_id`
+</trim> 
+<trim suffix=",">
+	`rmc`.`material_config_id`
+</trim> 
+<trim suffix=",">
+	`md`.`category_id`
+</trim>
+</trim> ) `mrf_count` ON `sus`.`user_id` = `mrf_count`.`user_id` and `sus`.`material_id` = `mrf_count`.`category_id` ) `t` GROUP BY `t`.`user_id` ) `w` ON `user`.`user_id` = `w`.`user_id` LEFT JOIN `user_model_set` `ums` ON `user`.`user_id` = `ums`.`user_id` and `ums`.`type` = '1' 
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.identityVerificationStatus!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`user`.`user_id` = #{filter.userId}
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.phone!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`user`.`phone` = #{filter.phone}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userName!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_name` = #{filter.userName}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userNumber!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_id_number` = #{filter.userNumber}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.identityVerificationStatus!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`registration_status` = #{filter.identityVerificationStatus}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> ) `a` LEFT JOIN ( SELECT `br_inner`.`user_id` , MAX( `br_inner`.`id`) AS `latestShareId` FROM `blessing_records` `br_inner` GROUP BY `br_inner`.`user_id` ) `br_max_id` ON `a`.`user_id` = `br_max_id`.`user_id` LEFT JOIN `blessing_records` `br_latest` ON `br_max_id`.`latestShareId` = `br_latest`.`id` 
+<if test=" lcap_AA9F73EE_limit!=null ">
+	LIMIT 
+<if test=" lcap_7A86C157_offset!=null ">
+	${lcap_7A86C157_offset} ,
+</if> ${lcap_AA9F73EE_limit}
+</if>
+</select>
+
+<select id="countSql5" resultType="java.lang.Long">
+SELECT COUNT( *) FROM ( SELECT `user`.`user_id` , `user`.`phone` , `user`.`dense_phone` , `ue`.`user_id_number` , `ue`.`dense_user_id_number` , `ue`.`user_name` , `ue`.`dense_user_name` , `ue`.`verify` , `ue`.`registration_status` , `ue`.`updated_time` AS `identityUpdatedTime` , `w`.`startActivity` , `w`.`numTwenty` , `w`.`statusTwenty` , `w`.`updatedTimeTwenty` , `w`.`receiveStatusTwenty` , `w`.`srUpdatedTimeTwenty` , `w`.`rewardTimeTwenty` , `w`.`numSeventy` , `w`.`statusSeventy` , `w`.`updatedTimeSeventy` , `w`.`receiveStatusSeventy` , `w`.`srUpdatedTimeSeventy` , `w`.`rewardTimeSeventy` , `w`.`numHundred` , `w`.`statusHundred` , `w`.`updatedTimeHundred` , `w`.`receiveStatusHundred` , `w`.`srUpdatedTimeHundred` , `w`.`rewardTimeHundred` , `ums`.`created_time` AS `modelStartTime` , `ums`.`updated_time` AS `modelCompleteTime` , `w`.`shareStatus` , `w`.`shareUpdatedTime` , `w`.`shareReceiveStatus` , `w`.`shareSrUpdatedTime` , `w`.`shareRewardTime` , `w`.`wshareUnlockTime` AS `shareUnlockTime` FROM `lcap_user_49dec6` `user` LEFT JOIN `user_enrollment` `ue` ON `user`.`user_id` = `ue`.`user_id` LEFT JOIN ( SELECT `t`.`user_id` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`created_time` END) AS `startActivity` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`num` END) AS `numTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`status` END) AS `statusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`updated_time` END) AS `updatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`receive_status` END) AS `receiveStatusTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388239443968' THEN `t`.`reward_time` END) AS `rewardTimeTwenty` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`num` END) AS `numSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`status` END) AS `statusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`updated_time` END) AS `updatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`receive_status` END) AS `receiveStatusSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388584187904' THEN `t`.`reward_time` END) AS `rewardTimeSeventy` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`num` END) AS `numHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`status` END) AS `statusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`updated_time` END) AS `updatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`receive_status` END) AS `receiveStatusHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`srUpdatedTime` END) AS `srUpdatedTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277388826089472' THEN `t`.`reward_time` END) AS `rewardTimeHundred` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`status` END) AS `shareStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`updated_time` END) AS `shareUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`receive_status` END) AS `shareReceiveStatus` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`srUpdatedTime` END) AS `shareSrUpdatedTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`reward_time` END) AS `shareRewardTime` , MAX( CASE WHEN `t`.`material_config_id` = '3277389330462720' THEN `t`.`created_time` END) AS `wshareUnlockTime` FROM ( SELECT `sus`.`user_id` , `sus`.`material_config_id` , `sus`.`created_time` , `sus`.`status` , `sus`.`updated_time` , `sr`.`receive_status` , `sr`.`updated_time` as `srUpdatedTime` , `sr`.`reward_time` , COALESCE(`mrf_count`.`cnt` ,0) AS `num` FROM `sound_user_subtask` `sus` LEFT JOIN `sound_reward` `sr` ON `sus`.`user_id` = `sr`.`user_id` and `sus`.`material_config_id` = `sr`.`material_config_id` LEFT JOIN ( select `mrf`.`user_id` , `rmc`.`material_config_id` , `md`.`category_id` , COUNT( `mrf`.`id`) AS `cnt` from `reading_material_category` `rmc` INNER JOIN `material_detail` `md` ON `rmc`.`id` = `md`.`category_id` INNER JOIN `material_record_frequency` `mrf` ON `mrf`.`material_id` = `md`.`id` where `rmc`.`material_config_id` in ( '3277388239443968' , '3277388584187904' , '3277388826089472' ) GROUP BY `mrf`.`user_id` , `md`.`category_id` , `rmc`.`material_config_id` 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`mrf`.`user_id`
+</trim> 
+<trim suffix=",">
+	`rmc`.`material_config_id`
+</trim> 
+<trim suffix=",">
+	`md`.`category_id`
+</trim>
+</trim> ) `mrf_count` ON `sus`.`user_id` = `mrf_count`.`user_id` and `sus`.`material_id` = `mrf_count`.`category_id` ) `t` GROUP BY `t`.`user_id` ) `w` ON `user`.`user_id` = `w`.`user_id` LEFT JOIN `user_model_set` `ums` ON `user`.`user_id` = `ums`.`user_id` and `ums`.`type` = '1' 
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.identityVerificationStatus!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userNumber!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userName!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.phone!=null ) or ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	
+<if test=" ( filter!=null and filter.userId!=null ) ">
+	
+<trim prefix="(" suffix=")">
+	`user`.`user_id` = #{filter.userId}
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.phone!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`user`.`phone` = #{filter.phone}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userName!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_name` = #{filter.userName}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.userNumber!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`user_id_number` = #{filter.userNumber}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> 
+<if test=" ( filter!=null and filter.identityVerificationStatus!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`ue`.`registration_status` = #{filter.identityVerificationStatus}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> ) `a` LEFT JOIN ( SELECT `br_inner`.`user_id` , MAX( `br_inner`.`id`) AS `latestShareId` FROM `blessing_records` `br_inner` GROUP BY `br_inner`.`user_id` ) `br_max_id` ON `a`.`user_id` = `br_max_id`.`user_id` LEFT JOIN `blessing_records` `br_latest` ON `br_max_id`.`latestShareId` = `br_latest`.`id`
+</select>
+</mapper>

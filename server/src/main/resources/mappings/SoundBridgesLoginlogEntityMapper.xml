@@ -13,8 +13,6 @@
         <result column="user_id" jdbcType="VARCHAR" property="userId" />
         <result column="user_name" jdbcType="VARCHAR" property="userName" />
         <result column="display_name" jdbcType="VARCHAR" property="displayName" />
-        <result column="login_ip" jdbcType="VARCHAR" property="loginIp" />
-        <result column="login_address" jdbcType="VARCHAR" property="loginAddress" />
         <result column="login_time" jdbcType="TIMESTAMP" property="loginTime" />
         <result column="login_status" jdbcType="VARCHAR" property="loginStatus" />
         <result column="login_phone" jdbcType="VARCHAR" property="loginPhone" />
@@ -35,8 +33,6 @@
             ,`user_id`
             ,`user_name`
             ,`display_name`
-            ,`login_ip`
-            ,`login_address`
             ,`login_time`
             ,`login_status`
             ,`login_phone`
@@ -50,8 +46,6 @@
             ,#{userId,jdbcType=VARCHAR}
             ,#{userName,jdbcType=VARCHAR}
             ,#{displayName,jdbcType=VARCHAR}
-            ,#{loginIp,jdbcType=VARCHAR}
-            ,#{loginAddress,jdbcType=VARCHAR}
             ,#{loginTime,jdbcType=TIMESTAMP}
             ,#{loginStatus,jdbcType=VARCHAR}
             ,#{loginPhone,jdbcType=VARCHAR}
@@ -68,8 +62,6 @@
             ,`user_id`
             ,`user_name`
             ,`display_name`
-            ,`login_ip`
-            ,`login_address`
             ,`login_time`
             ,`login_status`
             ,`login_phone`
@@ -85,8 +77,6 @@
             ,#{item.userId,jdbcType=VARCHAR}
             ,#{item.userName,jdbcType=VARCHAR}
             ,#{item.displayName,jdbcType=VARCHAR}
-            ,#{item.loginIp,jdbcType=VARCHAR}
-            ,#{item.loginAddress,jdbcType=VARCHAR}
             ,#{item.loginTime,jdbcType=TIMESTAMP}
             ,#{item.loginStatus,jdbcType=VARCHAR}
             ,#{item.loginPhone,jdbcType=VARCHAR}
@@ -104,8 +94,6 @@
             <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('userName')">`user_name` = #{bean.userName, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('displayName')">`display_name` = #{bean.displayName, jdbcType= VARCHAR},</if>
-            <if test="updateFields == null or updateFields.contains('loginIp')">`login_ip` = #{bean.loginIp, jdbcType= VARCHAR},</if>
-            <if test="updateFields == null or updateFields.contains('loginAddress')">`login_address` = #{bean.loginAddress, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('loginTime')">`login_time` = #{bean.loginTime, jdbcType= TIMESTAMP},</if>
             <if test="updateFields == null or updateFields.contains('loginStatus')">`login_status` = #{bean.loginStatus, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('loginPhone')">`login_phone` = #{bean.loginPhone, jdbcType= VARCHAR},</if>
@@ -162,20 +150,6 @@
                 `display_name` = CASE `id`
                 <foreach collection="beans" item="bean" index="index" separator=" ">
                     WHEN #{bean.id} THEN #{bean.displayName, jdbcType=VARCHAR}
-                </foreach>
-                END,
-            </if>
-            <if test="updateFields == null or updateFields.contains('loginIp')">
-                `login_ip` = CASE `id`
-                <foreach collection="beans" item="bean" index="index" separator=" ">
-                    WHEN #{bean.id} THEN #{bean.loginIp, jdbcType=VARCHAR}
-                </foreach>
-                END,
-            </if>
-            <if test="updateFields == null or updateFields.contains('loginAddress')">
-                `login_address` = CASE `id`
-                <foreach collection="beans" item="bean" index="index" separator=" ">
-                    WHEN #{bean.id} THEN #{bean.loginAddress, jdbcType=VARCHAR}
                 </foreach>
                 END,
             </if>
@@ -248,12 +222,6 @@
                 <when test="property == 'displayName'">
                     AND `display_name` = #{value, jdbcType=VARCHAR}
                 </when>
-                <when test="property == 'loginIp'">
-                    AND `login_ip` = #{value, jdbcType=VARCHAR}
-                </when>
-                <when test="property == 'loginAddress'">
-                    AND `login_address` = #{value, jdbcType=VARCHAR}
-                </when>
                 <when test="property == 'loginTime'">
                     AND `login_time` = #{value, jdbcType=TIMESTAMP}
                 </when>
@@ -298,12 +266,6 @@
                 <when test="property == 'displayName'">
                     AND `display_name` = #{value, jdbcType=VARCHAR}
                 </when>
-                <when test="property == 'loginIp'">
-                    AND `login_ip` = #{value, jdbcType=VARCHAR}
-                </when>
-                <when test="property == 'loginAddress'">
-                    AND `login_address` = #{value, jdbcType=VARCHAR}
-                </when>
                 <when test="property == 'loginTime'">
                     AND `login_time` = #{value, jdbcType=TIMESTAMP}
                 </when>
@@ -338,8 +300,6 @@
             ,`user_id`
             ,`user_name`
             ,`display_name`
-            ,`login_ip`
-            ,`login_address`
             ,`login_time`
             ,`login_status`
             ,`login_phone`
@@ -353,8 +313,6 @@
             ,#{userId,jdbcType=VARCHAR}
             ,#{userName,jdbcType=VARCHAR}
             ,#{displayName,jdbcType=VARCHAR}
-            ,#{loginIp,jdbcType=VARCHAR}
-            ,#{loginAddress,jdbcType=VARCHAR}
             ,#{loginTime,jdbcType=TIMESTAMP}
             ,#{loginStatus,jdbcType=VARCHAR}
             ,#{loginPhone,jdbcType=VARCHAR}
@@ -372,8 +330,6 @@
         <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('userName')">`user_name` = #{bean.userName, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('displayName')">`display_name` = #{bean.displayName, jdbcType= VARCHAR},</if>
-        <if test="updateFields == null or updateFields.contains('loginIp')">`login_ip` = #{bean.loginIp, jdbcType= VARCHAR},</if>
-        <if test="updateFields == null or updateFields.contains('loginAddress')">`login_address` = #{bean.loginAddress, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('loginTime')">`login_time` = #{bean.loginTime, jdbcType= TIMESTAMP},</if>
         <if test="updateFields == null or updateFields.contains('loginStatus')">`login_status` = #{bean.loginStatus, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('loginPhone')">`login_phone` = #{bean.loginPhone, jdbcType= VARCHAR},</if>

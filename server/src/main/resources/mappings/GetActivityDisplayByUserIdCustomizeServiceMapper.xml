@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetActivityDisplayByUserIdCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetActivityDisplayByUserIdCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_209C26CB6D7D2328C933E2D41C590C32" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_209C26CB6D7D2328C933E2D41C590C32">
+    <id column="T1_C1" property="soundActivity.id"/>
+    <result column="T1_C2" property="soundActivity.createdTime"/>
+    <result column="T1_C3" property="soundActivity.updatedTime"/>
+    <result column="T1_C4" property="soundActivity.createdBy"/>
+    <result column="T1_C5" property="soundActivity.updatedBy"/>
+    <result column="T1_C6" property="soundActivity.title"/>
+    <result column="T1_C7" property="soundActivity.subtitle"/>
+    <result column="T1_C8" property="soundActivity.timeText"/>
+    <result column="T1_C9" property="soundActivity.startTime"/>
+    <result column="T1_C10" property="soundActivity.endTime"/>
+    <result column="T1_C11" property="soundActivity.promptRichText"/>
+    <result column="T1_C12" property="soundActivity.status"/>
+    <result column="T1_C13" property="soundActivity.endTimeText"/>
+    <result column="T1_C14" property="soundActivity.url"/>
+    <result column="T1_C15" property="soundActivity.registrationEndTime"/>
+    <result column="T1_C16" property="soundActivity.registrationStartTime"/>
+    <result column="T1_C17" property="soundActivity.eventPrivacyPolicy"/>
+    <result column="T1_C18" property="soundActivity.whitelistEnabled"/>
+</resultMap>
+
+<select id="getAnonymousStructure_209C26CB6D7D2328C933E2D41C590C32" resultMap="AnonymousStructure_209C26CB6D7D2328C933E2D41C590C32">
+SELECT `sound_activity`.`id` `T1_C1`,`sound_activity`.`created_time` `T1_C2`,`sound_activity`.`updated_time` `T1_C3`,`sound_activity`.`created_by` `T1_C4`,`sound_activity`.`updated_by` `T1_C5`,`sound_activity`.`title` `T1_C6`,`sound_activity`.`subtitle` `T1_C7`,`sound_activity`.`time_text` `T1_C8`,`sound_activity`.`start_time` `T1_C9`,`sound_activity`.`end_time` `T1_C10`,`sound_activity`.`prompt_rich_text` `T1_C11`,`sound_activity`.`status` `T1_C12`,`sound_activity`.`end_time_text` `T1_C13`,`sound_activity`.`url` `T1_C14`,`sound_activity`.`registration_end_time` `T1_C15`,`sound_activity`.`registration_start_time` `T1_C16`,`sound_activity`.`event_privacy_policy` `T1_C17`,`sound_activity`.`whitelist_enabled` `T1_C18` FROM `sound_activity` 
+<if test=" 1==1 ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+`sound_activity`.`status` = '1' 
+</trim> 
+</if>
+</select>
+
+<resultMap id="AnonymousStructure_09225BA22E511F711273769FF96852D8" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_09225BA22E511F711273769FF96852D8">
+    <id column="T1_C1" property="soundTaskConfig.id"/>
+    <result column="T1_C2" property="soundTaskConfig.createdTime"/>
+    <result column="T1_C3" property="soundTaskConfig.updatedTime"/>
+    <result column="T1_C4" property="soundTaskConfig.createdBy"/>
+    <result column="T1_C5" property="soundTaskConfig.updatedBy"/>
+    <result column="T1_C6" property="soundTaskConfig.activityId"/>
+    <result column="T1_C7" property="soundTaskConfig.taskTitle"/>
+    <result column="T1_C8" property="soundTaskConfig.subtitle"/>
+    <result column="T1_C9" property="soundTaskConfig.taskCode"/>
+    <result column="T1_C10" property="soundTaskConfig.taskStatus"/>
+    <result column="T1_C11" property="soundTaskConfig.sortOrder"/>
+    <result column="T1_C12" property="soundTaskConfig.promptRichText"/>
+    <result column="T1_C13" property="soundTaskConfig.isPersonal"/>
+    <result column="T1_C14" property="soundTaskConfig.pic"/>
+    <result column="T1_C15" property="soundTaskConfig.totalAmount"/>
+    <result column="T1_C16" property="soundTaskConfig.totalQuantity"/>
+    <result column="T1_C17" property="soundTaskConfig.receivedQuantity"/>
+    <result column="T1_C18" property="soundTaskConfig.previousTaskId"/>
+</resultMap>
+
+<select id="getAnonymousStructure_09225BA22E511F711273769FF96852D8" resultMap="AnonymousStructure_09225BA22E511F711273769FF96852D8">
+SELECT `sound_task_config`.`id` `T1_C1`,`sound_task_config`.`created_time` `T1_C2`,`sound_task_config`.`updated_time` `T1_C3`,`sound_task_config`.`created_by` `T1_C4`,`sound_task_config`.`updated_by` `T1_C5`,`sound_task_config`.`activity_id` `T1_C6`,`sound_task_config`.`task_title` `T1_C7`,`sound_task_config`.`subtitle` `T1_C8`,`sound_task_config`.`task_code` `T1_C9`,`sound_task_config`.`task_status` `T1_C10`,`sound_task_config`.`sort_order` `T1_C11`,`sound_task_config`.`prompt_rich_text` `T1_C12`,`sound_task_config`.`is_personal` `T1_C13`,`sound_task_config`.`pic` `T1_C14`,`sound_task_config`.`total_amount` `T1_C15`,`sound_task_config`.`total_quantity` `T1_C16`,`sound_task_config`.`received_quantity` `T1_C17`,`sound_task_config`.`previous_task_id` `T1_C18` FROM `sound_task_config` 
+<if test=" 1==1 or ( head!=null and head.id!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( head!=null and head.id!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`activity_id` = #{head.id} 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`task_status` = '1' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`sound_task_config`.`sort_order` 
+<if test=" 1==1 ">
+ASC 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+
+<select id="getSql1" resultType="java.lang.String">
+SELECT CASE WHEN NOW() &lt; `sa`.`start_time` THEN '3' WHEN NOT EXISTS ( SELECT 1 FROM `sound_user_subtask` `sus2` 
+<if test=" 1==1 or userid!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`sus2`.`material_config_id` IN ( SELECT `id` FROM `sound_material_config` 
+<if test=" id!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`task_id` = #{id}
+</trim>
+</if> ) 
+<if test=" userid!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`sus2`.`user_id` = #{userid}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> ) THEN '3' WHEN COUNT( DISTINCT `smc`.`id`) = COUNT( DISTINCT CASE WHEN `sus`.`status` = '2' THEN `sus`.`material_config_id` END) THEN '2' WHEN EXISTS ( SELECT 1 FROM `sound_user_subtask` `sus2` 
+<if test=" 1==1 or userid!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" 1==1 or userid!=null ">
+	
+<trim prefix="(" suffix=")" prefixOverrides="and |or">
+	`sus2`.`material_config_id` IN ( SELECT `id` FROM `sound_material_config` 
+<if test=" id!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`task_id` = #{id}
+</trim>
+</if> ) 
+<if test=" userid!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`sus2`.`user_id` = #{userid}
+	</trim>
+</trim>
+</if>
+</trim>
+</if> and `sus2`.`status` = '1'
+</trim>
+</if> ) THEN '1' ELSE '0' END `taskStatus` FROM `sound_material_config` `smc` LEFT JOIN `sound_user_subtask` `sus` ON `sus`.`material_config_id` = `smc`.`id` 
+<if test=" userid!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`sus`.`user_id` = #{userid}
+	</trim>
+</trim>
+</if> LEFT JOIN `sound_task_config` `stc` on `stc`.`id` = `smc`.`task_id` LEFT JOIN `sound_activity` `sa` on `sa`.`id` = `stc`.`activity_id` 
+<if test=" id!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`smc`.`task_id` = #{id}
+</trim>
+</if> GROUP BY `smc`.`task_id` , `sa`.`start_time`
+</select>
+
+<resultMap id="AnonymousStructure_9166C3AC04B619CF2E1D62BCBD315991" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_9166C3AC04B619CF2E1D62BCBD315991">
+    <id column="T1_C1" property="soundTaskDetailConfig.id"/>
+    <result column="T1_C2" property="soundTaskDetailConfig.createdTime"/>
+    <result column="T1_C3" property="soundTaskDetailConfig.updatedTime"/>
+    <result column="T1_C4" property="soundTaskDetailConfig.createdBy"/>
+    <result column="T1_C5" property="soundTaskDetailConfig.updatedBy"/>
+    <result column="T1_C6" property="soundTaskDetailConfig.activityId"/>
+    <result column="T1_C7" property="soundTaskDetailConfig.taskId"/>
+    <result column="T1_C8" property="soundTaskDetailConfig.taskText"/>
+    <result column="T1_C9" property="soundTaskDetailConfig.taskCode"/>
+    <result column="T1_C10" property="soundTaskDetailConfig.status"/>
+    <result column="T1_C11" property="soundTaskDetailConfig.sortOrder"/>
+    <result column="T1_C12" property="soundTaskDetailConfig.type"/>
+    <result column="T1_C13" property="soundTaskDetailConfig.groupTitle"/>
+</resultMap>
+
+<select id="getAnonymousStructure_9166C3AC04B619CF2E1D62BCBD315991" resultMap="AnonymousStructure_9166C3AC04B619CF2E1D62BCBD315991">
+SELECT `sound_task_detail_config`.`id` `T1_C1`,`sound_task_detail_config`.`created_time` `T1_C2`,`sound_task_detail_config`.`updated_time` `T1_C3`,`sound_task_detail_config`.`created_by` `T1_C4`,`sound_task_detail_config`.`updated_by` `T1_C5`,`sound_task_detail_config`.`activity_id` `T1_C6`,`sound_task_detail_config`.`task_id` `T1_C7`,`sound_task_detail_config`.`task_text` `T1_C8`,`sound_task_detail_config`.`task_code` `T1_C9`,`sound_task_detail_config`.`status` `T1_C10`,`sound_task_detail_config`.`sort_order` `T1_C11`,`sound_task_detail_config`.`type` `T1_C12`,`sound_task_detail_config`.`group_title` `T1_C13` FROM `sound_task_detail_config` 
+<if test=" 1==1 or ( item!=null and item.id!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( item!=null and item.id!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_detail_config`.`task_id` = #{item.id} 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_detail_config`.`status` = '1' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+
+<resultMap id="defaultDSAnonymousStructure_450EF74AA94BEA80E42E1BC965CA39A1" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_450EF74AA94BEA80E42E1BC965CA39A1">
+    <result column="cover1" property="cover1"/>
+    <result column="material_name" property="materialName"/>
+    <result column="id" property="id"/>
+    <result column="reward_amount" property="rewardAmount"/>
+    <result column="status" property="status"/>
+    <result column="receiveStatus" property="receiveStatus"/>
+    <result column="materialConfigId" property="materialConfigId"/>
+</resultMap>
+
+<select id="getSql2" resultMap="defaultDSAnonymousStructure_450EF74AA94BEA80E42E1BC965CA39A1">
+select `rmc`.`cover1`,`rmc`.`material_name`,`rmc`.`id`,`smc`.`reward_amount`,IFNULL(`sus`.`status` ,'0') `status`,CASE WHEN `sr`.`receive_status` IS NULL and `sus`.`status` = '2' THEN '0' ELSE IFNULL(`sr`.`receive_status` ,'4') END `receiveStatus`,`smc`.`id` `materialConfigId` from `sound_material_config` `smc` left join `reading_material_category` `rmc` on `smc`.`id` = `rmc`.`material_config_id` LEFT JOIN `sound_user_subtask` `sus` ON `smc`.`id` = `sus`.`material_config_id` 
+<if test=" userid!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`sus`.`user_id` = #{userid}
+	</trim>
+</trim>
+</if> left join `sound_reward` `sr` on `smc`.`id` = `sr`.`material_config_id` 
+<if test=" userid!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`sr`.`user_id` = #{userid}
+	</trim>
+</trim>
+</if> 
+<if test=" id!=null or userid!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	
+<if test=" id!=null ">
+	
+<trim prefix="(" suffix=")">
+	`smc`.`task_id` = #{id}
+</trim>
+</if> 
+<if test=" userid!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`rmc`.`create_user_id` = #{userid}
+	</trim>
+</trim>
+</if>
+</trim>
+</if>
+</select>
+
+<resultMap id="defaultDSAnonymousStructure_450EF74AA94BEA80E42E1BC965CA39A11" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_450EF74AA94BEA80E42E1BC965CA39A1">
+    <result column="cover1" property="cover1"/>
+    <result column="materialName" property="materialName"/>
+    <result column="id" property="id"/>
+    <result column="reward_amount" property="rewardAmount"/>
+    <result column="status" property="status"/>
+    <result column="receiveStatus" property="receiveStatus"/>
+    <result column="materialConfigId" property="materialConfigId"/>
+</resultMap>
+
+<select id="getSql3" resultMap="defaultDSAnonymousStructure_450EF74AA94BEA80E42E1BC965CA39A11">
+SELECT IFNULL(`rmc`.`cover1` ,`smc`.`material_pic`) `cover1`,IFNULL(`rmc`.`material_name` ,`smc`.`material_name`) `materialName`,`rmc`.`id`,`smc`.`reward_amount`,CASE WHEN now() &lt; `sa`.`start_time` THEN '0' ELSE IFNULL(`sus`.`status` ,'0') END `status`,CASE WHEN `sr`.`receive_status` IS NULL and `sus`.`status` = '2' THEN '0' ELSE IFNULL(`sr`.`receive_status` ,'4') END `receiveStatus`,`smc`.`id` `materialConfigId` FROM `sound_material_config` `smc` LEFT JOIN `reading_material_category` `rmc` ON `smc`.`id` = `rmc`.`material_config_id` LEFT JOIN `sound_user_subtask` `sus` ON `smc`.`id` = `sus`.`material_config_id` 
+<if test=" userid!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`sus`.`user_id` = #{userid}
+	</trim>
+</trim>
+</if> LEFT JOIN `sound_reward` `sr` ON `smc`.`id` = `sr`.`material_config_id` 
+<if test=" userid!=null ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`sr`.`user_id` = #{userid}
+	</trim>
+</trim>
+</if> LEFT JOIN `sound_task_config` `stc` ON `stc`.`id` = `smc`.`task_id` LEFT JOIN `sound_activity` `sa` ON `sa`.`id` = `stc`.`activity_id` 
+<if test=" id!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`smc`.`task_id` = #{id}
+</trim>
+</if>
+</select>
+</mapper>

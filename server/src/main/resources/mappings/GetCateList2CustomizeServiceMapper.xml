@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetCateList2CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetCateList2CustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_81B7088C07F38CE0BDDDB3A7B794D719" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_81B7088C07F38CE0BDDDB3A7B794D719">
+    <id column="T1_C1" property="readingMaterialCategory.id"/>
+    <result column="T1_C2" property="readingMaterialCategory.materialName"/>
+    <result column="T1_C3" property="readingMaterialCategory.category"/>
+    <result column="T1_C4" property="readingMaterialCategory.cover3"/>
+</resultMap>
+
+<select id="getAnonymousStructure_81B7088C07F38CE0BDDDB3A7B794D719" resultMap="AnonymousStructure_81B7088C07F38CE0BDDDB3A7B794D719">
+SELECT `reading_material_category`.`id` `T1_C1`,`reading_material_category`.`material_name` `T1_C2`,`reading_material_category`.`category` `T1_C3`,`reading_material_category`.`cover3` `T1_C4` FROM `reading_material_category` 
+<if test=" 1==1 or ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) or name!=null ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or name!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and name!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`reading_material_category`.`material_name` LIKE concat('%', concat(#{name, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`reading_material_category`.`category` != '6' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 or ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) or name!=null ">
+
+<trim  prefix="or">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and name!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`reading_material_category`.`material_name` LIKE concat('%', concat(#{name, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</if> 
+<if test=" 1==1 or ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`reading_material_category`.`category` = '6' 
+</trim> 
+</if> 
+<if test=" 1==1 and ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`reading_material_category`.`create_user_id` = #{global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

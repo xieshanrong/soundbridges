@@ -10,7 +10,7 @@ import org.springframework.context.annotation.FullyQualifiedAnnotationBeanNameGe
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 import com.defaulttenant.soundbridges.config.LcpProperties;
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil;
+import com.netease.codewave.nasl.java.tools.Buildins;
 
 import org.springframework.boot.web.servlet.ServletComponentScan;
 
@@ -29,6 +29,6 @@ public class Application {
      */
     public static void main(String[] args) {
         SpringApplication app = new SpringApplication(Application.class);
-        CommonFunctionUtil.registerEnv(app.run(args).getEnvironment());
+        Buildins.function().registerEnv(app.run(args).getEnvironment());
     }
 }

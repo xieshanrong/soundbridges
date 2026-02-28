@@ -1,10 +1,11 @@
 package com.defaulttenant.soundbridges.domain.enumeration; 
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
 import com.fasterxml.jackson.annotation.JsonValue; 
-import com.fasterxml.jackson.databind.JsonDeserializer; 
-import com.fasterxml.jackson.databind.DeserializationContext; 
 import com.fasterxml.jackson.core.JsonParser; 
+import com.fasterxml.jackson.databind.DeserializationContext; 
+import com.fasterxml.jackson.databind.JsonDeserializer; 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
+import com.netease.codewave.nasl.java.definition.enumeration.BaseEnum; 
 
 @JsonDeserialize(using = SelfDirectedPracticeTypeEnum.SelfDirectedPracticeTypeEnumDeserializer.class)
 public enum SelfDirectedPracticeTypeEnum implements BaseEnum<SelfDirectedPracticeTypeEnum, String>{
@@ -15,7 +16,7 @@ public enum SelfDirectedPracticeTypeEnum implements BaseEnum<SelfDirectedPractic
 
     FIELD_2("2", "句"),
 
-    FIELD_3("3", "文"),; 
+    FIELD_3("3", "文"); 
 
     public final String code;
 

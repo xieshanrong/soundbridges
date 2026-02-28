@@ -1,16 +1,16 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_2304164FD6AE076D32CF9BA45567EDAA; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_62AC5658D9060A2ECEDFC1CA35DF16A2; 
+import com.defaulttenant.soundbridges.repository.LCAPGetPermissionByRoleIdCustomizeServiceMapper; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_0BEDB0995BFCA53599844050FD259620; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_1C8D1250B6DC21B85363C7974FAD68BD; 
-import com.defaulttenant.soundbridges.config.Constants; 
-import com.defaulttenant.soundbridges.repository.LCAPGetPermissionByRoleIdCustomizeServiceMapper; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPGetPermissionByRoleIdCustomizeService {
@@ -20,25 +20,25 @@ public class LCAPGetPermissionByRoleIdCustomizeService {
     @Autowired
     private LCAPGetPermissionByRoleIdCustomizeServiceMapper lCAPGetPermissionByRoleIdCustomizeServiceMapper;
 
-    public AnonymousStructure_0BEDB0995BFCA53599844050FD259620 lCAPGetPermissionByRoleId(Long roleId, Long page, Long size) {
-        List<AnonymousStructure_1C8D1250B6DC21B85363C7974FAD68BD> search = new ArrayList<>();
+    public AnonymousStructure_62AC5658D9060A2ECEDFC1CA35DF16A2 lCAPGetPermissionByRoleId(Long roleId, Long page, Long size) {
+        List<AnonymousStructure_2304164FD6AE076D32CF9BA45567EDAA> search = new ArrayList<>();
         List<Long> rolePermissionMappingIdList = new ArrayList<>();
-        AnonymousStructure_0BEDB0995BFCA53599844050FD259620 result = new AnonymousStructure_0BEDB0995BFCA53599844050FD259620();
-        if (CommonFunctionUtil.hasValue(roleId)) {
-            search = lCAPGetPermissionByRoleIdCustomizeServiceMapper.getAnonymousStructure_1C8D1250B6DC21B85363C7974FAD68BD(roleId); 
-            if (CommonFunctionUtil.hasValue(search)) {
-                rolePermissionMappingIdList = CommonFunctionUtil.listTransform(search, (item) -> item.lCAPRolePerMapping.permissionId); 
-                result = CommonFunctionUtil.paginateList(CommonFunctionUtil.listTransform(lCAPGetPermissionByRoleIdCustomizeServiceMapper.getAnonymousStructure_92F2372792A8A12DF53175B7AD25D2FD(rolePermissionMappingIdList), (item) -> item.lCAPPermission), page, size, AnonymousStructure_0BEDB0995BFCA53599844050FD259620.class); 
+        AnonymousStructure_62AC5658D9060A2ECEDFC1CA35DF16A2 result = new AnonymousStructure_62AC5658D9060A2ECEDFC1CA35DF16A2();
+        if (Buildins.function().hasValue(roleId)) {
+            search = lCAPGetPermissionByRoleIdCustomizeServiceMapper.getAnonymousStructure_2304164FD6AE076D32CF9BA45567EDAA(roleId); 
+            if (Buildins.function().hasValue(search)) {
+                rolePermissionMappingIdList = Buildins.function().listTransform(search, (item) -> item.lCAPRolePerMapping.permissionId); 
+                result = Buildins.function().paginateList(Buildins.function().listTransform(lCAPGetPermissionByRoleIdCustomizeServiceMapper.getAnonymousStructure_70AACC66D504E9FB99B907A5FDB7E895(rolePermissionMappingIdList), (item) -> item.lCAPPermission), page, size, AnonymousStructure_62AC5658D9060A2ECEDFC1CA35DF16A2.class); 
             } else {
-                result = CommonFunctionUtil.newWithInitiation(new AnonymousStructure_0BEDB0995BFCA53599844050FD259620(), _bean1 -> {
-    _bean1.list = CommonFunctionUtil.New(List.class); 
+                result = Buildins.function().newWithInitiation(new AnonymousStructure_62AC5658D9060A2ECEDFC1CA35DF16A2(), _bean1 -> {
+    _bean1.list = Buildins.function().New(List.class); 
     _bean1.total = 0L; 
 } ); 
             } 
 
         } else {
-            result = CommonFunctionUtil.newWithInitiation(new AnonymousStructure_0BEDB0995BFCA53599844050FD259620(), _bean1 -> {
-    _bean1.list = CommonFunctionUtil.New(List.class); 
+            result = Buildins.function().newWithInitiation(new AnonymousStructure_62AC5658D9060A2ECEDFC1CA35DF16A2(), _bean1 -> {
+    _bean1.list = Buildins.function().New(List.class); 
     _bean1.total = 0L; 
 } ); 
         } 

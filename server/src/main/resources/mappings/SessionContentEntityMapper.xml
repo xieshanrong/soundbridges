@@ -18,6 +18,11 @@
         <result column="edited_text" jdbcType="VARCHAR" property="editedText" />
         <result column="size" jdbcType="VARCHAR" property="size" />
         <result column="title" jdbcType="VARCHAR" property="title" />
+        <result column="audio_u_uid" jdbcType="VARCHAR" property="audioUUid" />
+        <result column="operation_type" jdbcType="VARCHAR" property="operationType" />
+        <result column="session_id" jdbcType="BIGINT" property="sessionId" />
+        <result column="user_id" jdbcType="VARCHAR" property="userId" />
+        <result column="modal_id" jdbcType="VARCHAR" property="modalId" />
     </resultMap>
 
     <!--
@@ -40,6 +45,11 @@
             ,`edited_text`
             ,`size`
             ,`title`
+            ,`audio_u_uid`
+            ,`operation_type`
+            ,`session_id`
+            ,`user_id`
+            ,`modal_id`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -55,6 +65,11 @@
             ,#{editedText,jdbcType=VARCHAR}
             ,#{size,jdbcType=VARCHAR}
             ,#{title,jdbcType=VARCHAR}
+            ,#{audioUUid,jdbcType=VARCHAR}
+            ,#{operationType,jdbcType=VARCHAR}
+            ,#{sessionId,jdbcType=BIGINT}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{modalId,jdbcType=VARCHAR}
         )
     </insert>
 
@@ -73,6 +88,11 @@
             ,`edited_text`
             ,`size`
             ,`title`
+            ,`audio_u_uid`
+            ,`operation_type`
+            ,`session_id`
+            ,`user_id`
+            ,`modal_id`
         )
         VALUES
         <foreach collection="list" item="item" index="index" separator=",">
@@ -90,6 +110,11 @@
             ,#{item.editedText,jdbcType=VARCHAR}
             ,#{item.size,jdbcType=VARCHAR}
             ,#{item.title,jdbcType=VARCHAR}
+            ,#{item.audioUUid,jdbcType=VARCHAR}
+            ,#{item.operationType,jdbcType=VARCHAR}
+            ,#{item.sessionId,jdbcType=BIGINT}
+            ,#{item.userId,jdbcType=VARCHAR}
+            ,#{item.modalId,jdbcType=VARCHAR}
          )
         </foreach>
     </insert>
@@ -109,6 +134,11 @@
             <if test="updateFields == null or updateFields.contains('editedText')">`edited_text` = #{bean.editedText, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('size')">`size` = #{bean.size, jdbcType= VARCHAR},</if>
             <if test="updateFields == null or updateFields.contains('title')">`title` = #{bean.title, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('audioUUid')">`audio_u_uid` = #{bean.audioUUid, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('operationType')">`operation_type` = #{bean.operationType, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('sessionId')">`session_id` = #{bean.sessionId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('modalId')">`modal_id` = #{bean.modalId, jdbcType= VARCHAR},</if>
         </set>
         where `id` = #{bean.id}
     </update>
@@ -200,6 +230,41 @@
                 </foreach>
                 END,
             </if>
+            <if test="updateFields == null or updateFields.contains('audioUUid')">
+                `audio_u_uid` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.audioUUid, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('operationType')">
+                `operation_type` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.operationType, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('sessionId')">
+                `session_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.sessionId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('userId')">
+                `user_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.userId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('modalId')">
+                `modal_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.modalId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
         </set>
         where `id` in
         <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
@@ -263,6 +328,21 @@
                 <when test="property == 'title'">
                     AND `title` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'audioUUid'">
+                    AND `audio_u_uid` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'operationType'">
+                    AND `operation_type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sessionId'">
+                    AND `session_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'modalId'">
+                    AND `modal_id` = #{value, jdbcType=VARCHAR}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -313,6 +393,21 @@
                 <when test="property == 'title'">
                     AND `title` = #{value, jdbcType=VARCHAR}
                 </when>
+                <when test="property == 'audioUUid'">
+                    AND `audio_u_uid` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'operationType'">
+                    AND `operation_type` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'sessionId'">
+                    AND `session_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'userId'">
+                    AND `user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'modalId'">
+                    AND `modal_id` = #{value, jdbcType=VARCHAR}
+                </when>
                 <otherwise>
                     MUST BE ERROR
                 </otherwise>
@@ -343,6 +438,11 @@
             ,`edited_text`
             ,`size`
             ,`title`
+            ,`audio_u_uid`
+            ,`operation_type`
+            ,`session_id`
+            ,`user_id`
+            ,`modal_id`
         )
         VALUES (
             #{id,jdbcType=BIGINT}
@@ -358,6 +458,11 @@
             ,#{editedText,jdbcType=VARCHAR}
             ,#{size,jdbcType=VARCHAR}
             ,#{title,jdbcType=VARCHAR}
+            ,#{audioUUid,jdbcType=VARCHAR}
+            ,#{operationType,jdbcType=VARCHAR}
+            ,#{sessionId,jdbcType=BIGINT}
+            ,#{userId,jdbcType=VARCHAR}
+            ,#{modalId,jdbcType=VARCHAR}
         )
     </insert>
 
@@ -377,6 +482,11 @@
         <if test="updateFields == null or updateFields.contains('editedText')">`edited_text` = #{bean.editedText, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('size')">`size` = #{bean.size, jdbcType= VARCHAR},</if>
         <if test="updateFields == null or updateFields.contains('title')">`title` = #{bean.title, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('audioUUid')">`audio_u_uid` = #{bean.audioUUid, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('operationType')">`operation_type` = #{bean.operationType, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('sessionId')">`session_id` = #{bean.sessionId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('userId')">`user_id` = #{bean.userId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('modalId')">`modal_id` = #{bean.modalId, jdbcType= VARCHAR},</if>
         </set>
         where ${filter.sql("mysql")} 
 

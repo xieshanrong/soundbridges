@@ -12,17 +12,18 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.ArrayList;
-import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.http.ResponseEntity;
 import org.springframework.core.io.FileUrlResource;
+import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import com.defaulttenant.soundbridges.context.UserContext;
 import com.defaulttenant.soundbridges.domain.entities.MaterialDetailEntity;
@@ -37,9 +38,9 @@ import com.defaulttenant.soundbridges.service.dto.filters.logic.binary.matching.
 import com.defaulttenant.soundbridges.service.dto.filters.logic.unary.*;
 import com.defaulttenant.soundbridges.service.entities.AbstractService;
 import com.defaulttenant.soundbridges.service.entities.inner.RelationInnerService;
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil;
 import com.defaulttenant.soundbridges.util.ExcelUtil;
 import com.defaulttenant.soundbridges.util.SnowflakeIdWorker;
+import com.netease.codewave.nasl.java.tools.Buildins;
 import java.time.ZonedDateTime;
 /**
 * auto generate MaterialDetailEntityService ServiceImpl
@@ -48,9 +49,9 @@ import java.time.ZonedDateTime;
 */
 @Service
 public class MaterialDetailEntityService extends AbstractService {
-    @Resource
+    @Autowired
     private MaterialDetailEntityMapper mapper;
-    @Resource
+    @Autowired
     private RelationInnerService relationInnerService;
 
     private Map<String, String> entityFieldNameTitleMap = new LinkedHashMap<String, String>();
@@ -81,6 +82,9 @@ public class MaterialDetailEntityService extends AbstractService {
         entityFieldNameTitleMap.put("content", "内容");
         entityFieldTitleNameMap.put("内容", "content");
         entityFiledColumnNameMap.put("content", "content");
+        entityFieldNameTitleMap.put("pinyin", "内容拼音(带音符)纠正拼音错误，|分割");
+        entityFieldTitleNameMap.put("内容拼音(带音符)纠正拼音错误，|分割", "pinyin");
+        entityFiledColumnNameMap.put("pinyin", "pinyin");
     }
 
     /**
@@ -90,7 +94,7 @@ public class MaterialDetailEntityService extends AbstractService {
         if (null == queryFilter) {
             queryFilter = new UnaryExpressionFilter();
         }
-        CommonFunctionUtil.preHandleQueryExpression(queryFilter, entityFiledColumnNameMap);
+        preHandleQueryExpression(queryFilter);
         return mapper.selectList(queryFilter);
     }
 
@@ -101,14 +105,14 @@ public class MaterialDetailEntityService extends AbstractService {
         if (null == queryFilter) {
             queryFilter = new UnaryExpressionFilter();
         }
-        CommonFunctionUtil.preHandleQueryExpression(queryFilter, entityFiledColumnNameMap);
+        preHandleQueryExpression(queryFilter);
         return mapper.count(queryFilter);
     }
 
     /**
     * auto gen export method
     **/
-    public ResponseEntity<org.springframework.core.io.Resource> export(AbstractQueryFilter queryFilter, String fields, HttpServletRequest request) {
+    public ResponseEntity<Resource> export(AbstractQueryFilter queryFilter, String fields, HttpServletRequest request) {
         try {
             Map<String, String> exportFieldMap = entityFieldNameTitleMap;
             if (fields != null && !"".equals(fields.trim())) {
@@ -120,7 +124,7 @@ public class MaterialDetailEntityService extends AbstractService {
 
             List<MaterialDetailEntity> data = list(queryFilter);
             String storeFilePath = ExcelUtil.write(data, MaterialDetailEntity.class, exportFieldMap);
-            org.springframework.core.io.Resource resource = null;
+            Resource resource = null;
             String contentType = null;
             resource = new FileUrlResource(storeFilePath);
             contentType = request.getServletContext().getMimeType(resource.getFile().getAbsolutePath());
@@ -320,7 +324,7 @@ public class MaterialDetailEntityService extends AbstractService {
         AbstractQueryFilter inQueryFilter = new InQueryFilter()
             .left(new ColumnQueryFilter("MaterialDetail", "material_detail", "id", "id"))
             .right(new ListLiteralQueryFilter(ids));
-        CommonFunctionUtil.preHandleQueryExpression(inQueryFilter, entityFiledColumnNameMap);
+        preHandleQueryExpression(inQueryFilter);
         List<MaterialDetailEntity>  entities = mapper.selectList(inQueryFilter);
         for (MaterialDetailEntity entity : entities) {
             relationInnerService.onDelete(entity);
@@ -405,7 +409,7 @@ public class MaterialDetailEntityService extends AbstractService {
         } else {
             UserContext.UserInfo currentUserInfo = UserContext.getCurrentUserInfo();
             String currentUserName = null == currentUserInfo ? null : currentUserInfo.getUserName();
-            CommonFunctionUtil.preHandleQueryExpression(filter, entityFiledColumnNameMap);
+            preHandleQueryExpression(filter);
             entity.setUpdatedTime(ZonedDateTime.now(ZoneId.of("UTC")));
             entity.setCreatedBy(StringUtils.isBlank(entity.getCreatedBy()) ? currentUserName : entity.getCreatedBy());
             entity.setUpdatedBy(StringUtils.isBlank(entity.getUpdatedBy()) ? currentUserName : entity.getUpdatedBy());
@@ -423,10 +427,25 @@ public class MaterialDetailEntityService extends AbstractService {
             throw new HttpCodeException(400, ErrorCodeEnum.PARAM_REQUIRED.code, AbstractQueryFilter.class);
         }
 
-        CommonFunctionUtil.preHandleQueryExpression(filter, entityFiledColumnNameMap);
+        preHandleQueryExpression(filter);
         return mapper.deleteBy(filter);
     }
 
     protected void entityValidate(MaterialDetailEntity entity, List<String> updateFields) {
+    }
+
+    private void preHandleQueryExpression(AbstractQueryFilter filter) {
+        if (filter == null) {
+            return;
+        }
+        if (filter instanceof ColumnQueryFilter) {
+            String propertyName = ((ColumnQueryFilter) filter).getProperty().getName();
+            String columnName = entityFiledColumnNameMap.get(propertyName);
+            columnName = null == columnName ? propertyName : columnName;
+            ((ColumnQueryFilter) filter).setColumnName(columnName);
+            return;
+        }
+        preHandleQueryExpression(filter.getLeft());
+        preHandleQueryExpression(filter.getRight());
     }
 }

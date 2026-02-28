@@ -1,16 +1,16 @@
 package com.defaulttenant.soundbridges.service.logics; 
 
-import org.springframework.stereotype.Service; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C; 
+import com.defaulttenant.soundbridges.repository.LCAPGetUnderlingUserNameByUserIdCustomizeServiceMapper; 
 import com.defaulttenant.soundbridges.util.GlobalContext; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import java.util.ArrayList; 
 import java.util.List; 
-import com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_47C167E7217746A55100F50A57F637C0; 
-import com.defaulttenant.soundbridges.repository.LCAPGetUnderlingUserNameByUserIdCustomizeServiceMapper; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class LCAPGetUnderlingUserNameByUserIdCustomizeService {
@@ -21,19 +21,19 @@ public class LCAPGetUnderlingUserNameByUserIdCustomizeService {
     private LCAPGetUnderlingUserNameByUserIdCustomizeServiceMapper lCAPGetUnderlingUserNameByUserIdCustomizeServiceMapper;
 
     public List<String> lCAPGetUnderlingUserNameByUserId() {
-        List<AnonymousStructure_47C167E7217746A55100F50A57F637C0> search = new ArrayList<>();
+        List<AnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C> search = new ArrayList<>();
         List<String> result = new ArrayList<>();
-        if (CommonFunctionUtil.hasValue(GlobalContext.getSessionVariable().currentUser.userId)) {
-            search = lCAPGetUnderlingUserNameByUserIdCustomizeServiceMapper.getAnonymousStructure_47C167E7217746A55100F50A57F637C0(GlobalContext.getSessionVariable().currentUser); 
-            if (CommonFunctionUtil.hasValue(search)) {
-                result = CommonFunctionUtil.listTransform(search, (item) -> item.lCAPUser.userName); 
+        if (Buildins.function().hasValue(GlobalContext.getSessionVariable().currentUser.userId)) {
+            search = lCAPGetUnderlingUserNameByUserIdCustomizeServiceMapper.getAnonymousStructure_B9D3B69ADC0192C2E3415A06C11BE63C(GlobalContext.getSessionVariable().currentUser); 
+            if (Buildins.function().hasValue(search)) {
+                result = Buildins.function().listTransform(search, (item) -> item.lCAPUser.userName); 
             } else {
-                result = CommonFunctionUtil.New(List.class); 
+                result = Buildins.function().New(List.class); 
             } 
 
-            CommonFunctionUtil.add(result, GlobalContext.getSessionVariable().currentUser.userName);
+            Buildins.function().add(result, GlobalContext.getSessionVariable().currentUser.userName);
         } else {
-            result = CommonFunctionUtil.New(List.class); 
+            result = Buildins.function().New(List.class); 
         } 
 
         return result;

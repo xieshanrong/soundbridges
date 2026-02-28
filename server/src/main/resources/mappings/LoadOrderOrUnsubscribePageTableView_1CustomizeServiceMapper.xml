@@ -5,19 +5,17 @@
 -->
 <mapper namespace="com.defaulttenant.soundbridges.repository.LoadOrderOrUnsubscribePageTableView_1CustomizeServiceMapper">
 
-<resultMap id="AnonymousStructure_DFD07770AE4154D32AF0DC2AA9ED3413" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_DFD07770AE4154D32AF0DC2AA9ED3413">
+<resultMap id="AnonymousStructure_F3238B9725B99D9196B36BC500B51881" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_F3238B9725B99D9196B36BC500B51881">
     <id column="T1_C1" property="newCallSubscriptions.id"/>
     <result column="T1_C2" property="newCallSubscriptions.createdTime"/>
     <result column="T1_C3" property="newCallSubscriptions.updatedTime"/>
-    <result column="T1_C4" property="newCallSubscriptions.createdBy"/>
-    <result column="T1_C5" property="newCallSubscriptions.updatedBy"/>
-    <result column="T1_C6" property="newCallSubscriptions.phoneStr"/>
-    <result column="T1_C7" property="newCallSubscriptions.openTime"/>
-    <result column="T1_C8" property="newCallSubscriptions.openStatusStr"/>
+    <result column="T1_C4" property="newCallSubscriptions.phoneStr"/>
+    <result column="T1_C5" property="newCallSubscriptions.openTime"/>
+    <result column="T1_C6" property="newCallSubscriptions.openStatusStr"/>
 </resultMap>
 
-<select id="getAnonymousStructure_DFD07770AE4154D32AF0DC2AA9ED3413" resultMap="AnonymousStructure_DFD07770AE4154D32AF0DC2AA9ED3413">
-SELECT `new_call_subscriptions`.`id` `T1_C1`,`new_call_subscriptions`.`created_time` `T1_C2`,`new_call_subscriptions`.`updated_time` `T1_C3`,`new_call_subscriptions`.`created_by` `T1_C4`,`new_call_subscriptions`.`updated_by` `T1_C5`,`new_call_subscriptions`.`phone_str` `T1_C6`,`new_call_subscriptions`.`open_time` `T1_C7`,`new_call_subscriptions`.`open_status_str` `T1_C8` FROM `new_call_subscriptions` 
+<select id="getAnonymousStructure_F3238B9725B99D9196B36BC500B51881" resultMap="AnonymousStructure_F3238B9725B99D9196B36BC500B51881">
+SELECT `new_call_subscriptions`.`id` `T1_C1`,`new_call_subscriptions`.`created_time` `T1_C2`,`new_call_subscriptions`.`updated_time` `T1_C3`,`new_call_subscriptions`.`phone_str` `T1_C4`,`new_call_subscriptions`.`open_time` `T1_C5`,`new_call_subscriptions`.`open_status_str` `T1_C6` FROM `new_call_subscriptions` 
 <if test=" 1==1 or ( filter!=null and filter.openStatusStr!=null ) or ( filter!=null and filter.openTime!=null ) or ( filter!=null and filter.phoneStr!=null ) ">
 
 <trim  prefix="WHERE" prefixOverrides="and |or">
@@ -74,7 +72,7 @@ ${@com.defaulttenant.soundbridges.util.SqlInjectCheckUtil@checkAscOrDesc(order)}
 </if>
 </select>
 
-<select id="countAnonymousStructure_DFD07770AE4154D32AF0DC2AA9ED3413" resultType="java.lang.Long">
+<select id="countAnonymousStructure_F3238B9725B99D9196B36BC500B51881" resultType="java.lang.Long">
 SELECT COUNT(*) FROM `new_call_subscriptions` 
 <if test=" 1==1 or ( filter!=null and filter.openStatusStr!=null ) or ( filter!=null and filter.openTime!=null ) or ( filter!=null and filter.phoneStr!=null ) ">
 

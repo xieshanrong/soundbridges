@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated ActivityTaskCectionCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.ActivityTaskCectionCustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_C067A2BE19F6A1B1309401AF5DCCE4EC" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_C067A2BE19F6A1B1309401AF5DCCE4EC">
+    <id column="T1_C1" property="soundMaterialConfig.id"/>
+    <result column="T1_C2" property="soundMaterialConfig.materialName"/>
+</resultMap>
+
+<select id="getAnonymousStructure_C067A2BE19F6A1B1309401AF5DCCE4EC" resultMap="AnonymousStructure_C067A2BE19F6A1B1309401AF5DCCE4EC">
+SELECT `sound_material_config`.`id` `T1_C1`,`sound_material_config`.`material_name` `T1_C2` FROM `sound_material_config` LEFT JOIN `sound_task_config` ON `sound_material_config`.`task_id` = `sound_task_config`.`id` LEFT JOIN `sound_activity` ON `sound_task_config`.`activity_id` = `sound_activity`.`id` 
+<if test=" 1==1 ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_material_config`.`status` = '1' 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`task_status` = '1' 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_activity`.`status` = '1' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

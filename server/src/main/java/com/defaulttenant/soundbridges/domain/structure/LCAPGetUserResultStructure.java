@@ -1,11 +1,11 @@
 package com.defaulttenant.soundbridges.domain.structure; 
 
+import com.defaulttenant.soundbridges.annotation.Label; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPDepartment; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPUser; 
+import com.defaulttenant.soundbridges.domain.entities.LCAPUserDeptMapping; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.defaulttenant.soundbridges.annotation.Label; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPUserDeptMapping; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPUser; 
-import com.defaulttenant.soundbridges.domain.entities.LCAPDepartment; 
 
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
 public class LCAPGetUserResultStructure {

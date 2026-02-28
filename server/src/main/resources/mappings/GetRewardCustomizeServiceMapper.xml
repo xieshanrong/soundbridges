@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GetRewardCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GetRewardCustomizeServiceMapper">
+
+<resultMap id="defaultDSAnonymousStructure_DF735ACFE8797BE9BAA6E4CA999099D8" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_DF735ACFE8797BE9BAA6E4CA999099D8">
+    <result column="receivedTotalAmount" property="receivedTotalAmount"/>
+    <result column="pendingCount" property="pendingCount"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSAnonymousStructure_DF735ACFE8797BE9BAA6E4CA999099D8">
+SELECT COALESCE(SUM( CASE WHEN `receive_status` = '2' THEN `amount` ELSE 0 END) ,0) `receivedTotalAmount`,COUNT( CASE WHEN `receive_status` = '0' THEN 1 ELSE NULL END) `pendingCount` FROM `sound_reward` 
+<if test=" userid!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`user_id` = #{userid}
+</trim>
+</if> GROUP BY `user_id`
+</select>
+
+<resultMap id="defaultDSAnonymousStructure_BD40A8E6775E5E2A74F645051A097125" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_BD40A8E6775E5E2A74F645051A097125">
+    <result column="id" property="id"/>
+    <result column="amount" property="amount"/>
+    <result column="receive_status" property="receiveStatus"/>
+    <result column="expire_time" property="expireTime"/>
+    <result column="created_time" property="createdTime"/>
+    <result column="name" property="name"/>
+    <result column="materialConfigId" property="materialConfigId"/>
+    <result column="taskId" property="taskId"/>
+    <result column="materialName" property="materialName"/>
+</resultMap>
+
+<select id="getSql2" resultMap="defaultDSAnonymousStructure_BD40A8E6775E5E2A74F645051A097125">
+select `sr`.`id`,`sr`.`amount`,`sr`.`receive_status`,`sr`.`expire_time`,`sr`.`created_time`,concat(`stc`.`task_title`, concat('-', `smc`.`material_name`)) `name`,`smc`.`id` `materialConfigId`,`stc`.`id` `taskId`,`smc`.`sub_name` `materialName` from `sound_reward` `sr` left join `sound_material_config` `smc` on `smc`.`id` = `sr`.`material_config_id` left join `sound_task_config` `stc` on `stc`.`id` = `smc`.`task_id` 
+<if test=" userid!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`sr`.`user_id` = #{userid}
+</trim>
+</if> 
+<trim prefix = "ORDER BY" suffixOverrides=",">
+	
+<trim suffix=",">
+	`sr`.`created_time` desc
+</trim>
+</trim>
+</select>
+</mapper>

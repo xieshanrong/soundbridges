@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated LoadTaskItemConfigurationTableViewCo3CustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.LoadTaskItemConfigurationTableViewCo3CustomizeServiceMapper">
+
+<resultMap id="AnonymousStructure_21F562AD3D004ACD4863B219F4F403C8" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_21F562AD3D004ACD4863B219F4F403C8">
+    <id column="T1_C1" property="soundTaskConfig.id"/>
+    <result column="T1_C2" property="soundTaskConfig.createdTime"/>
+    <result column="T1_C3" property="soundTaskConfig.updatedTime"/>
+    <result column="T1_C4" property="soundTaskConfig.createdBy"/>
+    <result column="T1_C5" property="soundTaskConfig.updatedBy"/>
+    <result column="T1_C6" property="soundTaskConfig.activityId"/>
+    <result column="T1_C7" property="soundTaskConfig.taskTitle"/>
+    <result column="T1_C8" property="soundTaskConfig.subtitle"/>
+    <result column="T1_C9" property="soundTaskConfig.taskCode"/>
+    <result column="T1_C10" property="soundTaskConfig.taskStatus"/>
+    <result column="T1_C11" property="soundTaskConfig.sortOrder"/>
+    <result column="T1_C12" property="soundTaskConfig.promptRichText"/>
+    <result column="T1_C13" property="soundTaskConfig.isPersonal"/>
+    <result column="T1_C14" property="soundTaskConfig.pic"/>
+    <result column="T1_C15" property="soundTaskConfig.totalAmount"/>
+    <result column="T1_C16" property="soundTaskConfig.totalQuantity"/>
+    <result column="T1_C17" property="soundTaskConfig.receivedQuantity"/>
+    <result column="T1_C18" property="soundTaskConfig.previousTaskId"/>
+    <result column="T2_C1" property="soundActivity.id"/>
+    <result column="T2_C2" property="soundActivity.createdTime"/>
+    <result column="T2_C3" property="soundActivity.updatedTime"/>
+    <result column="T2_C4" property="soundActivity.createdBy"/>
+    <result column="T2_C5" property="soundActivity.updatedBy"/>
+    <result column="T2_C6" property="soundActivity.title"/>
+    <result column="T2_C7" property="soundActivity.subtitle"/>
+    <result column="T2_C8" property="soundActivity.timeText"/>
+    <result column="T2_C9" property="soundActivity.startTime"/>
+    <result column="T2_C10" property="soundActivity.endTime"/>
+    <result column="T2_C11" property="soundActivity.promptRichText"/>
+    <result column="T2_C12" property="soundActivity.status"/>
+    <result column="T2_C13" property="soundActivity.endTimeText"/>
+    <result column="T2_C14" property="soundActivity.url"/>
+    <result column="T2_C15" property="soundActivity.registrationEndTime"/>
+    <result column="T2_C16" property="soundActivity.registrationStartTime"/>
+    <result column="T2_C17" property="soundActivity.eventPrivacyPolicy"/>
+    <result column="T2_C18" property="soundActivity.whitelistEnabled"/>
+</resultMap>
+
+<select id="getAnonymousStructure_21F562AD3D004ACD4863B219F4F403C8" resultMap="AnonymousStructure_21F562AD3D004ACD4863B219F4F403C8">
+SELECT `sound_task_config`.`id` `T1_C1`,`sound_task_config`.`created_time` `T1_C2`,`sound_task_config`.`updated_time` `T1_C3`,`sound_task_config`.`created_by` `T1_C4`,`sound_task_config`.`updated_by` `T1_C5`,`sound_task_config`.`activity_id` `T1_C6`,`sound_task_config`.`task_title` `T1_C7`,`sound_task_config`.`subtitle` `T1_C8`,`sound_task_config`.`task_code` `T1_C9`,`sound_task_config`.`task_status` `T1_C10`,`sound_task_config`.`sort_order` `T1_C11`,`sound_task_config`.`prompt_rich_text` `T1_C12`,`sound_task_config`.`is_personal` `T1_C13`,`sound_task_config`.`pic` `T1_C14`,`sound_task_config`.`total_amount` `T1_C15`,`sound_task_config`.`total_quantity` `T1_C16`,`sound_task_config`.`received_quantity` `T1_C17`,`sound_task_config`.`previous_task_id` `T1_C18`,`sound_activity`.`id` `T2_C1`,`sound_activity`.`created_time` `T2_C2`,`sound_activity`.`updated_time` `T2_C3`,`sound_activity`.`created_by` `T2_C4`,`sound_activity`.`updated_by` `T2_C5`,`sound_activity`.`title` `T2_C6`,`sound_activity`.`subtitle` `T2_C7`,`sound_activity`.`time_text` `T2_C8`,`sound_activity`.`start_time` `T2_C9`,`sound_activity`.`end_time` `T2_C10`,`sound_activity`.`prompt_rich_text` `T2_C11`,`sound_activity`.`status` `T2_C12`,`sound_activity`.`end_time_text` `T2_C13`,`sound_activity`.`url` `T2_C14`,`sound_activity`.`registration_end_time` `T2_C15`,`sound_activity`.`registration_start_time` `T2_C16`,`sound_activity`.`event_privacy_policy` `T2_C17`,`sound_activity`.`whitelist_enabled` `T2_C18` FROM `sound_task_config` LEFT JOIN `sound_activity` ON `sound_task_config`.`activity_id` = `sound_activity`.`id` 
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.promptRichText!=null ) or ( filter!=null and filter.sortOrder!=null ) or ( filter!=null and filter.taskCode!=null ) or ( filter!=null and filter.taskStatus!=null ) or ( filter!=null and filter.taskTitle!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.sortOrder!=null ) or ( filter!=null and filter.taskCode!=null ) or ( filter!=null and filter.taskStatus!=null ) or ( filter!=null and filter.taskTitle!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.taskCode!=null ) or ( filter!=null and filter.taskStatus!=null ) or ( filter!=null and filter.taskTitle!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.taskCode!=null ) or ( filter!=null and filter.taskTitle!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.taskTitle!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.activityId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`activity_id` = #{filter.activityId} 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.taskTitle!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`task_title` LIKE concat('%', concat(#{filter.taskTitle, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.taskCode!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`task_code` LIKE concat('%', concat(#{filter.taskCode, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.taskStatus!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`task_status` = #{filter.taskStatus} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.sortOrder!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`sort_order` = #{filter.sortOrder} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.promptRichText!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`prompt_rich_text` LIKE concat('%', concat(#{filter.promptRichText, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" sort!=null ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" sort!=null ">
+
+<trim  suffix=",">
+${sort} 
+<if test=" order!=null ">
+${@com.defaulttenant.soundbridges.util.SqlInjectCheckUtil@checkAscOrDesc(order)} 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and lcap_71860C77_page!=null and lcap_F7BD60B7_size!=null ">
+ LIMIT ${( lcap_F7BD60B7_size * ( lcap_71860C77_page - 1 ) )}, ${lcap_F7BD60B7_size} 
+</if>
+</select>
+
+<select id="countAnonymousStructure_21F562AD3D004ACD4863B219F4F403C8" resultType="java.lang.Long">
+SELECT COUNT(*) FROM `sound_task_config` LEFT JOIN `sound_activity` ON `sound_task_config`.`activity_id` = `sound_activity`.`id` 
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.promptRichText!=null ) or ( filter!=null and filter.sortOrder!=null ) or ( filter!=null and filter.taskCode!=null ) or ( filter!=null and filter.taskStatus!=null ) or ( filter!=null and filter.taskTitle!=null ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.sortOrder!=null ) or ( filter!=null and filter.taskCode!=null ) or ( filter!=null and filter.taskStatus!=null ) or ( filter!=null and filter.taskTitle!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.taskCode!=null ) or ( filter!=null and filter.taskStatus!=null ) or ( filter!=null and filter.taskTitle!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.taskCode!=null ) or ( filter!=null and filter.taskTitle!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 or ( filter!=null and filter.activityId!=null ) or ( filter!=null and filter.taskTitle!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+
+<if test=" 1==1 and ( filter!=null and filter.activityId!=null ) ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`activity_id` = #{filter.activityId} 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.taskTitle!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`task_title` LIKE concat('%', concat(#{filter.taskTitle, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.taskCode!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`task_code` LIKE concat('%', concat(#{filter.taskCode, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.taskStatus!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`task_status` = #{filter.taskStatus} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.sortOrder!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`sort_order` = #{filter.sortOrder} 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 and ( filter!=null and filter.promptRichText!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`sound_task_config`.`prompt_rich_text` LIKE concat('%', concat(#{filter.promptRichText, typeHandler=com.defaulttenant.soundbridges.repository.handler.LikeWildcardHandler}, '%')) ESCAPE '@' 
+</trim> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

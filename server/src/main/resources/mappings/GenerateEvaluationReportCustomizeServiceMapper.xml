@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated GenerateEvaluationReportCustomizeService Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.GenerateEvaluationReportCustomizeServiceMapper">
+
+<resultMap id="defaultDSAnonymousStructure_8B6CA316711A3CA5994DD42DC56E475E" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_8B6CA316711A3CA5994DD42DC56E475E">
+    <result column="aid" property="aid"/>
+    <result column="acreatedTime" property="acreatedTime"/>
+    <result column="category" property="category"/>
+    <result column="cover1" property="cover1"/>
+    <result column="cover2" property="cover2"/>
+    <result column="cover3" property="cover3"/>
+    <result column="create_user_id" property="createUserId"/>
+    <result column="material_config_id" property="materialConfigId"/>
+    <result column="bid" property="bid"/>
+    <result column="bcreatedTime" property="bcreatedTime"/>
+    <result column="material_name" property="materialName"/>
+    <result column="category_id" property="category_id"/>
+    <result column="content" property="content"/>
+    <result column="pinyin" property="pinyin"/>
+    <result column="cid" property="cid"/>
+    <result column="ccreatedTime" property="ccreatedTime"/>
+    <result column="material_id" property="materialId"/>
+    <result column="frequency" property="frequency"/>
+    <result column="user_id" property="userId"/>
+    <result column="target_id" property="targetId"/>
+    <result column="highest_score" property="highestScore"/>
+    <result column="filename" property="filename"/>
+    <result column="score_status" property="scoreStatus"/>
+    <result column="recognized_text" property="recognizedText"/>
+    <result column="read_record_id" property="readRecordId"/>
+    <result column="reread" property="reread"/>
+</resultMap>
+
+<select id="getSql1" resultMap="defaultDSAnonymousStructure_8B6CA316711A3CA5994DD42DC56E475E">
+select `A`.`id` `aid`,`A`.`created_time` `acreatedTime`,`A`.`category`,`A`.`cover1`,`A`.`cover2`,`A`.`cover3`,`A`.`create_user_id`,`A`.`material_config_id`,`B`.`id` `bid`,`B`.`created_time` `bcreatedTime`,`B`.`material_name`,`B`.`category_id`,`B`.`content`,`B`.`pinyin`,`C`.`id` `cid`,`C`.`created_time` `ccreatedTime`,`C`.`material_id`,`C`.`frequency`,`C`.`user_id`,`C`.`target_id`,`C`.`highest_score`,`C`.`filename`,`C`.`score_status`,`C`.`recognized_text`,`C`.`read_record_id`,`C`.`reread` FROM `reading_material_category` `A` INNER JOIN `material_detail` `B` ON `A`.`id` = `B`.`category_id` LEFT JOIN `material_record_frequency` `C` ON `B`.`id` = `C`.`material_id` 
+<if test=" ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId!=null ) ">
+	
+<trim prefix="and">
+	
+	<trim prefix="(" suffix=")">
+		`C`.`user_id` = #{global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userId}
+	</trim>
+</trim>
+</if> 
+<if test=" readingMaterialCategoryId!=null ">
+	
+<trim prefix = "WHERE" prefixOverrides = "and |or">
+	`A`.`id` = #{readingMaterialCategoryId}
+</trim>
+</if>
+</select>
+
+<resultMap id="AnonymousStructure_0903F75181834EA738590D5E27725CA6" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_0903F75181834EA738590D5E27725CA6">
+    <id column="T1_C1" property="voiceEvaluationDetailed.id"/>
+    <result column="T1_C2" property="voiceEvaluationDetailed.createdTime"/>
+    <result column="T1_C3" property="voiceEvaluationDetailed.updatedTime"/>
+    <result column="T1_C4" property="voiceEvaluationDetailed.createdBy"/>
+    <result column="T1_C5" property="voiceEvaluationDetailed.updatedBy"/>
+    <result column="T1_C6" property="voiceEvaluationDetailed.pychar"/>
+    <result column="T1_C7" property="voiceEvaluationDetailed.targetInitial"/>
+    <result column="T1_C8" property="voiceEvaluationDetailed.targetInitialScore"/>
+    <result column="T1_C9" property="voiceEvaluationDetailed.targetFinal"/>
+    <result column="T1_C10" property="voiceEvaluationDetailed.targetFinalScore"/>
+    <result column="T1_C11" property="voiceEvaluationDetailed.targetTone"/>
+    <result column="T1_C12" property="voiceEvaluationDetailed.targetToneScore"/>
+    <result column="T1_C13" property="voiceEvaluationDetailed.predictedInitial"/>
+    <result column="T1_C14" property="voiceEvaluationDetailed.predictedInitialScore"/>
+    <result column="T1_C15" property="voiceEvaluationDetailed.predictedFinal"/>
+    <result column="T1_C16" property="voiceEvaluationDetailed.predictedFinalScore"/>
+    <result column="T1_C17" property="voiceEvaluationDetailed.predictedTone"/>
+    <result column="T1_C18" property="voiceEvaluationDetailed.predictedToneScore"/>
+    <result column="T1_C19" property="voiceEvaluationDetailed.initialScore"/>
+    <result column="T1_C20" property="voiceEvaluationDetailed.finalScore"/>
+    <result column="T1_C21" property="voiceEvaluationDetailed.toneScore"/>
+    <result column="T1_C22" property="voiceEvaluationDetailed.overallScore"/>
+    <result column="T1_C23" property="voiceEvaluationDetailed.readRecordId"/>
+    <result column="T1_C24" property="voiceEvaluationDetailed.userId"/>
+    <result column="T2_C1" property="fileUploadRecord.fileContent"/>
+    <result column="T2_C2" property="fileUploadRecord.createdTime"/>
+</resultMap>
+
+<select id="getAnonymousStructure_0903F75181834EA738590D5E27725CA6" resultMap="AnonymousStructure_0903F75181834EA738590D5E27725CA6">
+SELECT `voice_evaluation_detailed`.`id` `T1_C1`,`voice_evaluation_detailed`.`created_time` `T1_C2`,`voice_evaluation_detailed`.`updated_time` `T1_C3`,`voice_evaluation_detailed`.`created_by` `T1_C4`,`voice_evaluation_detailed`.`updated_by` `T1_C5`,`voice_evaluation_detailed`.`pychar` `T1_C6`,`voice_evaluation_detailed`.`target_initial` `T1_C7`,`voice_evaluation_detailed`.`target_initial_score` `T1_C8`,`voice_evaluation_detailed`.`target_final` `T1_C9`,`voice_evaluation_detailed`.`target_final_score` `T1_C10`,`voice_evaluation_detailed`.`target_tone` `T1_C11`,`voice_evaluation_detailed`.`target_tone_score` `T1_C12`,`voice_evaluation_detailed`.`predicted_initial` `T1_C13`,`voice_evaluation_detailed`.`predicted_initial_score` `T1_C14`,`voice_evaluation_detailed`.`predicted_final` `T1_C15`,`voice_evaluation_detailed`.`predicted_final_score` `T1_C16`,`voice_evaluation_detailed`.`predicted_tone` `T1_C17`,`voice_evaluation_detailed`.`predicted_tone_score` `T1_C18`,`voice_evaluation_detailed`.`initial_score` `T1_C19`,`voice_evaluation_detailed`.`final_score` `T1_C20`,`voice_evaluation_detailed`.`tone_score` `T1_C21`,`voice_evaluation_detailed`.`overall_score` `T1_C22`,`voice_evaluation_detailed`.`read_record_id` `T1_C23`,`voice_evaluation_detailed`.`user_id` `T1_C24`,`file_upload_record`.`file_content` `T2_C1`,`file_upload_record`.`created_time` `T2_C2` FROM `voice_evaluation_detailed` INNER JOIN `file_upload_record` ON `voice_evaluation_detailed`.`read_record_id` = `file_upload_record`.`id` 
+<if test=" 1==1 and ( queryPram!=null and queryPram.size()>0 ) ">
+
+<trim  prefix="WHERE" prefixOverrides="and |or">
+( `voice_evaluation_detailed`.`read_record_id` IN 
+<foreach item="item" index="index" collection="queryPram" open="(" separator="," close=")">
+#{item} 
+</foreach> ) 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  prefix="ORDER BY" suffixOverrides=",">
+
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`file_upload_record`.`created_time` 
+<if test=" 1==1 ">
+ASC 
+</if> 
+</trim> 
+</if> 
+<if test=" 1==1 ">
+
+<trim  suffix=",">
+`voice_evaluation_detailed`.`created_time` 
+<if test=" 1==1 ">
+ASC 
+</if> 
+</trim> 
+</if> 
+</trim> 
+</if>
+</select>
+</mapper>

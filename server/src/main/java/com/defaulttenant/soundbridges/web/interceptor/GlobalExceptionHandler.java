@@ -43,7 +43,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(ConstraintViolationException.class)
     @ResponseBody
-    public ResponseEntity<ApiReturn> handleValidationException(ConstraintViolationException ex) {
+    public ResponseEntity<ApiReturn<?>> handleValidationException(ConstraintViolationException ex) {
         Set<ConstraintViolation<?>> errors = ex.getConstraintViolations();
         StringBuilder strBuilder = new StringBuilder();
         for (ConstraintViolation<?> violation : errors) {
@@ -53,7 +53,7 @@ public class GlobalExceptionHandler {
         LOGGER.error("执行错误，错误标识={}, 异常信息={},详细信息为={} ", error.getErrorType(), error.getErrorMsg(), error, ex);
         return ResponseEntity
                 .status(error.httpCode())
-                .body(ApiReturn.ofError(error, messageSource.getMessage(error.getErrorMsg(), error.getArgs(), error.getErrorMsg(), LocaleContextHolder.getLocale())));
+                .body(ApiReturn.ofError(error.httpCode(),error, messageSource.getMessage(error.getErrorMsg(), error.getArgs(), error.getErrorMsg(), LocaleContextHolder.getLocale())));
     }
 
     /**
@@ -62,14 +62,14 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(HttpCodeException.class)
     @ResponseBody
-    public ResponseEntity<ApiReturn> handleException(HttpCodeException ex) {
+    public ResponseEntity<ApiReturn<?>> handleException(HttpCodeException ex) {
         String errorKey = StringUtils.isEmpty(ex.getErrorKey()) ? ErrorCodeEnum.UNKNOWN.code : ex.getErrorKey();
         String message = messageSource.getMessage(errorKey, ex.getArgs(), errorKey, LocaleContextHolder.getLocale());
         BaseError error = ErrorManager.ofException(ex, message);
         LOGGER.error("执行错误，错误标识={}, 异常信息={},详细信息为={} ", error.getErrorType(), error.getErrorMsg(), error, ex);
         return ResponseEntity
                 .status(ex.getHttpCode())
-                .body(ApiReturn.ofError(error, message));
+                .body(ApiReturn.ofError(ex.getHttpCode(), error, message));
     }
 
     /**
@@ -78,7 +78,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(MyBatisSystemException.class)
     @ResponseBody
-    public ResponseEntity<ApiReturn> handleMybatisSystemException(MyBatisSystemException ex) {
+    public ResponseEntity<ApiReturn<?>> handleMybatisSystemException(MyBatisSystemException ex) {
         String message = messageSource.getMessage(ex.getMessage(), null, ex.getMessage(), LocaleContextHolder.getLocale());
         BaseError error = ErrorManager.ofSystemInternalError(message);
         LOGGER.error("执行错误，错误标识={}, 异常信息={}, 详细信息为={} ", error.getErrorType(), error.getErrorMsg(), error, ex);
@@ -100,7 +100,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(LCAPAnnotationHandlerException.class)
     @ResponseBody
-    public ResponseEntity<ApiReturn> handleLCAPAnnotationHandlerException(LCAPAnnotationHandlerException ex) {
+    public ResponseEntity<ApiReturn<?>> handleLCAPAnnotationHandlerException(LCAPAnnotationHandlerException ex) {
         String message = messageSource.getMessage(ex.getMessage(), null, ex.getMessage(), LocaleContextHolder.getLocale());
         BaseError error = ErrorManager.ofSystemInternalError(message);
         LOGGER.error("执行错误，错误标识={}, 异常信息={}, 详细信息为={} ", error.getErrorType(), error.getErrorMsg(), error, ex);
@@ -115,13 +115,13 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(BaseError.class)
     @ResponseBody
-    public ResponseEntity<ApiReturn> handleBaseError(BaseError ex) {
+    public ResponseEntity<ApiReturn<?>> handleBaseError(BaseError ex) {
         LOGGER.error("执行错误，错误标识={}, 异常信息={} ", ex.getErrorType(), ex.getErrorMsg(), ex);
         String message = messageSource.getMessage(ex.getErrorMsg(), ex.getArgs(), ex.getErrorMsg(), LocaleContextHolder.getLocale());
         ex.setErrorMsg(message);
         return ResponseEntity
                 .status(ex.httpCode())
-                .body(ApiReturn.ofError(ex, message));
+                .body(ApiReturn.ofError(ex.httpCode(), ex, message));
     }
 
     /**
@@ -130,7 +130,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(Exception.class)
     @ResponseBody
-    public ResponseEntity<ApiReturn> handleException(Exception ex) {
+    public ResponseEntity<ApiReturn<?>> handleException(Exception ex) {
         String message = messageSource.getMessage(ex.getMessage(), null, ex.getMessage(), LocaleContextHolder.getLocale());
         Throwable rawException = Objects.nonNull(ex.getCause())? ex.getCause() : ex;
         if (StringUtils.isEmpty(message) && !ArrayUtils.isEmpty(ex.getStackTrace())) {
@@ -140,7 +140,7 @@ public class GlobalExceptionHandler {
         LOGGER.error("执行错误，错误标识={}, 异常信息={}, 详细信息为={} ", error.getErrorType(), error.getErrorMsg(), error, rawException);
         return ResponseEntity
                 .status(error.httpCode())
-                .body(ApiReturn.ofError(error, message));
+                .body(ApiReturn.ofError(error.httpCode(), error, message));
     }
 
 

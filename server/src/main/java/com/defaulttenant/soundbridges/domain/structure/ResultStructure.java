@@ -1,8 +1,8 @@
 package com.defaulttenant.soundbridges.domain.structure; 
 
+import com.defaulttenant.soundbridges.annotation.Label; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.defaulttenant.soundbridges.annotation.Label; 
 
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
 public class ResultStructure {
@@ -30,6 +30,11 @@ public class ResultStructure {
 
     @Label("角色ID")
     public Long roleId;
+
+    @Label("登录id标识，区别登录组件回调地址")
+    public String loginId;
+
+    public WxLoginParamStructure wxParam;
 
     public Long getCode() {
         return code;
@@ -93,6 +98,22 @@ public class ResultStructure {
 
     public void setRoleId(Long roleId) {
         this.roleId = roleId; 
+    } 
+
+    public String getLoginId() {
+        return loginId;
+    } 
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId; 
+    } 
+
+    public WxLoginParamStructure getWxParam() {
+        return wxParam;
+    } 
+
+    public void setWxParam(WxLoginParamStructure wxParam) {
+        this.wxParam = wxParam; 
     } 
 
 }

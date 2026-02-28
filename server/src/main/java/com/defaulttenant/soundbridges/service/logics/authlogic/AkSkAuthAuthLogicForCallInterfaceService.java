@@ -1,11 +1,11 @@
 package com.defaulttenant.soundbridges.service.logics.authlogic; 
 
-import org.springframework.stereotype.Service; 
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil; 
+import com.defaulttenant.soundbridges.config.Constants; 
+import com.defaulttenant.soundbridges.domain.http.HttpRequest; 
+import com.netease.codewave.nasl.java.tools.Buildins; 
 import org.slf4j.Logger; 
 import org.slf4j.LoggerFactory; 
-import com.defaulttenant.soundbridges.domain.http.HttpRequest; 
-import com.defaulttenant.soundbridges.config.Constants; 
+import org.springframework.stereotype.Service; 
 
 @Service
 public class AkSkAuthAuthLogicForCallInterfaceService {
@@ -18,12 +18,12 @@ public class AkSkAuthAuthLogicForCallInterfaceService {
         String timestamp = "";
         String signature = "";
         ak = "Codewave"; 
-        CommonFunctionUtil.mapPut(request.headers, "ak", ak);
+        Buildins.function().mapPut(request.headers, "ak", ak);
         sk = "Codewave"; 
-        timestamp = CommonFunctionUtil.toString(CommonFunctionUtil.currDateTime()); 
-        CommonFunctionUtil.mapPut(request.headers, "timestamp", timestamp);
+        timestamp = Buildins.function().toString(Buildins.function().currDateTime()); 
+        Buildins.function().mapPut(request.headers, "timestamp", timestamp);
         signature = (ak + (sk + timestamp)); 
-        CommonFunctionUtil.mapPut(request.headers, "signature", signature);
+        Buildins.function().mapPut(request.headers, "signature", signature);
         return request;
     } 
 

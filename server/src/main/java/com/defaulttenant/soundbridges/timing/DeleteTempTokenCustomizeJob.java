@@ -1,14 +1,14 @@
 package com.defaulttenant.soundbridges.timing; 
 
-import org.quartz.DisallowConcurrentExecution; 
-import com.defaulttenant.soundbridges.timing.job.CronJob; 
-import org.springframework.stereotype.Component; 
-import org.quartz.JobExecutionException; 
-import org.quartz.JobExecutionContext; 
 import com.defaulttenant.soundbridges.service.logics.DeleteTempTokenCustomizeService; 
+import com.defaulttenant.soundbridges.timing.job.CronJob; 
+import org.quartz.DisallowConcurrentExecution; 
+import org.quartz.JobExecutionContext; 
+import org.quartz.JobExecutionException; 
 import org.slf4j.Logger; 
-import org.springframework.beans.factory.annotation.Autowired; 
 import org.slf4j.LoggerFactory; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Component; 
 
 @Component
 @DisallowConcurrentExecution

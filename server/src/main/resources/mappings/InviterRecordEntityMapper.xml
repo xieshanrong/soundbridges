@@ -1,0 +1,623 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated InviterRecordEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.InviterRecordEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.InviterRecordEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="inviter_user_id" jdbcType="VARCHAR" property="inviterUserId" />
+        <result column="invitee_user_id" jdbcType="VARCHAR" property="inviteeUserId" />
+        <result column="code" jdbcType="VARCHAR" property="code" />
+        <result column="is_anth_claim" jdbcType="TINYINT" property="isAnthClaim" />
+        <result column="phase_one_results" jdbcType="TINYINT" property="phaseOneResults" />
+        <result column="phase_one_claim" jdbcType="TINYINT" property="phaseOneClaim" />
+        <result column="phase_two_results" jdbcType="TINYINT" property="phaseTwoResults" />
+        <result column="phase_two_claim" jdbcType="TINYINT" property="phaseTwoClaim" />
+        <result column="phase_three_results" jdbcType="TINYINT" property="phaseThreeResults" />
+        <result column="phase_three_claim" jdbcType="TINYINT" property="phaseThreeClaim" />
+        <result column="phase_one_id" jdbcType="VARCHAR" property="phaseOneId" />
+        <result column="phase_two_id" jdbcType="VARCHAR" property="phaseTwoId" />
+        <result column="phase_three_id" jdbcType="VARCHAR" property="phaseThreeId" />
+        <result column="task_id" jdbcType="BIGINT" property="taskId" />
+        <result column="phase_four_results" jdbcType="TINYINT" property="phaseFourResults" />
+        <result column="phase_four_id_claim" jdbcType="TINYINT" property="phaseFourIdClaim" />
+        <result column="phase_task_id" jdbcType="BIGINT" property="phaseTaskId" />
+        <result column="is_upper_limit" jdbcType="TINYINT" property="isUpperLimit" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.InviterRecordEntity"  >
+        INSERT INTO `inviter_record` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`inviter_user_id`
+            ,`invitee_user_id`
+            ,`code`
+            ,`is_anth_claim`
+            ,`phase_one_results`
+            ,`phase_one_claim`
+            ,`phase_two_results`
+            ,`phase_two_claim`
+            ,`phase_three_results`
+            ,`phase_three_claim`
+            ,`phase_one_id`
+            ,`phase_two_id`
+            ,`phase_three_id`
+            ,`task_id`
+            ,`phase_four_results`
+            ,`phase_four_id_claim`
+            ,`phase_task_id`
+            ,`is_upper_limit`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{inviterUserId,jdbcType=VARCHAR}
+            ,#{inviteeUserId,jdbcType=VARCHAR}
+            ,#{code,jdbcType=VARCHAR}
+            ,#{isAnthClaim,jdbcType=TINYINT}
+            ,#{phaseOneResults,jdbcType=TINYINT}
+            ,#{phaseOneClaim,jdbcType=TINYINT}
+            ,#{phaseTwoResults,jdbcType=TINYINT}
+            ,#{phaseTwoClaim,jdbcType=TINYINT}
+            ,#{phaseThreeResults,jdbcType=TINYINT}
+            ,#{phaseThreeClaim,jdbcType=TINYINT}
+            ,#{phaseOneId,jdbcType=VARCHAR}
+            ,#{phaseTwoId,jdbcType=VARCHAR}
+            ,#{phaseThreeId,jdbcType=VARCHAR}
+            ,#{taskId,jdbcType=BIGINT}
+            ,#{phaseFourResults,jdbcType=TINYINT}
+            ,#{phaseFourIdClaim,jdbcType=TINYINT}
+            ,#{phaseTaskId,jdbcType=BIGINT}
+            ,#{isUpperLimit,jdbcType=TINYINT}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `inviter_record` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`inviter_user_id`
+            ,`invitee_user_id`
+            ,`code`
+            ,`is_anth_claim`
+            ,`phase_one_results`
+            ,`phase_one_claim`
+            ,`phase_two_results`
+            ,`phase_two_claim`
+            ,`phase_three_results`
+            ,`phase_three_claim`
+            ,`phase_one_id`
+            ,`phase_two_id`
+            ,`phase_three_id`
+            ,`task_id`
+            ,`phase_four_results`
+            ,`phase_four_id_claim`
+            ,`phase_task_id`
+            ,`is_upper_limit`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.inviterUserId,jdbcType=VARCHAR}
+            ,#{item.inviteeUserId,jdbcType=VARCHAR}
+            ,#{item.code,jdbcType=VARCHAR}
+            ,#{item.isAnthClaim,jdbcType=TINYINT}
+            ,#{item.phaseOneResults,jdbcType=TINYINT}
+            ,#{item.phaseOneClaim,jdbcType=TINYINT}
+            ,#{item.phaseTwoResults,jdbcType=TINYINT}
+            ,#{item.phaseTwoClaim,jdbcType=TINYINT}
+            ,#{item.phaseThreeResults,jdbcType=TINYINT}
+            ,#{item.phaseThreeClaim,jdbcType=TINYINT}
+            ,#{item.phaseOneId,jdbcType=VARCHAR}
+            ,#{item.phaseTwoId,jdbcType=VARCHAR}
+            ,#{item.phaseThreeId,jdbcType=VARCHAR}
+            ,#{item.taskId,jdbcType=BIGINT}
+            ,#{item.phaseFourResults,jdbcType=TINYINT}
+            ,#{item.phaseFourIdClaim,jdbcType=TINYINT}
+            ,#{item.phaseTaskId,jdbcType=BIGINT}
+            ,#{item.isUpperLimit,jdbcType=TINYINT}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.InviterRecordEntity" >
+        UPDATE `inviter_record`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('inviterUserId')">`inviter_user_id` = #{bean.inviterUserId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('inviteeUserId')">`invitee_user_id` = #{bean.inviteeUserId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('code')">`code` = #{bean.code, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('isAnthClaim')">`is_anth_claim` = #{bean.isAnthClaim, jdbcType= TINYINT},</if>
+            <if test="updateFields == null or updateFields.contains('phaseOneResults')">`phase_one_results` = #{bean.phaseOneResults, jdbcType= TINYINT},</if>
+            <if test="updateFields == null or updateFields.contains('phaseOneClaim')">`phase_one_claim` = #{bean.phaseOneClaim, jdbcType= TINYINT},</if>
+            <if test="updateFields == null or updateFields.contains('phaseTwoResults')">`phase_two_results` = #{bean.phaseTwoResults, jdbcType= TINYINT},</if>
+            <if test="updateFields == null or updateFields.contains('phaseTwoClaim')">`phase_two_claim` = #{bean.phaseTwoClaim, jdbcType= TINYINT},</if>
+            <if test="updateFields == null or updateFields.contains('phaseThreeResults')">`phase_three_results` = #{bean.phaseThreeResults, jdbcType= TINYINT},</if>
+            <if test="updateFields == null or updateFields.contains('phaseThreeClaim')">`phase_three_claim` = #{bean.phaseThreeClaim, jdbcType= TINYINT},</if>
+            <if test="updateFields == null or updateFields.contains('phaseOneId')">`phase_one_id` = #{bean.phaseOneId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('phaseTwoId')">`phase_two_id` = #{bean.phaseTwoId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('phaseThreeId')">`phase_three_id` = #{bean.phaseThreeId, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('taskId')">`task_id` = #{bean.taskId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('phaseFourResults')">`phase_four_results` = #{bean.phaseFourResults, jdbcType= TINYINT},</if>
+            <if test="updateFields == null or updateFields.contains('phaseFourIdClaim')">`phase_four_id_claim` = #{bean.phaseFourIdClaim, jdbcType= TINYINT},</if>
+            <if test="updateFields == null or updateFields.contains('phaseTaskId')">`phase_task_id` = #{bean.phaseTaskId, jdbcType= BIGINT},</if>
+            <if test="updateFields == null or updateFields.contains('isUpperLimit')">`is_upper_limit` = #{bean.isUpperLimit, jdbcType= TINYINT},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.InviterRecordEntity" >
+        UPDATE `inviter_record`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('inviterUserId')">
+                `inviter_user_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.inviterUserId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('inviteeUserId')">
+                `invitee_user_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.inviteeUserId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('code')">
+                `code` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.code, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isAnthClaim')">
+                `is_anth_claim` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isAnthClaim, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('phaseOneResults')">
+                `phase_one_results` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.phaseOneResults, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('phaseOneClaim')">
+                `phase_one_claim` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.phaseOneClaim, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('phaseTwoResults')">
+                `phase_two_results` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.phaseTwoResults, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('phaseTwoClaim')">
+                `phase_two_claim` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.phaseTwoClaim, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('phaseThreeResults')">
+                `phase_three_results` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.phaseThreeResults, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('phaseThreeClaim')">
+                `phase_three_claim` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.phaseThreeClaim, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('phaseOneId')">
+                `phase_one_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.phaseOneId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('phaseTwoId')">
+                `phase_two_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.phaseTwoId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('phaseThreeId')">
+                `phase_three_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.phaseThreeId, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('taskId')">
+                `task_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.taskId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('phaseFourResults')">
+                `phase_four_results` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.phaseFourResults, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('phaseFourIdClaim')">
+                `phase_four_id_claim` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.phaseFourIdClaim, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('phaseTaskId')">
+                `phase_task_id` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.phaseTaskId, jdbcType=BIGINT}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('isUpperLimit')">
+                `is_upper_limit` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.isUpperLimit, jdbcType=TINYINT}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `inviter_record` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `inviter_record` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `inviter_record`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'inviterUserId'">
+                    AND `inviter_user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'inviteeUserId'">
+                    AND `invitee_user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'code'">
+                    AND `code` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isAnthClaim'">
+                    AND `is_anth_claim` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseOneResults'">
+                    AND `phase_one_results` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseOneClaim'">
+                    AND `phase_one_claim` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseTwoResults'">
+                    AND `phase_two_results` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseTwoClaim'">
+                    AND `phase_two_claim` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseThreeResults'">
+                    AND `phase_three_results` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseThreeClaim'">
+                    AND `phase_three_claim` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseOneId'">
+                    AND `phase_one_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'phaseTwoId'">
+                    AND `phase_two_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'phaseThreeId'">
+                    AND `phase_three_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'taskId'">
+                    AND `task_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'phaseFourResults'">
+                    AND `phase_four_results` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseFourIdClaim'">
+                    AND `phase_four_id_claim` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseTaskId'">
+                    AND `phase_task_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'isUpperLimit'">
+                    AND `is_upper_limit` = #{value, jdbcType=TINYINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `inviter_record` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'inviterUserId'">
+                    AND `inviter_user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'inviteeUserId'">
+                    AND `invitee_user_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'code'">
+                    AND `code` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'isAnthClaim'">
+                    AND `is_anth_claim` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseOneResults'">
+                    AND `phase_one_results` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseOneClaim'">
+                    AND `phase_one_claim` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseTwoResults'">
+                    AND `phase_two_results` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseTwoClaim'">
+                    AND `phase_two_claim` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseThreeResults'">
+                    AND `phase_three_results` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseThreeClaim'">
+                    AND `phase_three_claim` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseOneId'">
+                    AND `phase_one_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'phaseTwoId'">
+                    AND `phase_two_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'phaseThreeId'">
+                    AND `phase_three_id` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'taskId'">
+                    AND `task_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'phaseFourResults'">
+                    AND `phase_four_results` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseFourIdClaim'">
+                    AND `phase_four_id_claim` = #{value, jdbcType=TINYINT}
+                </when>
+                <when test="property == 'phaseTaskId'">
+                    AND `phase_task_id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'isUpperLimit'">
+                    AND `is_upper_limit` = #{value, jdbcType=TINYINT}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `inviter_record`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.InviterRecordEntity">
+        INSERT INTO `inviter_record` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`inviter_user_id`
+            ,`invitee_user_id`
+            ,`code`
+            ,`is_anth_claim`
+            ,`phase_one_results`
+            ,`phase_one_claim`
+            ,`phase_two_results`
+            ,`phase_two_claim`
+            ,`phase_three_results`
+            ,`phase_three_claim`
+            ,`phase_one_id`
+            ,`phase_two_id`
+            ,`phase_three_id`
+            ,`task_id`
+            ,`phase_four_results`
+            ,`phase_four_id_claim`
+            ,`phase_task_id`
+            ,`is_upper_limit`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{inviterUserId,jdbcType=VARCHAR}
+            ,#{inviteeUserId,jdbcType=VARCHAR}
+            ,#{code,jdbcType=VARCHAR}
+            ,#{isAnthClaim,jdbcType=TINYINT}
+            ,#{phaseOneResults,jdbcType=TINYINT}
+            ,#{phaseOneClaim,jdbcType=TINYINT}
+            ,#{phaseTwoResults,jdbcType=TINYINT}
+            ,#{phaseTwoClaim,jdbcType=TINYINT}
+            ,#{phaseThreeResults,jdbcType=TINYINT}
+            ,#{phaseThreeClaim,jdbcType=TINYINT}
+            ,#{phaseOneId,jdbcType=VARCHAR}
+            ,#{phaseTwoId,jdbcType=VARCHAR}
+            ,#{phaseThreeId,jdbcType=VARCHAR}
+            ,#{taskId,jdbcType=BIGINT}
+            ,#{phaseFourResults,jdbcType=TINYINT}
+            ,#{phaseFourIdClaim,jdbcType=TINYINT}
+            ,#{phaseTaskId,jdbcType=BIGINT}
+            ,#{isUpperLimit,jdbcType=TINYINT}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `inviter_record`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('inviterUserId')">`inviter_user_id` = #{bean.inviterUserId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('inviteeUserId')">`invitee_user_id` = #{bean.inviteeUserId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('code')">`code` = #{bean.code, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('isAnthClaim')">`is_anth_claim` = #{bean.isAnthClaim, jdbcType= TINYINT},</if>
+        <if test="updateFields == null or updateFields.contains('phaseOneResults')">`phase_one_results` = #{bean.phaseOneResults, jdbcType= TINYINT},</if>
+        <if test="updateFields == null or updateFields.contains('phaseOneClaim')">`phase_one_claim` = #{bean.phaseOneClaim, jdbcType= TINYINT},</if>
+        <if test="updateFields == null or updateFields.contains('phaseTwoResults')">`phase_two_results` = #{bean.phaseTwoResults, jdbcType= TINYINT},</if>
+        <if test="updateFields == null or updateFields.contains('phaseTwoClaim')">`phase_two_claim` = #{bean.phaseTwoClaim, jdbcType= TINYINT},</if>
+        <if test="updateFields == null or updateFields.contains('phaseThreeResults')">`phase_three_results` = #{bean.phaseThreeResults, jdbcType= TINYINT},</if>
+        <if test="updateFields == null or updateFields.contains('phaseThreeClaim')">`phase_three_claim` = #{bean.phaseThreeClaim, jdbcType= TINYINT},</if>
+        <if test="updateFields == null or updateFields.contains('phaseOneId')">`phase_one_id` = #{bean.phaseOneId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('phaseTwoId')">`phase_two_id` = #{bean.phaseTwoId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('phaseThreeId')">`phase_three_id` = #{bean.phaseThreeId, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('taskId')">`task_id` = #{bean.taskId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('phaseFourResults')">`phase_four_results` = #{bean.phaseFourResults, jdbcType= TINYINT},</if>
+        <if test="updateFields == null or updateFields.contains('phaseFourIdClaim')">`phase_four_id_claim` = #{bean.phaseFourIdClaim, jdbcType= TINYINT},</if>
+        <if test="updateFields == null or updateFields.contains('phaseTaskId')">`phase_task_id` = #{bean.phaseTaskId, jdbcType= BIGINT},</if>
+        <if test="updateFields == null or updateFields.contains('isUpperLimit')">`is_upper_limit` = #{bean.isUpperLimit, jdbcType= TINYINT},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `inviter_record`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `inviter_record`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `inviter_record`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

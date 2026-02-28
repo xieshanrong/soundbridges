@@ -5,23 +5,33 @@
 -->
 <mapper namespace="com.defaulttenant.soundbridges.repository.GetCateContentCustomizeServiceMapper">
 
-<resultMap id="AnonymousStructure_068361C309EA0A0679D71B6F41A3CBE1" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_068361C309EA0A0679D71B6F41A3CBE1">
-    <id column="T1_C1" property="materialDetail.id"/>
-    <result column="T1_C2" property="materialDetail.createdTime"/>
-    <result column="T1_C3" property="materialDetail.updatedTime"/>
-    <result column="T1_C4" property="materialDetail.createdBy"/>
-    <result column="T1_C5" property="materialDetail.updatedBy"/>
-    <result column="T1_C6" property="materialDetail.materialName"/>
-    <result column="T1_C7" property="materialDetail.category_id"/>
-    <result column="T1_C8" property="materialDetail.content"/>
+<resultMap id="AnonymousStructure_A93B1AE06DE176675E861B65F79B9E00" type="com.defaulttenant.soundbridges.domain.structure.anonymous.AnonymousStructure_A93B1AE06DE176675E861B65F79B9E00">
+    <id column="T1_C3" property="materialDetail.id"/>
+    <result column="T1_C1" property="materialDetail.category_id"/>
+    <result column="T1_C2" property="materialDetail.content"/>
 </resultMap>
 
-<select id="getAnonymousStructure_068361C309EA0A0679D71B6F41A3CBE1" resultMap="AnonymousStructure_068361C309EA0A0679D71B6F41A3CBE1">
-SELECT `material_detail`.`id` `T1_C1`,`material_detail`.`created_time` `T1_C2`,`material_detail`.`updated_time` `T1_C3`,`material_detail`.`created_by` `T1_C4`,`material_detail`.`updated_by` `T1_C5`,`material_detail`.`material_name` `T1_C6`,`material_detail`.`category_id` `T1_C7`,`material_detail`.`content` `T1_C8` FROM `material_detail` 
-<if test=" 1==1 and id!=null ">
+<select id="getAnonymousStructure_A93B1AE06DE176675E861B65F79B9E00" resultMap="AnonymousStructure_A93B1AE06DE176675E861B65F79B9E00">
+SELECT `material_detail`.`category_id` `T1_C1`,`material_detail`.`content` `T1_C2`,`material_detail`.`id` `T1_C3` FROM `material_detail` 
+<if test=" 1==1 or ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userName!=null ) or id!=null ">
 
 <trim  prefix="WHERE" prefixOverrides="and |or">
+
+<if test=" 1==1 and id!=null ">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
 `material_detail`.`category_id` = #{id} 
+</trim> 
+</if> 
+<if test=" 1==1 and ( global_CDD638E00095E76C42DB80D69DFDEC30_currentUser!=null and global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userName!=null ) ">
+
+<trim  prefix="and">
+
+<trim  prefix="(" suffix=")" prefixOverrides="and |or">
+`material_detail`.`created_by` = #{global_CDD638E00095E76C42DB80D69DFDEC30_currentUser.userName} 
+</trim> 
+</trim> 
+</if> 
 </trim> 
 </if>
 </select>

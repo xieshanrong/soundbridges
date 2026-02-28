@@ -1,13 +1,13 @@
 package com.defaulttenant.soundbridges.domain.entities; 
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect; 
-import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import com.defaulttenant.soundbridges.annotation.Label; 
 import com.defaulttenant.soundbridges.config.DateTimeFormatConfiguration; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect; 
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
+import com.fasterxml.jackson.annotation.JsonFormat; 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; 
 import java.time.ZonedDateTime; 
 import javax.validation.constraints.NotNull; 
-import com.fasterxml.jackson.annotation.JsonFormat; 
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
@@ -46,12 +46,6 @@ public class SoundBridgesTempTokenEntity {
 
     @Label("登录类型")
     public String loginType;
-
-    @Label("登录ip")
-    public String loginIp;
-
-    @Label("登录地点")
-    public String loginAddress;
 
     @Label("浏览器")
     public String loginBrowser;
@@ -140,22 +134,6 @@ public class SoundBridgesTempTokenEntity {
 
     public void setLoginType(String loginType) {
         this.loginType = loginType; 
-    } 
-
-    public String getLoginIp() {
-        return loginIp;
-    } 
-
-    public void setLoginIp(String loginIp) {
-        this.loginIp = loginIp; 
-    } 
-
-    public String getLoginAddress() {
-        return loginAddress;
-    } 
-
-    public void setLoginAddress(String loginAddress) {
-        this.loginAddress = loginAddress; 
     } 
 
     public String getLoginBrowser() {

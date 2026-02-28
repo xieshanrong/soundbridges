@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  automatically generated SoundActivityEntity Mapper xml
+-->
+<mapper namespace="com.defaulttenant.soundbridges.repository.entities.SoundActivityEntityMapper">
+    <resultMap id="BaseResultMap" type="com.defaulttenant.soundbridges.domain.entities.SoundActivityEntity">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+        <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+        <result column="created_by" jdbcType="VARCHAR" property="createdBy" />
+        <result column="updated_by" jdbcType="VARCHAR" property="updatedBy" />
+        <result column="title" jdbcType="VARCHAR" property="title" />
+        <result column="subtitle" jdbcType="VARCHAR" property="subtitle" />
+        <result column="time_text" jdbcType="VARCHAR" property="timeText" />
+        <result column="start_time" jdbcType="TIMESTAMP" property="startTime" />
+        <result column="end_time" jdbcType="TIMESTAMP" property="endTime" />
+        <result column="prompt_rich_text" jdbcType="VARCHAR" property="promptRichText" />
+        <result column="status" jdbcType="VARCHAR" property="status" />
+        <result column="end_time_text" jdbcType="VARCHAR" property="endTimeText" />
+        <result column="url" jdbcType="VARCHAR" property="url" />
+        <result column="registration_end_time" jdbcType="TIMESTAMP" property="registrationEndTime" />
+        <result column="registration_start_time" jdbcType="TIMESTAMP" property="registrationStartTime" />
+        <result column="event_privacy_policy" jdbcType="VARCHAR" property="eventPrivacyPolicy" />
+        <result column="whitelist_enabled" jdbcType="VARCHAR" property="whitelistEnabled" />
+    </resultMap>
+
+    <!--
+       ###################################################
+       ######### mysql
+       ###################################################
+     -->
+    <insert id="insert" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundActivityEntity"  >
+        INSERT INTO `sound_activity` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`title`
+            ,`subtitle`
+            ,`time_text`
+            ,`start_time`
+            ,`end_time`
+            ,`prompt_rich_text`
+            ,`status`
+            ,`end_time_text`
+            ,`url`
+            ,`registration_end_time`
+            ,`registration_start_time`
+            ,`event_privacy_policy`
+            ,`whitelist_enabled`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{title,jdbcType=VARCHAR}
+            ,#{subtitle,jdbcType=VARCHAR}
+            ,#{timeText,jdbcType=VARCHAR}
+            ,#{startTime,jdbcType=TIMESTAMP}
+            ,#{endTime,jdbcType=TIMESTAMP}
+            ,#{promptRichText,jdbcType=VARCHAR}
+            ,#{status,jdbcType=VARCHAR}
+            ,#{endTimeText,jdbcType=VARCHAR}
+            ,#{url,jdbcType=VARCHAR}
+            ,#{registrationEndTime,jdbcType=TIMESTAMP}
+            ,#{registrationStartTime,jdbcType=TIMESTAMP}
+            ,#{eventPrivacyPolicy,jdbcType=VARCHAR}
+            ,#{whitelistEnabled,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <insert id="batchInsert"  parameterType="java.util.List" >
+        INSERT INTO `sound_activity` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`title`
+            ,`subtitle`
+            ,`time_text`
+            ,`start_time`
+            ,`end_time`
+            ,`prompt_rich_text`
+            ,`status`
+            ,`end_time_text`
+            ,`url`
+            ,`registration_end_time`
+            ,`registration_start_time`
+            ,`event_privacy_policy`
+            ,`whitelist_enabled`
+        )
+        VALUES
+        <foreach collection="list" item="item" index="index" separator=",">
+        (
+            #{item.id,jdbcType=BIGINT}
+            ,#{item.createdTime,jdbcType=TIMESTAMP}
+            ,#{item.updatedTime,jdbcType=TIMESTAMP}
+            ,#{item.createdBy,jdbcType=VARCHAR}
+            ,#{item.updatedBy,jdbcType=VARCHAR}
+            ,#{item.title,jdbcType=VARCHAR}
+            ,#{item.subtitle,jdbcType=VARCHAR}
+            ,#{item.timeText,jdbcType=VARCHAR}
+            ,#{item.startTime,jdbcType=TIMESTAMP}
+            ,#{item.endTime,jdbcType=TIMESTAMP}
+            ,#{item.promptRichText,jdbcType=VARCHAR}
+            ,#{item.status,jdbcType=VARCHAR}
+            ,#{item.endTimeText,jdbcType=VARCHAR}
+            ,#{item.url,jdbcType=VARCHAR}
+            ,#{item.registrationEndTime,jdbcType=TIMESTAMP}
+            ,#{item.registrationStartTime,jdbcType=TIMESTAMP}
+            ,#{item.eventPrivacyPolicy,jdbcType=VARCHAR}
+            ,#{item.whitelistEnabled,jdbcType=VARCHAR}
+         )
+        </foreach>
+    </insert>
+
+    <update id="update" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundActivityEntity" >
+        UPDATE `sound_activity`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('title')">`title` = #{bean.title, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('subtitle')">`subtitle` = #{bean.subtitle, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('timeText')">`time_text` = #{bean.timeText, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('startTime')">`start_time` = #{bean.startTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('endTime')">`end_time` = #{bean.endTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('promptRichText')">`prompt_rich_text` = #{bean.promptRichText, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('status')">`status` = #{bean.status, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('endTimeText')">`end_time_text` = #{bean.endTimeText, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('url')">`url` = #{bean.url, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('registrationEndTime')">`registration_end_time` = #{bean.registrationEndTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('registrationStartTime')">`registration_start_time` = #{bean.registrationStartTime, jdbcType= TIMESTAMP},</if>
+            <if test="updateFields == null or updateFields.contains('eventPrivacyPolicy')">`event_privacy_policy` = #{bean.eventPrivacyPolicy, jdbcType= VARCHAR},</if>
+            <if test="updateFields == null or updateFields.contains('whitelistEnabled')">`whitelist_enabled` = #{bean.whitelistEnabled, jdbcType= VARCHAR},</if>
+        </set>
+        where `id` = #{bean.id}
+    </update>
+
+    <update id="batchUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundActivityEntity" >
+        UPDATE `sound_activity`
+        <set>
+            <if test="updateFields == null or updateFields.contains('createdTime')">
+                `created_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedTime')">
+                `updated_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('createdBy')">
+                `created_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.createdBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('updatedBy')">
+                `updated_by` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.updatedBy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('title')">
+                `title` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.title, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('subtitle')">
+                `subtitle` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.subtitle, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('timeText')">
+                `time_text` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.timeText, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('startTime')">
+                `start_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.startTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('endTime')">
+                `end_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.endTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('promptRichText')">
+                `prompt_rich_text` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.promptRichText, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('status')">
+                `status` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.status, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('endTimeText')">
+                `end_time_text` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.endTimeText, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('url')">
+                `url` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.url, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('registrationEndTime')">
+                `registration_end_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.registrationEndTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('registrationStartTime')">
+                `registration_start_time` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.registrationStartTime, jdbcType=TIMESTAMP}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('eventPrivacyPolicy')">
+                `event_privacy_policy` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.eventPrivacyPolicy, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+            <if test="updateFields == null or updateFields.contains('whitelistEnabled')">
+                `whitelist_enabled` = CASE `id`
+                <foreach collection="beans" item="bean" index="index" separator=" ">
+                    WHEN #{bean.id} THEN #{bean.whitelistEnabled, jdbcType=VARCHAR}
+                </foreach>
+                END,
+            </if>
+        </set>
+        where `id` in
+        <foreach collection="beans" item="bean" index="index" separator="," open="(" close=")">
+            #{bean.id}
+        </foreach>
+    </update>
+
+
+    <delete id="delete" parameterType="java.lang.Long" >
+        DELETE FROM `sound_activity` where `id` = #{id}
+    </delete>
+
+
+    <delete id="batchDelete" >
+        DELETE FROM `sound_activity` where `id` in
+        <foreach collection="list" item="pkValueItem" index="index"  separator="," open="(" close=")">
+            #{pkValueItem}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReference">
+        DELETE FROM `sound_activity`
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'title'">
+                    AND `title` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'subtitle'">
+                    AND `subtitle` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'timeText'">
+                    AND `time_text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'startTime'">
+                    AND `start_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'endTime'">
+                    AND `end_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'promptRichText'">
+                    AND `prompt_rich_text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'status'">
+                    AND `status` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'endTimeText'">
+                    AND `end_time_text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'url'">
+                    AND `url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'registrationEndTime'">
+                    AND `registration_end_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'registrationStartTime'">
+                    AND `registration_start_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'eventPrivacyPolicy'">
+                    AND `event_privacy_policy` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'whitelistEnabled'">
+                    AND `whitelist_enabled` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+    </delete>
+
+    <select id="existReference" resultType="java.lang.Long" >
+        select `id` from `sound_activity` 
+        <where>
+            <choose>
+                <when test="property == 'id'">
+                    AND `id` = #{value, jdbcType=BIGINT}
+                </when>
+                <when test="property == 'createdTime'">
+                    AND `created_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'updatedTime'">
+                    AND `updated_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'createdBy'">
+                    AND `created_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'updatedBy'">
+                    AND `updated_by` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'title'">
+                    AND `title` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'subtitle'">
+                    AND `subtitle` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'timeText'">
+                    AND `time_text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'startTime'">
+                    AND `start_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'endTime'">
+                    AND `end_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'promptRichText'">
+                    AND `prompt_rich_text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'status'">
+                    AND `status` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'endTimeText'">
+                    AND `end_time_text` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'url'">
+                    AND `url` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'registrationEndTime'">
+                    AND `registration_end_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'registrationStartTime'">
+                    AND `registration_start_time` = #{value, jdbcType=TIMESTAMP}
+                </when>
+                <when test="property == 'eventPrivacyPolicy'">
+                    AND `event_privacy_policy` = #{value, jdbcType=VARCHAR}
+                </when>
+                <when test="property == 'whitelistEnabled'">
+                    AND `whitelist_enabled` = #{value, jdbcType=VARCHAR}
+                </when>
+                <otherwise>
+                    MUST BE ERROR
+                </otherwise>
+            </choose>
+        </where>
+         LIMIT 1
+    </select>
+
+
+    <select id="selectOne" resultMap="BaseResultMap" >
+        select *
+        from `sound_activity`
+        where `id`=#{id}
+    </select>
+
+    <insert id="createOrUpdate" parameterType="com.defaulttenant.soundbridges.domain.entities.SoundActivityEntity">
+        INSERT INTO `sound_activity` (
+            `id`
+            ,`created_time`
+            ,`updated_time`
+            ,`created_by`
+            ,`updated_by`
+            ,`title`
+            ,`subtitle`
+            ,`time_text`
+            ,`start_time`
+            ,`end_time`
+            ,`prompt_rich_text`
+            ,`status`
+            ,`end_time_text`
+            ,`url`
+            ,`registration_end_time`
+            ,`registration_start_time`
+            ,`event_privacy_policy`
+            ,`whitelist_enabled`
+        )
+        VALUES (
+            #{id,jdbcType=BIGINT}
+            ,#{createdTime,jdbcType=TIMESTAMP}
+            ,#{updatedTime,jdbcType=TIMESTAMP}
+            ,#{createdBy,jdbcType=VARCHAR}
+            ,#{updatedBy,jdbcType=VARCHAR}
+            ,#{title,jdbcType=VARCHAR}
+            ,#{subtitle,jdbcType=VARCHAR}
+            ,#{timeText,jdbcType=VARCHAR}
+            ,#{startTime,jdbcType=TIMESTAMP}
+            ,#{endTime,jdbcType=TIMESTAMP}
+            ,#{promptRichText,jdbcType=VARCHAR}
+            ,#{status,jdbcType=VARCHAR}
+            ,#{endTimeText,jdbcType=VARCHAR}
+            ,#{url,jdbcType=VARCHAR}
+            ,#{registrationEndTime,jdbcType=TIMESTAMP}
+            ,#{registrationStartTime,jdbcType=TIMESTAMP}
+            ,#{eventPrivacyPolicy,jdbcType=VARCHAR}
+            ,#{whitelistEnabled,jdbcType=VARCHAR}
+        )
+    </insert>
+
+
+    <update id="updateBy">
+        UPDATE `sound_activity`
+        <set>
+        <if test="updateFields == null or updateFields.contains('createdTime')">`created_time` = #{bean.createdTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('updatedTime')">`updated_time` = #{bean.updatedTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('createdBy')">`created_by` = #{bean.createdBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('updatedBy')">`updated_by` = #{bean.updatedBy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('title')">`title` = #{bean.title, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('subtitle')">`subtitle` = #{bean.subtitle, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('timeText')">`time_text` = #{bean.timeText, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('startTime')">`start_time` = #{bean.startTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('endTime')">`end_time` = #{bean.endTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('promptRichText')">`prompt_rich_text` = #{bean.promptRichText, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('status')">`status` = #{bean.status, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('endTimeText')">`end_time_text` = #{bean.endTimeText, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('url')">`url` = #{bean.url, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('registrationEndTime')">`registration_end_time` = #{bean.registrationEndTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('registrationStartTime')">`registration_start_time` = #{bean.registrationStartTime, jdbcType= TIMESTAMP},</if>
+        <if test="updateFields == null or updateFields.contains('eventPrivacyPolicy')">`event_privacy_policy` = #{bean.eventPrivacyPolicy, jdbcType= VARCHAR},</if>
+        <if test="updateFields == null or updateFields.contains('whitelistEnabled')">`whitelist_enabled` = #{bean.whitelistEnabled, jdbcType= VARCHAR},</if>
+        </set>
+        where ${filter.sql("mysql")} 
+
+    </update>
+
+    <delete id="deleteBy" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter">
+        DELETE FROM `sound_activity`
+        where ${filter.sql("mysql")} 
+    </delete>
+    <select id="selectList" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultMap="BaseResultMap" >
+        select *
+        from `sound_activity`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+
+    <select id="count" parameterType="com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter" resultType="java.lang.Integer" >
+        select count(1) from `sound_activity`
+        <where>
+            ${filter.sql("mysql")}
+        </where>
+    </select>
+</mapper>

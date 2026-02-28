@@ -1,7 +1,7 @@
 package com.defaulttenant.soundbridges.service.dto.filters.atomic;
 
 import com.defaulttenant.soundbridges.service.dto.filters.AbstractQueryFilter;
-import com.defaulttenant.soundbridges.util.CommonFunctionUtil;
+import com.defaulttenant.soundbridges.config.Constants;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -53,12 +53,12 @@ public class StringLiteralQueryFilter extends AbstractQueryFilter {
         }
 
 
-        if (CommonFunctionUtil.DATETIME_FORMAT_PATTERN.matcher(value).find()) {
+        if (Constants.DATETIME_FORMAT_PATTERN.matcher(value).find()) {
             preparedValue = ZonedDateTime.parse(value, DateTimeFormatter.ofPattern(ZONED_DATETIME_FORMAT)
                     .withZone(ZoneId.of(DEFAULT_TIMEZONE)));
-        } else if (CommonFunctionUtil.DATE_FORMAT_PATTERN.matcher(value).find()) {
+        } else if (Constants.DATE_FORMAT_PATTERN.matcher(value).find()) {
             preparedValue =  LocalDateTime.parse(value, DateTimeFormatter.ofPattern(LOCAL_DATE_FORMAT));
-        } else if (CommonFunctionUtil.TIME_FORMAT_PATTERN.matcher(value).find()) {
+        } else if (Constants.TIME_FORMAT_PATTERN.matcher(value).find()) {
             preparedValue =  LocalDateTime.parse(value, DateTimeFormatter.ofPattern(LOCAL_TIME_FORMAT));
         } else {
             preparedValue = value;

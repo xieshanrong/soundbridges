@@ -62,6 +62,7 @@ public class LCAPUserInfoController {
             map.put(Constants.AUTH_FILTER_PHONE_STR, currentUserInfo.getPhone());
             map.put(Constants.AUTH_FILTER_NICKNAME_STR, currentUserInfo.getNickName());
             map.put(Constants.AUTH_FILTER_EMAIL_STR, currentUserInfo.getEmail());
+            map.put(Constants.AUTH_FILTER_DISPLAY_NAME_STR, currentUserInfo.getNickName());
             map.put(Constants.AUTH_FILTER_RESULT_STR, "true");
             return ApiReturn.of(res);
         }
@@ -78,6 +79,7 @@ public class LCAPUserInfoController {
             map.put(Constants.AUTH_FILTER_PHONE_STR, currentUserInfo.getPhone());
             map.put(Constants.AUTH_FILTER_NICKNAME_STR, currentUserInfo.getNickName());
             map.put(Constants.AUTH_FILTER_EMAIL_STR, currentUserInfo.getEmail());
+            map.put(Constants.AUTH_FILTER_DISPLAY_NAME_STR, currentUserInfo.getNickName());
             map.put(Constants.AUTH_FILTER_RESULT_STR, "true");
             return ApiReturn.of(res);
         }
@@ -96,6 +98,7 @@ public class LCAPUserInfoController {
         map.put(Constants.AUTH_FILTER_USERNAME_STR, result.getUserName());
         map.put(Constants.AUTH_FILTER_PHONE_STR, result.getPhone());
         map.put(Constants.AUTH_FILTER_NICKNAME_STR, result.getDisplayName());
+        map.put(Constants.AUTH_FILTER_DISPLAY_NAME_STR, result.getDisplayName());
         map.put(Constants.AUTH_FILTER_RESULT_STR, "true");
         return ApiReturn.of(res);
     }

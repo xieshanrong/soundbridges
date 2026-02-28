@@ -1,11 +1,16 @@
 package com.defaulttenant.soundbridges.domain.structure; 
 
+import com.defaulttenant.soundbridges.annotation.UnionTypes; 
+import com.defaulttenant.soundbridges.config.UnionTypeParseDeserializer; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect; 
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility; 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize; 
 
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,getterVisibility = JsonAutoDetect.Visibility.NONE)
 public class LCAPErrorResponseStructure {
 
+    @UnionTypes("[{\"type\":\"com.defaulttenant.soundbridges.domain.ui.Error\"},{\"type\":\"com.netease.codewave.nasl.java.definition.error.DatabaseDuplicateKeyError\"},{\"type\":\"com.netease.codewave.nasl.java.definition.error.DatabaseConstraintViolationError\"},{\"type\":\"com.netease.codewave.nasl.java.definition.error.InterfaceError\"},{\"type\":\"com.netease.codewave.nasl.java.definition.error.AuthPermissionDeniedError\"},{\"type\":\"com.netease.codewave.nasl.java.definition.error.AuthUnAuthorizedError\"},{\"type\":\"com.netease.codewave.nasl.java.definition.error.IoError\"},{\"type\":\"com.netease.codewave.nasl.java.definition.error.ProcessError\"},{\"type\":\"com.netease.codewave.nasl.java.definition.error.SystemArithmeticError\"},{\"type\":\"com.netease.codewave.nasl.java.definition.error.SystemArrayIndexOutOfBoundsError\"},{\"type\":\"com.netease.codewave.nasl.java.definition.error.SystemClassCastError\"},{\"type\":\"com.netease.codewave.nasl.java.definition.error.SystemIllegalArgumentError\"},{\"type\":\"com.netease.codewave.nasl.java.definition.error.SystemInternalError\"},{\"type\":\"com.netease.codewave.nasl.java.definition.error.SystemNullPointerError\"},{\"type\":\"com.netease.codewave.nasl.java.definition.error.SystemResourceNotFoundError\"}]")
+    @JsonDeserialize(using = UnionTypeParseDeserializer.class)
     public Object Data;
 
     public String ErrorType;

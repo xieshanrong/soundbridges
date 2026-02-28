@@ -19,6 +19,8 @@
         <result column="direct_leader_id" jdbcType="VARCHAR" property="directLeaderId" />
         <result column="dense_phone" jdbcType="VARCHAR" property="densePhone" />
         <result column="openid" jdbcType="VARCHAR" property="openid" />
+        <result column="pro_picture_url" jdbcType="VARCHAR" property="proPictureUrl" />
+        <result column="inside_user" jdbcType="VARCHAR" property="insideUser" />
     </resultMap>
 
     <select id="fuzzyQuery" resultMap="BaseResultMap">
@@ -41,10 +43,16 @@
         select * from `lcap_user_49dec6`
         <where>
             <if test="name != null and name != ''">
-                `user_name` LIKE concat('%', concat(#{name}, '%'))
+                (`user_name` LIKE concat('%', concat(#{name}, '%'))
                 or
-                `display_name` LIKE concat('%', concat(#{name}, '%'))
+                `display_name` LIKE concat('%', concat(#{name}, '%')))
             </if>
+             <if test="excludeNameList != null and excludeNameList.size() > 0">
+                 and `user_name` not in
+                 <foreach collection="excludeNameList" item="excludeName" open="(" separator="," close=")">
+                     #{excludeName}
+                 </foreach>
+             </if>
         </where>
         order by `created_time` desc
         <if test="page != null and size != null">
@@ -56,9 +64,15 @@
         SELECT COUNT(*) FROM `lcap_user_49dec6`
         <where>
             <if test="name != null and name != ''">
-                `user_name` LIKE concat('%', concat(#{name}, '%'))
+                (`user_name` LIKE concat('%', concat(#{name}, '%'))
                 or
-                `display_name` LIKE concat('%', concat(#{name}, '%'))
+                `display_name` LIKE concat('%', concat(#{name}, '%')))
+            </if>
+            <if test="excludeNameList != null and excludeNameList.size() > 0">
+               and `user_name` not in
+                <foreach collection="excludeNameList" item="excludeName" open="(" separator="," close=")">
+                    #{excludeName}
+                </foreach>
             </if>
         </where>
     </select>
